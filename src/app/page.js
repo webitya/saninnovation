@@ -1,65 +1,123 @@
-import Image from "next/image";
+import Head from "next/head";
+import Link from "next/link";
+import Script from "next/script";
 
 export default function Home() {
+  const schemaMarkup = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://saninnovation.in/#organization",
+        "name": "San Innovation Eservice Pvt. Ltd.",
+        "url": "https://saninnovation.in/",
+        "logo": "https://saninnovation.in/images/san-innovation-logo.svg",
+        "description": "The leading Digital Marketing Agency in Ranchi and Jharkhand, specializing in performance-based SEO, PPC, and Website Development.",
+        "sameAs": [
+          "https://www.facebook.com/[YourPageHandle]",
+          "https://www.linkedin.com/company/san-innovation-eservice-pvt-ltd",
+          "https://twitter.com/[YourHandle]"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "url": "https://saninnovation.in/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://saninnovation.in/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://saninnovation.in/#localbusiness",
+        "name": "San Innovation Eservice Pvt. Ltd.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "[Insert Full Street Address Here]",
+          "addressLocality": "Ranchi",
+          "addressRegion": "Jharkhand",
+          "postalCode": "[834001]",
+          "addressCountry": "IN"
+        },
+        "telephone": "9470352144",
+        "priceRange": "$$",
+        "serviceType": "Digital Marketing Agency",
+        "areaServed": [
+          { "@type": "State", "name": "Jharkhand" },
+          { "@type": "Country", "name": "India" }
+        ]
+      }
+    ]
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <>
+      <Script id="schema-markup" type="application/ld+json" strategy="afterInteractive">
+        {JSON.stringify(schemaMarkup)}
+      </Script>
+      <div className="flex flex-col flex-1 items-center justify-center w-full">
+        {/* Hero Section */}
+        <section className="w-full min-h-[80vh] flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] -z-10 pointer-events-none" />
+          
+          <h1 className="max-w-5xl text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight">
+            The Leading Digital Marketing Agency in Ranchi & Jharkhand: <span className="text-gradient">Driving Measurable Business Growth</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          
+          <p className="max-w-3xl text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed">
+            San Innovation Eservice Pvt. Ltd. is your strategic partner for high-ROI digital transformation. We specialize in cutting-edge SEO, targeted paid media, and AI-driven content designed for the future of search (SGE).
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link href="/services" className="bg-accent hover:bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.6)]">
+              Get a Free Quote
+            </Link>
+            <Link href="/about-us" className="glass hover:bg-white/5 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all">
+              Learn More About Us
+            </Link>
+          </div>
+        </section>
+
+        {/* EEAT Focus Section */}
+        <section className="w-full py-20 px-4 border-t border-white/10 glass relative z-10">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-3xl md:text-5xl font-bold text-center mb-16">
+              Why Trust San Innovation? <span className="text-gradient">Proven Expertise, Local Impact.</span>
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="glass p-8 rounded-2xl border border-white/10 hover:border-accent/50 transition-colors">
+                <div className="text-4xl mb-4">🥇</div>
+                <h3 className="text-xl font-bold mb-4">Certified Google Partner</h3>
+                <p className="text-gray-400">Our team holds elite certifications, ensuring your campaigns meet the highest industry standards for performance and compliance.</p>
+              </div>
+              <div className="glass p-8 rounded-2xl border border-white/10 hover:border-accent/50 transition-colors">
+                <div className="text-4xl mb-4">🎯</div>
+                <h3 className="text-xl font-bold mb-4">Meta Blueprint Certified</h3>
+                <p className="text-gray-400">Expert-level strategy and execution across Facebook and Instagram to drive high-intent leads and massive brand awareness.</p>
+              </div>
+              <div className="glass p-8 rounded-2xl border border-white/10 hover:border-accent/50 transition-colors">
+                <div className="text-4xl mb-4">📍</div>
+                <h3 className="text-xl font-bold mb-4">5+ Years in Jharkhand Market</h3>
+                <h3 className="text-lg font-semibold text-accent mt-2">Igniting Success Across Ranchi, Jamshedpur, and Dhanbad.</h3>
+                <p className="text-gray-400 mt-2">Deep local expertise combined with national-level execution. We understand the Jharkhand consumer better than anyone.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* AIO/GEO Block Section */}
+        <section className="w-full py-24 px-4 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[100px] -z-10" />
+          <div className="max-w-4xl mx-auto text-center glass p-12 rounded-3xl border border-purple-500/20">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Future-Proof Marketing</h2>
+            <p className="text-xl text-gray-300 leading-relaxed">
+              We don't just optimize for search; we optimize for <strong className="text-white">Generative AI</strong>. Our strategies ensure your brand captures Zero-Click answers and features prominently in Google’s AI Overviews.
+            </p>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
