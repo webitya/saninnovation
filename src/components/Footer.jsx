@@ -68,6 +68,11 @@ export default function Footer() {
                   FAQ
                 </Link>
               </li>
+              <li>
+                <Link href="/contact-us" className="text-gray-400 hover:text-accent transition-colors">
+                  Contact Us
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
