@@ -15,7 +15,7 @@ export default function FaqPage() {
         "name": "What are the primary advantages of hiring a Digital Marketing Agency in Ranchi versus a large national firm?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The primary advantage is localized expertise. San Innovation understands the specific consumer behavior, regional competitive landscape, and language nuances of Ranchi and Jharkhand, ensuring your campaigns are hyper-targeted and highly relevant, leading to lower CPCs and higher conversion rates."
+          "text": "The primary advantage is localized expertise. San Innovation understands the specific consumer behavior, regional competitive landscape, and language nuances of Ranchi and Jharkhand, ensuring your campaigns are hyper-targeted and highly relevant, resulting in lower CPCs and higher conversion rates."
         }
       },
       {
@@ -36,10 +36,10 @@ export default function FaqPage() {
       },
       {
         "@type": "Question",
-        "name": "What is the fastest way to generate leads: Meta Ads or Google Ads?",
+        "name": "What is the fastest way to acquire customers: Meta Ads or Google Ads?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The fastest way to generate leads depends on intent. Google Ads captures high-intent users actively searching for your service right now. Meta Ads (Facebook/Instagram) excel at generating demand and capturing passive users through highly visual, cost-effective campaigns."
+          "text": "The fastest way to acquire customers depends on intent. Google Ads captures high-intent users actively searching for your service right now. Meta Ads (Facebook/Instagram) excel at generating demand and capturing passive users through highly visual, cost-effective campaigns."
         }
       },
       {

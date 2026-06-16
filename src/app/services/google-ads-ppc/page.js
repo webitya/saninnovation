@@ -33,7 +33,7 @@ const plans = [
     glow: "rgba(239,68,68,0.25)",
     badge: "Most Popular",
     icon: "🔥",
-    ideal: "For businesses ready to scale leads",
+    ideal: "For businesses ready to scale conversions",
     features: [
       "Google Search + Display Ads",
       "Up to 5 Campaigns",
@@ -117,9 +117,9 @@ export default function GoogleAdsPpc() {
       {/* KEY BLOCK */}
       <section className="w-full px-4 pb-16">
         <div className="max-w-4xl mx-auto glass p-10 rounded-3xl border border-white/10">
-          <h2 className="text-3xl font-bold mb-6">Immediate Lead Generation</h2>
+          <h2 className="text-3xl font-bold mb-6">Immediate Customer Acquisition</h2>
           <p className="text-gray-400 text-lg mb-4">
-            The fastest way to generate leads depends on intent. Google Ads captures high-intent users actively searching for your service right now. Our certified experts ensure every click counts.
+            The fastest way to acquire customers depends on intent. Google Ads captures high-intent users actively searching for your service right now. Our certified experts ensure every click counts.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
             <div className="glass p-5 rounded-2xl border border-orange-500/20 text-center">
@@ -203,7 +203,7 @@ export default function GoogleAdsPpc() {
       {/* CTA */}
       <section className="w-full py-16 px-4">
         <div className="max-w-3xl mx-auto text-center glass p-10 rounded-3xl border border-orange-500/20">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Generate Leads <span className="text-gradient">Instantly?</span></h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Acquire Customers <span className="text-gradient">Instantly?</span></h2>
           <p className="text-gray-300 mb-8">Book a free PPC audit and discover how much ROI you&apos;re leaving on the table.</p>
           <Link href="/contact-us" className="bg-gradient-to-r from-orange-500 to-red-500 hover:opacity-90 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-[0_0_20px_rgba(249,115,22,0.4)]">
             Get a Free PPC Audit →

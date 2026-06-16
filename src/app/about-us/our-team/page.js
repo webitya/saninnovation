@@ -30,7 +30,7 @@ export default function OurTeam() {
              </div>
              <h2 className="text-2xl font-bold text-white mb-2">PPC & Meta Expert</h2>
              <p className="text-purple-400 mb-4">Meta Blueprint Certified</p>
-             <p className="text-gray-400">Master of high-intent lead generation and highly visual social campaigns.</p>
+             <p className="text-gray-400">Master of high-intent customer acquisition and highly visual social campaigns.</p>
           </div>
         </div>
       </div>

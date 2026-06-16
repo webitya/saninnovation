@@ -95,7 +95,7 @@ export default function Home() {
               <div className="glass p-8 rounded-2xl border border-white/10 hover:border-accent/50 transition-colors">
                 <div className="text-4xl mb-4">🎯</div>
                 <h3 className="text-xl font-bold mb-4">Meta Blueprint Certified</h3>
-                <p className="text-gray-400">Expert-level strategy and execution across Facebook and Instagram to drive high-intent leads and massive brand awareness.</p>
+                <p className="text-gray-400">Expert-level strategy and execution across Facebook and Instagram to drive high-intent conversions and massive brand awareness.</p>
               </div>
               <div className="glass p-8 rounded-2xl border border-white/10 hover:border-accent/50 transition-colors">
                 <div className="text-4xl mb-4">📍</div>

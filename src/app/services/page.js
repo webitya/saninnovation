@@ -20,7 +20,7 @@ const services = [
     href: "/services/google-ads-ppc",
     icon: "🎯",
     title: "Google Ads & PPC",
-    desc: "Immediate lead generation capturing high-intent users actively searching for your service right now.",
+    desc: "Immediate customer acquisition capturing high-intent users actively searching for your service right now.",
     color: "from-orange-500 to-red-500",
     glow: "rgba(249,115,22,0.15)",
     startingPrice: "₹10,000",
@@ -269,7 +269,7 @@ export default function ServicesHub() {
             <span className="text-gradient">in Ranchi & Beyond</span>
           </h1>
           <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            We offer a full suite of performance-driven marketing solutions designed to elevate your brand, capture high-intent leads, and dominate organic search.
+            We offer a full suite of performance-driven marketing solutions designed to elevate your brand, capture high-intent customers, and dominate organic search.
           </p>
         </div>
       </section>

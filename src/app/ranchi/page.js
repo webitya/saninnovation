@@ -22,7 +22,7 @@ export default function Ranchi() {
             The primary advantage is localized expertise. San Innovation understands the specific consumer behavior, regional competitive landscape, and language nuances of Ranchi and Jharkhand.
           </p>
           <p className="text-lg text-gray-300">
-            This ensures your campaigns are hyper-targeted and highly relevant, leading to lower CPCs and significantly higher conversion rates compared to large national firms.
+            This ensures your campaigns are hyper-targeted and highly relevant, resulting in lower CPCs and significantly higher conversion rates compared to large national firms.
           </p>
         </div>
 
