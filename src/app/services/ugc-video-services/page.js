@@ -1,7 +1,7 @@
 export const metadata = {
   title: "UGC Video Services: Authentic Content for High Conversions",
   description:
-    "High-Converting UGC Video Services for Meta & TikTok by San Innovation. Authenticity drives sales.",
+    "High-Converting UGC Video Services for Meta by San Innovation. Authenticity drives sales.",
 };
 
 import Link from "next/link";
@@ -20,7 +20,7 @@ const plans = [
       "1 Creator Sourced & Vetted",
       "Performance Script Writing",
       "1 Revision Round",
-      "Vertical Format (Reels/TikTok)",
+      "Vertical Format (Reels)",
       "Raw + Edited Files Delivered",
       "7–10 Day Turnaround",
     ],
@@ -39,7 +39,7 @@ const plans = [
       "Hook-Optimised Scripting",
       "2 Revision Rounds",
       "A/B Hook Variations",
-      "Ad-Ready Formats (Meta + TikTok)",
+      "Ad-Ready Formats (Meta)",
       "Subtitle Overlay Included",
       "Monthly Content Calendar",
     ],
@@ -76,7 +76,7 @@ export default function UgcVideoServices() {
           <span className="inline-block bg-purple-500/15 border border-purple-500/30 text-purple-400 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full mb-6">UGC Video Services</span>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-8 leading-tight">
             Authenticity Drives Sales: <br className="hidden md:block"/>
-            <span className="text-gradient">High-Converting UGC Video Services for Meta & TikTok</span>
+            <span className="text-gradient">High-Converting UGC Video Services for Meta</span>
           </h1>
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function UgcVideoServices() {
         <div className="max-w-4xl mx-auto glass p-8 rounded-3xl border-l-4 border-purple-500 bg-purple-900/10">
           <h2 className="text-2xl font-bold mb-4 text-white">What are UGC Videos?</h2>
           <p className="text-xl text-gray-300 leading-relaxed font-medium">
-            UGC (User Generated Content) Videos are authentic, unscripted videos created by real people to promote a product or service, delivering social proof that drastically outperforms polished studio ads on platforms like Meta, Instagram Reels, and TikTok.
+            UGC (User Generated Content) Videos are authentic, unscripted videos created by real people to promote a product or service, delivering social proof that drastically outperforms polished studio ads on platforms like Meta and Instagram Reels.
           </p>
         </div>
       </section>
@@ -133,7 +133,7 @@ export default function UgcVideoServices() {
             <div className="glass p-8 rounded-2xl border border-white/10 text-center hover:border-indigo-500/40 transition-colors group">
               <div className="text-4xl mb-4">📈</div>
               <h3 className="text-xl font-bold text-white mb-2">3. Ad Placement & Testing</h3>
-              <p className="text-gray-400 text-sm">We test multiple hooks, CTAs, and formats across Meta and TikTok to find your winning creative.</p>
+              <p className="text-gray-400 text-sm">We test multiple hooks, CTAs, and formats across Meta to find your winning creative.</p>
             </div>
           </div>
         </div>

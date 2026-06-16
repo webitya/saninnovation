@@ -38,7 +38,7 @@ export default function RefundPolicy() {
 
           <h2 className="text-2xl font-bold text-white mt-8 mb-4">3. Requesting a Refund</h2>
           <p>
-            To request a refund under the eligible conditions, please email our support team with your transaction details and reason for the request. We will review the request and respond within 3-5 business days.
+            To request a refund under the eligible conditions, please email our support team with your transaction details and reason for the request. We will review the request and respond within 3-5 business days. Approved refunds will be credited into your original payment methods within 5-7 days.
           </p>
 
           <h2 className="text-2xl font-bold text-white mt-8 mb-4">4. Contact Information</h2>
