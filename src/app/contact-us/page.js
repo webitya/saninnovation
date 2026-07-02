@@ -140,188 +140,193 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="page-container mx-auto contact-page w-full">
-      {/* ── HERO ── */}
-      <section className="relative w-full py-24 px-4 text-center overflow-hidden">
-        <div className="contact-hero-glow" />
-        <div className="contact-hero-glow2" />
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <span className="contact-badge">Get In Touch</span>
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mt-6 mb-6 leading-tight">
-            Let&apos;s Grow Your{" "}
-            <span className="text-gradient">Business Together</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Choose a plan that fits your goals, or reach out and we&apos;ll
-            craft a custom strategy just for you.
-          </p>
-        </div>
-      </section>
+    <div className="w-full px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl py-16">
+        {/* ── HERO ── */}
+        <section className="relative overflow-hidden rounded-4xl border border-white/10 bg-slate-950/80 px-6 py-10 md:px-10 md:py-12 shadow-[0_40px_120px_rgba(0,0,0,0.24)] mb-16">
+          <div className="contact-hero-glow" />
+          <div className="contact-hero-glow2" />
+          <div className="relative z-10 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] items-center">
+            <div>
+              <span className="contact-badge">Get In Touch</span>
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mt-6 mb-4">
+                Let&apos;s grow your business with smarter digital marketing.
+              </h1>
+              <p className="max-w-3xl text-base md:text-lg text-slate-300 leading-relaxed">
+                Choose a compact plan, schedule a quick call, or tell us what you need and we&apos;ll build a custom package around your growth goals.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                "Fast response within 24 hours",
+                "Ranchi-first campaign design",
+                "Clear pricing and deliverables",
+                "Dedicated account coordination",
+              ].map((item) => (
+                <div key={item} className="glass-soft rounded-3xl border border-white/10 p-5 text-sm text-slate-300">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      {/* ── PRICING PLANS ── */}
-      <section className="w-full py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Our SEO{" "}
-              <span className="text-gradient">Pricing Packages</span>
+        {/* ── PRICING PLANS ── */}
+      <section className="w-full py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 flex flex-col gap-4 text-center">
+            <p className="text-sm font-semibold uppercase tracking-wider text-sky-400">
+              Contact & pricing
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">
+              Select a compact growth plan or request a custom campaign.
             </h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Transparent, performance-driven pricing. All packages include
-              Google Business Profile (GBP) optimisation.
+            <p className="mx-auto max-w-3xl text-sm md:text-base text-slate-400">
+              Designed for businesses in Ranchi and nearby markets, these packages focus on lead generation, local SEO, and measurable ROI.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {plans.map((plan) => (
-              <div key={plan.id} className="pricing-card group relative">
+              <article
+                key={plan.id}
+                className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-2xl transition duration-300 hover:-translate-y-1 hover:border-sky-400/30"
+              >
                 {plan.badge && (
                   <div
-                    className={`pricing-badge bg-gradient-to-r ${plan.color}`}
+                    className={`absolute right-4 top-4 rounded-full bg-linear-to-r ${plan.color} px-4 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-lg shadow-slate-950/40`}
                   >
                     {plan.badge}
                   </div>
                 )}
-                <div
-                  className="pricing-glow"
-                  style={{ background: plan.glow }}
-                />
                 <div className="relative z-10">
                   <div
-                    className={`pricing-icon bg-gradient-to-br ${plan.color}`}
+                    className={`mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br ${plan.color} text-2xl`}
                   >
                     {plan.id === "starter" && "🚀"}
                     {plan.id === "growth" && "📈"}
                     {plan.id === "pro" && "⚡"}
-                    {plan.id === "enterprise" && "👑"}
+                    {plan.id === "enterprise" && "🏆"}
                   </div>
-                  <h3 className="text-2xl font-bold mt-4 mb-1">{plan.name}</h3>
-                  <p className="text-gray-500 text-sm mb-4">{plan.ideal}</p>
-                  <div className="pricing-price-row">
+                  <h3 className="text-xl font-semibold text-white">{plan.name}</h3>
+                  <p className="mt-2 text-sm text-slate-400">{plan.ideal}</p>
+                  <div className="mt-6 flex items-end gap-2">
                     <span
-                      className={`pricing-price bg-gradient-to-r ${plan.color} bg-clip-text text-transparent`}
+                      className={`text-3xl font-extrabold bg-clip-text text-transparent bg-linear-to-r ${plan.color}`}
                     >
                       {plan.price}
                     </span>
-                    <span className="text-gray-400 text-sm ml-1">
-                      {plan.priceLabel}
-                    </span>
+                    <span className="text-sm text-slate-500">{plan.priceLabel}</span>
                   </div>
-                  <div className="pricing-divider" />
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((f, i) => (
-                      <li key={i} className="pricing-feature">
-                        <span
-                          className={`pricing-check bg-gradient-to-r ${plan.color}`}
-                        />
-                        <span className="text-gray-300 text-sm">{f}</span>
+                  <div className="my-6 h-px bg-white/10" />
+                  <ul className="space-y-3">
+                    {plan.features.slice(0, 5).map((feature, index) => (
+                      <li key={index} className="flex items-start gap-3 text-sm text-slate-300">
+                        <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/15 text-sky-300">
+                          ✓
+                        </span>
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                   <a
                     href="#contact-form"
-                    className={`pricing-cta bg-gradient-to-r ${plan.color} hover:opacity-90 transition-opacity`}
+                    className={`mt-8 inline-flex w-full items-center justify-center rounded-full bg-linear-to-r ${plan.color} px-4 py-3 text-sm font-semibold text-white transition hover:opacity-95`}
                   >
-                    Get Started
+                    Choose {plan.name}
                   </a>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
-          <p className="text-center text-gray-500 mt-8 text-sm">
-            * All prices are in Indian Rupees (INR). GST extra as applicable.
-            Custom enterprise plans available on request.
+          <p className="mt-8 text-center text-sm text-slate-500">
+            * Prices exclude GST. Custom enterprise packages are available on request.
           </p>
         </div>
       </section>
 
-      {/* ── CONTACT SECTION ── */}
-      <section id="contact-form" className="w-full py-20 px-4 relative">
-        <div className="contact-section-glow" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Contact <span className="text-gradient">Us</span>
-            </h2>
-            <p className="text-gray-400 text-lg">
-              Fill in the form and our team will get back to you within 24 hours.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            {/* Info column */}
-            <div className="space-y-8">
-              <div className="glass p-8 rounded-3xl border border-white/10">
-                <h3 className="text-2xl font-bold mb-6">
-                  Get in <span className="text-gradient">Touch</span>
-                </h3>
-                <div className="space-y-5">
-                  {contactInfo.map((info) => (
-                    <a
-                      key={info.label}
-                      href={info.href}
-                      className="contact-info-item group"
-                    >
-                      <div className="contact-info-icon">{info.icon}</div>
-                      <div>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-0.5">
-                          {info.label}
-                        </p>
-                        <p className="text-white font-medium group-hover:text-accent transition-colors">
-                          {info.value}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="glass p-8 rounded-3xl border border-white/10">
-                <h3 className="text-xl font-bold mb-4">Why Choose Us?</h3>
-                <ul className="space-y-3 text-gray-300 text-sm">
-                  {[
-                    "✅ 5+ Years of proven local expertise in Jharkhand",
-                    "✅ Certified Google & Meta advertising partners",
-                    "✅ Transparent reporting — no hidden fees",
-                    "✅ Dedicated account manager for every client",
-                    "✅ Results-driven with measurable ROI",
-                    "✅ 24/7 priority support for enterprise clients",
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+      <section id="contact-form" className="w-full py-16">
+        <div className="mx-auto grid max-w-7xl gap-10 xl:grid-cols-2">
+          <div className="space-y-8">
+            <div className="rounded-3xl border border-white/10 bg-slate-950/80 p-8 shadow-xl">
+              <h2 className="text-2xl font-semibold text-white">Contact details</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-400">
+                Reach us directly or submit the form and our local marketing team will follow up quickly.
+              </p>
+              <div className="mt-8 space-y-4">
+                {contactInfo.map((info) => (
+                  <a
+                    key={info.label}
+                    href={info.href}
+                    className="group flex items-start gap-4 rounded-3xl border border-white/10 bg-white/5 p-4 transition hover:border-sky-400/30 hover:bg-sky-500/5"
+                  >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/10 text-lg text-sky-300">
+                      {info.icon}
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-slate-500">
+                        {info.label}
+                      </p>
+                      <p className="mt-1 text-sm font-medium text-white">
+                        {info.value}
+                      </p>
+                    </div>
+                  </a>
+                ))}
               </div>
             </div>
 
-            {/* Form column */}
-            <div className="glass p-8 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden">
-              <div className="form-glow" />
+            <div className="rounded-3xl border border-white/10 bg-slate-950/80 p-8 shadow-xl">
+              <h3 className="text-xl font-semibold text-white">Why partner with us?</h3>
+              <ul className="mt-6 space-y-3 text-sm text-slate-300">
+                {[
+                  "5+ years of digital marketing success in Jharkhand",
+                  "Google & Meta certified advertising partners",
+                  "Transparent reporting and no hidden fees",
+                  "Dedicated campaign coordination for every client",
+                  "Performance-focused delivery with clear ROI",
+                  "Priority support for higher-tier packages",
+                ].map((item, index) => (
+                  <li key={index} className="flex gap-3">
+                    <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
+                      ✓
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950/80 p-8 shadow-xl">
+            <div className="absolute inset-x-0 top-0 h-48 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.2),transparent_60%)] opacity-80" />
+            <div className="absolute right-0 top-24 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.18),transparent_60%)] opacity-70" />
+            <div className="relative z-10">
               {submitted ? (
-                <div className="flex flex-col items-center justify-center py-16 text-center relative z-10">
-                  <div className="text-6xl mb-6">🎉</div>
-                  <h3 className="text-3xl font-bold mb-4 text-gradient">
-                    Thank You!
+                <div className="flex min-h-90 flex-col items-center justify-center rounded-3xl bg-slate-950/90 p-10 text-center">
+                  <div className="mb-6 text-6xl">✅</div>
+                  <h3 className="text-3xl font-semibold text-white">
+                    Message sent
                   </h3>
-                  <p className="text-gray-300 text-lg max-w-sm">
-                    Your message has been received. Our team will contact you
-                    within 24 hours to discuss your project.
+                  <p className="mt-3 text-sm leading-7 text-slate-300">
+                    Thanks for reaching out. We’ll contact you within 24 hours to discuss the best marketing plan for your business.
                   </p>
                 </div>
               ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  className="space-y-6 relative z-10"
-                >
-                  <h3 className="text-2xl font-bold mb-6">
-                    Send Us a <span className="text-gradient">Message</span>
-                  </h3>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <p className="text-sm uppercase tracking-wider text-sky-400">
+                      Send a message
+                    </p>
+                    <h3 className="mt-3 text-2xl font-semibold text-white">
+                      Start a new campaign
+                    </h3>
+                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="form-group">
-                      <label className="form-label">Full Name *</label>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="text-sm font-medium text-slate-300">Full name *</span>
                       <input
                         type="text"
                         name="name"
@@ -329,11 +334,11 @@ export default function ContactUs() {
                         placeholder="John Doe"
                         value={formData.name}
                         onChange={handleChange}
-                        className="form-input"
+                        className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10"
                       />
-                    </div>
-                    <div className="form-group">
-                      <label className="form-label">Phone Number *</label>
+                    </label>
+                    <label className="block">
+                      <span className="text-sm font-medium text-slate-300">Phone number *</span>
                       <input
                         type="tel"
                         name="phone"
@@ -341,13 +346,13 @@ export default function ContactUs() {
                         placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="form-input"
+                        className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10"
                       />
-                    </div>
+                    </label>
                   </div>
 
-                  <div className="form-group">
-                    <label className="form-label">Email Address *</label>
+                  <label className="block">
+                    <span className="text-sm font-medium text-slate-300">Email address *</span>
                     <input
                       type="email"
                       name="email"
@@ -355,20 +360,20 @@ export default function ContactUs() {
                       placeholder="you@example.com"
                       value={formData.email}
                       onChange={handleChange}
-                      className="form-input"
+                      className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10"
                     />
-                  </div>
+                  </label>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="form-group">
-                      <label className="form-label">Service Needed</label>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="text-sm font-medium text-slate-300">Service needed</span>
                       <select
                         name="service"
                         value={formData.service}
                         onChange={handleChange}
-                        className="form-input"
+                        className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10"
                       >
-                        <option value="">Select a Service</option>
+                        <option value="">Select a service</option>
                         <option>SEO Services</option>
                         <option>Google Ads / PPC</option>
                         <option>Social Media Marketing</option>
@@ -377,51 +382,50 @@ export default function ContactUs() {
                         <option>Content Marketing</option>
                         <option>Custom Package</option>
                       </select>
-                    </div>
-                    <div className="form-group">
-                      <label className="form-label">Monthly Budget</label>
+                    </label>
+
+                    <label className="block">
+                      <span className="text-sm font-medium text-slate-300">Monthly budget</span>
                       <select
                         name="budget"
                         value={formData.budget}
                         onChange={handleChange}
-                        className="form-input"
+                        className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10"
                       >
-                        <option value="">Select Budget</option>
+                        <option value="">Select budget</option>
                         <option>₹8,000 – Starter</option>
                         <option>₹15,000 – Growth</option>
                         <option>₹20,000 – Pro</option>
                         <option>₹30,000 – Enterprise</option>
                         <option>Custom Budget</option>
                       </select>
-                    </div>
+                    </label>
                   </div>
 
-                  <div className="form-group">
-                    <label className="form-label">
-                      Tell us about your project
-                    </label>
+                  <label className="block">
+                    <span className="text-sm font-medium text-slate-300">Tell us about your project</span>
                     <textarea
                       name="message"
                       rows={5}
-                      placeholder="Describe your business goals, current challenges, target audience..."
+                      placeholder="Describe your goals, current challenges, and ideal outcome..."
                       value={formData.message}
                       onChange={handleChange}
-                      className="form-input resize-none"
+                      className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10 resize-none"
                     />
-                  </div>
+                  </label>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="form-submit"
+                    className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-linear-to-r from-blue-600 to-purple-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/30 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {loading ? (
-                      <span className="flex items-center gap-3 justify-center">
-                        <span className="submit-spinner" />
+                      <span className="inline-flex items-center gap-3">
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/50 border-t-white" />
                         Sending...
                       </span>
                     ) : (
-                      "Send Message →"
+                      "Send Message"
                     )}
                   </button>
                 </form>
@@ -430,277 +434,41 @@ export default function ContactUs() {
           </div>
         </div>
       </section>
+        </div>
 
       <style jsx>{`
-        /* Hero */
         .contact-hero-glow {
           position: absolute;
-          top: -100px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 700px;
-          height: 700px;
-          background: radial-gradient(
-            circle,
-            rgba(59, 130, 246, 0.18) 0%,
-            transparent 70%
-          );
+          top: -120px;
+          left: 20%;
+          width: 560px;
+          height: 560px;
+          background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 70%);
           pointer-events: none;
           z-index: 0;
         }
         .contact-hero-glow2 {
           position: absolute;
-          bottom: 0;
+          bottom: -80px;
           right: 0;
-          width: 400px;
-          height: 400px;
-          background: radial-gradient(
-            circle,
-            rgba(168, 85, 247, 0.12) 0%,
-            transparent 70%
-          );
+          width: 380px;
+          height: 380px;
+          background: radial-gradient(circle, rgba(168, 85, 247, 0.16) 0%, transparent 70%);
           pointer-events: none;
           z-index: 0;
         }
         .contact-badge {
-          display: inline-block;
-          background: linear-gradient(135deg, #3b82f6, #a855f7);
-          padding: 6px 20px;
-          border-radius: 999px;
-          font-size: 0.8rem;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: white;
-        }
-
-        /* Pricing Cards */
-        .pricing-card {
-          background: rgba(20, 20, 20, 0.7);
-          backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 24px;
-          padding: 28px 24px;
-          transition: transform 0.3s ease, border-color 0.3s ease,
-            box-shadow 0.3s ease;
-          overflow: hidden;
-        }
-        .pricing-card:hover {
-          transform: translateY(-6px);
-          border-color: rgba(255, 255, 255, 0.2);
-          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-        }
-        .pricing-badge {
-          position: absolute;
-          top: 16px;
-          right: 16px;
-          padding: 4px 12px;
-          border-radius: 999px;
-          font-size: 0.7rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
-          color: white;
-        }
-        .pricing-glow {
-          position: absolute;
-          top: -40px;
-          right: -40px;
-          width: 160px;
-          height: 160px;
-          border-radius: 50%;
-          filter: blur(50px);
-          opacity: 0.5;
-          pointer-events: none;
-          transition: opacity 0.3s ease;
-        }
-        .pricing-card:hover .pricing-glow {
-          opacity: 0.85;
-        }
-        .pricing-icon {
-          width: 48px;
-          height: 48px;
-          border-radius: 14px;
-          display: flex;
+          display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: 1.5rem;
-        }
-        .pricing-price-row {
-          display: flex;
-          align-items: flex-end;
-          margin-bottom: 8px;
-        }
-        .pricing-price {
-          font-size: 2rem;
-          font-weight: 800;
-          line-height: 1;
-        }
-        .pricing-divider {
-          height: 1px;
-          background: rgba(255, 255, 255, 0.08);
-          margin: 16px 0;
-        }
-        .pricing-feature {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-        .pricing-check {
-          width: 18px;
-          height: 18px;
-          border-radius: 50%;
-          flex-shrink: 0;
-          background-size: contain;
-          position: relative;
-        }
-        .pricing-check::after {
-          content: "✓";
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          color: white;
-          font-size: 10px;
-          font-weight: 900;
-        }
-        .pricing-cta {
-          display: block;
-          width: 100%;
-          text-align: center;
-          padding: 12px;
           border-radius: 999px;
+          background: linear-gradient(135deg, #38bdf8, #818cf8);
           color: white;
+          font-size: 0.75rem;
           font-weight: 700;
-          font-size: 0.95rem;
-          text-decoration: none;
-          transition: opacity 0.2s, transform 0.2s;
-        }
-        .pricing-cta:hover {
-          transform: scale(1.02);
-        }
-
-        /* Contact section */
-        .contact-section-glow {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 500px;
-          height: 500px;
-          background: radial-gradient(
-            circle,
-            rgba(168, 85, 247, 0.08) 0%,
-            transparent 70%
-          );
-          pointer-events: none;
-        }
-        .contact-info-item {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          text-decoration: none;
-          transition: transform 0.2s ease;
-        }
-        .contact-info-item:hover {
-          transform: translateX(4px);
-        }
-        .contact-info-icon {
-          width: 44px;
-          height: 44px;
-          background: rgba(59, 130, 246, 0.12);
-          border: 1px solid rgba(59, 130, 246, 0.2);
-          border-radius: 12px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 1.2rem;
-          flex-shrink: 0;
-        }
-
-        /* Form */
-        .form-glow {
-          position: absolute;
-          top: -80px;
-          right: -80px;
-          width: 300px;
-          height: 300px;
-          background: radial-gradient(
-            circle,
-            rgba(59, 130, 246, 0.1) 0%,
-            transparent 70%
-          );
-          pointer-events: none;
-        }
-        .form-group {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-        .form-label {
-          font-size: 0.8rem;
-          font-weight: 600;
+          letter-spacing: 0.12em;
+          padding: 0.65rem 1.25rem;
           text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: #9ca3af;
-        }
-        .form-input {
-          width: 100%;
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 12px;
-          padding: 12px 16px;
-          color: white;
-          font-size: 0.95rem;
-          outline: none;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease;
-          appearance: auto;
-        }
-        .form-input::placeholder {
-          color: rgba(255, 255, 255, 0.25);
-        }
-        .form-input:focus {
-          border-color: rgba(59, 130, 246, 0.6);
-          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-        }
-        .form-input option {
-          background: #0a0a0a;
-          color: white;
-        }
-        .form-submit {
-          width: 100%;
-          background: linear-gradient(135deg, #3b82f6, #a855f7);
-          color: white;
-          font-weight: 700;
-          font-size: 1.05rem;
-          padding: 14px;
-          border-radius: 999px;
-          border: none;
-          cursor: pointer;
-          transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
-          box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
-        }
-        .form-submit:hover:not(:disabled) {
-          opacity: 0.92;
-          transform: translateY(-2px);
-          box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
-        }
-        .form-submit:disabled {
-          opacity: 0.7;
-          cursor: not-allowed;
-        }
-        .submit-spinner {
-          width: 18px;
-          height: 18px;
-          border: 2px solid rgba(255, 255, 255, 0.3);
-          border-top-color: white;
-          border-radius: 50%;
-          animation: spin 0.7s linear infinite;
-          display: inline-block;
-        }
-        @keyframes spin {
-          to {
-            transform: rotate(360deg);
-          }
         }
       `}</style>
     </div>

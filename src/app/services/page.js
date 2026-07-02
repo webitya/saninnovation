@@ -15,6 +15,11 @@ const services = [
     color: "from-blue-500 to-cyan-500",
     glow: "rgba(59,130,246,0.15)",
     startingPrice: "₹8,000",
+    points: [
+      "Technical SEO audit & fixes",
+      "Content entity authority growth",
+      "Local search visibility for Ranchi brands",
+    ],
   },
   {
     href: "/services/google-ads-ppc",
@@ -24,6 +29,11 @@ const services = [
     color: "from-orange-500 to-red-500",
     glow: "rgba(249,115,22,0.15)",
     startingPrice: "₹10,000",
+    points: [
+      "Search & remarketing campaign setup",
+      "Conversion tracking and landing page alignment",
+      "Bid optimisation for better ROAS",
+    ],
   },
   {
     href: "/services/ugc-video-services",
@@ -33,6 +43,11 @@ const services = [
     color: "from-purple-500 to-pink-500",
     glow: "rgba(168,85,247,0.15)",
     startingPrice: "₹12,000",
+    points: [
+      "Creator-sourced performance video content",
+      "Meta-ready vertical ad formats",
+      "Testing hooks, captions, and thumbnails",
+    ],
   },
 ];
 
@@ -221,9 +236,9 @@ function PricingGrid({ plans }) {
   return (
     <div className={`grid grid-cols-1 ${plans.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'} gap-6`}>
       {plans.map((plan) => (
-        <div key={plan.name} className="group relative bg-[rgba(20,20,20,0.7)] backdrop-blur-xl border border-white/[0.08] rounded-3xl p-7 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 overflow-hidden">
+        <div key={plan.name} className="group relative bg-[rgba(20,20,20,0.7)] backdrop-blur-xl border border-white/8 rounded-3xl p-7 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 overflow-hidden">
           {plan.badge && (
-            <span className={`absolute top-4 right-4 bg-gradient-to-r ${plan.color} text-white text-[0.65rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full`}>
+            <span className={`absolute top-4 right-4 bg-linear-to-r ${plan.color} text-white text-[0.65rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full`}>
               {plan.badge}
             </span>
           )}
@@ -231,21 +246,21 @@ function PricingGrid({ plans }) {
           <div className="relative z-10">
             <h3 className="text-xl font-bold mt-1 mb-3">{plan.name}</h3>
             <div className="flex items-end gap-1 mb-1">
-              <span className={`text-3xl font-extrabold bg-gradient-to-r ${plan.color} bg-clip-text text-transparent`}>{plan.price}</span>
+              <span className={`text-3xl font-extrabold bg-linear-to-r ${plan.color} bg-clip-text text-transparent`}>{plan.price}</span>
               <span className="text-gray-400 text-sm mb-0.5">/ month</span>
             </div>
-            <div className="h-px bg-white/[0.08] my-4" />
+            <div className="h-px bg-white/8 my-4" />
             <ul className="space-y-2.5 mb-7">
               {plan.features.map((f, i) => (
                 <li key={i} className="flex items-center gap-2.5 text-sm text-gray-300">
-                  <span className={`w-4 h-4 rounded-full bg-gradient-to-r ${plan.color} flex-shrink-0 flex items-center justify-center text-[8px] text-white font-black`}>✓</span>
+                  <span className={`w-4 h-4 rounded-full bg-linear-to-r ${plan.color} shrink-0 flex items-center justify-center text-[8px] text-white font-black`}>✓</span>
                   {f}
                 </li>
               ))}
             </ul>
             <Link
               href="/contact-us"
-              className={`block w-full text-center py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r ${plan.color} hover:opacity-90 hover:scale-[1.02] transition-all`}
+              className={`block w-full text-center py-3 rounded-full text-sm font-bold text-white bg-linear-to-r ${plan.color} hover:opacity-90 hover:scale-[1.02] transition-all`}
             >
               Get Started →
             </Link>
@@ -258,103 +273,168 @@ function PricingGrid({ plans }) {
 
 export default function ServicesHub() {
   return (
-    <div className="page-container mx-auto">
-      {/* ── HERO ── */}
-      <section className="w-full py-24 px-4 text-center relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none -z-10" />
-        <div className="max-w-5xl mx-auto">
-          <span className="inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white text-xs font-bold uppercase tracking-widest px-5 py-1.5 rounded-full mb-6">Our Services</span>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-8 leading-tight">
-            Best Digital Marketing Services <br className="hidden md:block"/>
-            <span className="text-gradient">in Ranchi & Beyond</span>
-          </h1>
-          <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            We offer a full suite of performance-driven marketing solutions designed to elevate your brand, capture high-intent customers, and dominate organic search.
-          </p>
-        </div>
-      </section>
+    <div className="w-full px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl">
+        {/* ── HERO ── */}
+        <section className="relative overflow-hidden rounded-4xl bg-slate-950/80 border border-white/10 p-8 md:p-12 shadow-[0_40px_120px_rgba(0,0,0,0.28)] mb-16">
+          <div className="absolute inset-x-0 top-0 h-72 bg-linear-to-b from-blue-500/15 to-transparent pointer-events-none" />
+          <div className="relative z-10 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] items-center">
+            <div>
+              <span className="hero-badge mb-4 inline-flex">Our Services</span>
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+                Performance-led digital marketing for Jharkhand brands that need measurable growth.
+              </h1>
+              <p className="max-w-3xl text-base md:text-lg text-slate-300 leading-relaxed">
+                A compact suite of services built to win attention, convert demand, and scale revenue through SEO, PPC, and UGC video.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                "Lead-focused campaigns",
+                "Local market intelligence",
+                "Clear monthly reporting",
+                "Fast launch-ready execution",
+              ].map((item) => (
+                <div key={item} className="glass-soft rounded-[1.75rem] border border-white/10 p-5 text-sm text-slate-300">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      {/* ── SERVICE CARDS ── */}
-      <section className="w-full px-4 pb-20">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((s) => (
-            <Link
-              key={s.href}
-              href={s.href}
-              className="block glass p-8 rounded-3xl border border-white/10 hover:border-accent/50 transition-all hover:-translate-y-2 text-left group relative overflow-hidden"
-            >
-              <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full blur-[40px] pointer-events-none opacity-50 group-hover:opacity-80 transition-opacity" style={{background: s.glow}} />
-              <div className="relative z-10">
-                <div className="text-4xl mb-6">{s.icon}</div>
-                <h2 className="text-2xl font-bold mb-3 text-white group-hover:text-accent transition-colors">{s.title}</h2>
-                <p className="text-gray-400 mb-4">{s.desc}</p>
-                <span className={`inline-block bg-gradient-to-r ${s.color} bg-clip-text text-transparent font-bold text-lg`}>
-                  Starting at {s.startingPrice}/mo →
-                </span>
+        <section className="grid gap-8 lg:grid-cols-[1.75fr_1fr] mb-16 items-start">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {services.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                className="group relative overflow-hidden rounded-4xl border border-white/10 bg-slate-950/85 p-6 text-left shadow-[0_24px_80px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/30"
+              >
+                <div className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-slate-900/80 to-transparent opacity-90 pointer-events-none" />
+                <div className="relative z-10 flex h-full flex-col justify-between">
+                  <div>
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-3xl bg-slate-900/95 text-lg font-black text-white shadow-sm">
+                      {s.icon}
+                    </div>
+                    <h2 className="text-2xl font-semibold mb-3 text-white group-hover:text-accent transition-colors">
+                      {s.title}
+                    </h2>
+                    <p className="text-sm leading-relaxed text-slate-400 mb-5">{s.desc}</p>
+                    <ul className="space-y-3 text-sm text-slate-300">
+                      {s.points.map((point) => (
+                        <li key={point} className="flex items-start gap-3">
+                          <span className="mt-1 h-2.5 w-2.5 rounded-full bg-accent" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-sm text-slate-200">
+                    <div className="text-slate-400 uppercase tracking-[0.18em]">Starting price</div>
+                    <div className="rounded-full bg-slate-800/90 px-4 py-2 text-sm font-semibold text-white">{s.startingPrice} / month</div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="glass-soft rounded-4xl border border-white/10 p-8 shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Why San Innovation is the better choice</h2>
+            <ul className="space-y-4 text-slate-300">
+              <li className="rounded-3xl border border-white/10 bg-slate-950/70 p-5">
+                <p className="font-semibold text-white mb-2">Local expertise, national-level systems</p>
+                <p className="text-sm leading-relaxed">We blend Jharkhand market knowledge with modern digital processes so your campaigns hit the right audience quickly.</p>
+              </li>
+              <li className="rounded-3xl border border-white/10 bg-slate-950/70 p-5">
+                <p className="font-semibold text-white mb-2">Clear ROI focus</p>
+                <p className="text-sm leading-relaxed">Every strategy is built around conversions, not vanity metrics, with performance reporting that keeps you aligned.</p>
+              </li>
+              <li className="rounded-3xl border border-white/10 bg-slate-950/70 p-5">
+                <p className="font-semibold text-white mb-2">Responsive teams and faster launches</p>
+                <p className="text-sm leading-relaxed">A smaller, experienced team means faster onboarding, quicker campaign setups, and tighter ongoing optimisation.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="space-y-12 mb-16">
+          <div className="text-center max-w-3xl mx-auto">
+            <p className="text-sm uppercase tracking-[0.32em] text-slate-400 mb-4">Pricing simplified</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">Compact pricing plans for every growth stage</h2>
+            <p className="mt-4 text-base text-slate-400">Choose the service that matches your goals and budget, with transparent deliverables and predictable monthly support.</p>
+          </div>
+
+          <div className="grid gap-6">
+            <div className="rounded-4xl border border-white/10 bg-slate-950/80 p-8 shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
+              <div className="grid gap-6 lg:grid-cols-3">
+                <div>
+                  <span className="inline-flex rounded-full bg-blue-500/15 px-4 py-2 text-xs uppercase tracking-[0.25em] text-blue-300">SEO</span>
+                  <p className="mt-4 text-slate-300">Organic growth built on technical SEO, content authority, and local search visibility.</p>
+                </div>
+                <div>
+                  <span className="inline-flex rounded-full bg-orange-500/15 px-4 py-2 text-xs uppercase tracking-[0.25em] text-orange-300">PPC</span>
+                  <p className="mt-4 text-slate-300">High-intent search traffic with conversion-focused campaigns and optimisation.</p>
+                </div>
+                <div>
+                  <span className="inline-flex rounded-full bg-fuchsia-500/15 px-4 py-2 text-xs uppercase tracking-[0.25em] text-fuchsia-300">UGC</span>
+                  <p className="mt-4 text-slate-300">Authentic creatives that amplify brand trust and engagement across social feeds.</p>
+                </div>
               </div>
-            </Link>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              <div className="glass-soft rounded-[1.75rem] border border-white/10 p-6">
+                <h3 className="text-xl font-semibold text-white mb-3">Starter plans</h3>
+                <p className="text-sm text-slate-400">Good for small teams who need dependable marketing without complexity.</p>
+              </div>
+              <div className="glass-soft rounded-[1.75rem] border border-white/10 p-6">
+                <h3 className="text-xl font-semibold text-white mb-3">Growth plans</h3>
+                <p className="text-sm text-slate-400">Best for brands ready to scale traffic, leads, and campaign performance.</p>
+              </div>
+              <div className="glass-soft rounded-[1.75rem] border border-white/10 p-6">
+                <h3 className="text-xl font-semibold text-white mb-3">Scale plans</h3>
+                <p className="text-sm text-slate-400">For businesses who want full-service execution and aggressive expansion.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="grid gap-6 md:grid-cols-3 mb-16">
+          {[
+            {
+              title: "Plan",
+              text: "Start with a clear strategy so every campaign begins with measurable goals and a tight roadmap.",
+            },
+            {
+              title: "Launch",
+              text: "Deploy campaigns quickly with data-backed ads, SEO fixes, and creator-led content built for conversion.",
+            },
+            {
+              title: "Improve",
+              text: "Iterate with weekly insights, tests, and optimization to keep performance moving in the right direction.",
+            },
+          ].map((item) => (
+            <div key={item.title} className="glass-soft rounded-[1.75rem] border border-white/10 p-7">
+              <h3 className="text-xl font-semibold text-white mb-3">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-slate-400">{item.text}</p>
+            </div>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* ── SEO PRICING ── */}
-      <section className="w-full py-20 px-4 border-t border-white/10 relative overflow-hidden" id="seo-pricing">
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-600/8 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-12">
-            <span className="inline-block bg-blue-500/15 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full mb-4">📈 SEO Services</span>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">SEO <span className="text-gradient">Pricing Plans</span></h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">All packages include Google Business Profile (GBP) optimisation, comprehensive keyword research, and monthly performance reporting.</p>
-          </div>
-          <PricingGrid plans={seoPricing} />
-        </div>
-      </section>
-
-      {/* ── PPC PRICING ── */}
-      <section className="w-full py-20 px-4 border-t border-white/10 relative overflow-hidden" id="ppc-pricing">
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-orange-600/8 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-12">
-            <span className="inline-block bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full mb-4">🎯 Google Ads & PPC</span>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">PPC <span className="text-gradient">Pricing Plans</span></h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">Management fees only — ad spend is billed directly by Google. All plans include conversion tracking, A/B testing, and data-driven optimisation.</p>
-          </div>
-          <PricingGrid plans={ppcPricing} />
-        </div>
-      </section>
-
-      {/* ── UGC PRICING ── */}
-      <section className="w-full py-20 px-4 border-t border-white/10 relative overflow-hidden" id="ugc-pricing">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/8 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-12">
-            <span className="inline-block bg-purple-500/15 border border-purple-500/30 text-purple-400 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full mb-4">🎥 UGC Video Services</span>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">UGC Video <span className="text-gradient">Pricing Plans</span></h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">Authentic content that converts. All packages include creator sourcing, scripting, and ad-ready final deliverables.</p>
-          </div>
-          <PricingGrid plans={ugcPricing} />
-        </div>
-      </section>
-
-      {/* ── CTA BANNER ── */}
-      <section className="w-full py-20 px-4 border-t border-white/10">
-        <div className="max-w-4xl mx-auto text-center glass p-12 rounded-3xl border border-purple-500/20 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[80px] pointer-events-none -z-10" />
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Need a <span className="text-gradient">Custom Package?</span></h2>
-          <p className="text-lg text-gray-300 mb-8 max-w-xl mx-auto">
-            Every business is unique. Contact us for a tailored strategy and pricing that fits your exact requirements.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact-us" className="bg-gradient-to-r from-blue-500 to-purple-600 hover:opacity-90 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)]">
-              Contact Us →
+        <section className="glass-soft rounded-4xl border border-accent/20 bg-blue-900/10 p-10 text-center shadow-[0_30px_80px_rgba(0,0,0,0.18)] mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Need a tailored blend of services?</h2>
+          <p className="max-w-3xl mx-auto text-slate-300 mb-8">If you want a custom package that combines the right mix of SEO, PPC, and UGC, we’ll design it around your revenue goals and market opportunity.</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link href="/contact-us" className="inline-flex items-center justify-center rounded-full bg-linear-to-r from-blue-500 to-purple-600 px-8 py-4 text-base font-semibold text-white shadow-[0_0_25px_rgba(59,130,246,0.3)] transition-all hover:opacity-95">
+              Contact Us
             </Link>
-            <a href="tel:9470352144" className="glass hover:bg-white/5 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all border border-white/10">
-              📞 Call: 9470352144
+            <a href="tel:9470352144" className="inline-flex items-center justify-center rounded-full border border-white/10 bg-slate-950/80 px-8 py-4 text-base font-semibold text-white transition-all hover:bg-slate-900">
+              Call: 9470352144
             </a>
           </div>
-          <p className="text-xs text-gray-500 mt-6">* All prices are in Indian Rupees (INR). GST extra as applicable.</p>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

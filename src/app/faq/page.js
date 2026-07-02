@@ -58,18 +58,28 @@ export default function FaqPage() {
       <Script id="faq-schema" type="application/ld+json" strategy="afterInteractive">
         {JSON.stringify(faqSchema)}
       </Script>
-      <div className="page-container mx-auto py-20">
-        <div className="max-w-4xl w-full">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-12 text-center">
-            Frequently Asked <span className="text-gradient">Questions</span>
-          </h1>
-          
-          <div className="space-y-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl py-16">
+          <section className="mb-10 grid gap-4 md:grid-cols-[1.1fr_0.9fr] items-end">
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-accent mb-3">FAQ</p>
+              <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+                Frequently asked questions about our Ranchi marketing services.
+              </h1>
+            </div>
+            <p className="text-sm leading-relaxed text-slate-400 md:max-w-md">
+              Answers written in plain language so you can understand how our local SEO, PPC, UGC, and performance systems work.
+            </p>
+          </section>
+
+          <div className="grid gap-4">
             {faqSchema.mainEntity.map((faq, idx) => (
-              <div key={idx} className="glass p-8 rounded-3xl border border-white/10 hover:border-accent/50 transition-colors">
-                <h3 className="text-xl font-bold text-white mb-4">Q: {faq.name}</h3>
-                <p className="text-gray-300 text-lg leading-relaxed">
-                  <span className="font-semibold text-accent mr-2">A:</span>
+              <div key={idx} className="glass-soft rounded-4xl border border-white/10 p-6 md:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 hover:border-accent/30">
+                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                  <h3 className="text-lg md:text-xl font-semibold text-white leading-snug md:max-w-2xl">Q: {faq.name}</h3>
+                  <span className="text-xs uppercase tracking-[0.35em] text-slate-400">Answer</span>
+                </div>
+                <p className="mt-4 text-sm md:text-base leading-7 text-slate-300">
                   {faq.acceptedAnswer.text}
                 </p>
               </div>
