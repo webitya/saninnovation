@@ -7,8 +7,8 @@ import Link from "next/link";
 
 export default function AboutUs() {
   return (
-    <div className="flex flex-col items-center w-full px-4 py-20">
-      <div className="max-w-4xl w-full">
+    <div className="page-container mx-auto">
+      <div className="max-w-4xl w-full py-20">
         <h1 className="text-4xl md:text-6xl font-extrabold mb-12 text-center">
           San Innovation Eservice Pvt. Ltd.: <br className="hidden md:block"/>
           <span className="text-gradient">Built on Performance, Driven by Trust</span>

@@ -140,7 +140,7 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="contact-page w-full">
+    <div className="page-container mx-auto contact-page w-full">
       {/* ── HERO ── */}
       <section className="relative w-full py-24 px-4 text-center overflow-hidden">
         <div className="contact-hero-glow" />

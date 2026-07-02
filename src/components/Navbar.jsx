@@ -39,38 +39,38 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed w-full z-50 top-0 left-0 transition-all duration-300 ${
+        className={`fixed w-full z-50 top-0 left-0 transition-all duration-350 ${
           scrolled
-            ? "glass border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]"
-            : "glass border-b border-white/10"
+            ? "bg-white/95 backdrop-blur-md border-b border-slate-200/50 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+            : "bg-white/90 backdrop-blur-md border-b border-slate-100"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16">
             {/* ── Logo ── */}
-            <Link href="/" className="text-2xl font-bold tracking-tighter flex-shrink-0">
-              San <span className="text-gradient">Innovation</span>
+            <Link href="/" className="text-xl font-extrabold tracking-tight shrink-0 text-slate-900 hover:opacity-90 transition-opacity">
+              San <span className="text-gradient font-black">Innovation</span>
             </Link>
 
             {/* ── Desktop Links ── */}
-            <div className="hidden lg:flex items-baseline space-x-1">
+            <div className="hidden lg:flex items-center space-x-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-3 py-2 rounded-md text-sm font-medium transition-colors group ${
+                  className={`relative px-3.5 py-1.5 rounded-lg text-[13px] font-medium tracking-wide transition-colors group ${
                     pathname === link.href
-                      ? "text-white"
-                      : "text-gray-400 hover:text-white"
+                      ? "text-slate-950 font-semibold"
+                      : "text-slate-600 hover:text-slate-950"
                   }`}
                 >
                   {link.label}
                   {/* Active underline */}
                   <span
-                    className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 ${
+                    className={`absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-blue-600 transition-all duration-300 ${
                       pathname === link.href
-                        ? "w-4/5 opacity-100"
-                        : "w-0 opacity-0 group-hover:w-4/5 group-hover:opacity-100"
+                        ? "w-[calc(100%-24px)] opacity-100"
+                        : "w-0 opacity-0 group-hover:w-[calc(100%-24px)] group-hover:opacity-100"
                     }`}
                   />
                 </Link>
@@ -81,7 +81,7 @@ export default function Navbar() {
             <div className="hidden lg:block">
               <Link
                 href="/contact-us"
-                className="bg-accent hover:bg-blue-600 text-white px-5 py-2.5 rounded-full font-medium transition-all shadow-[0_0_15px_rgba(59,130,246,0.5)] hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] text-sm"
+                className="bg-slate-950 hover:bg-slate-800 text-white px-4 py-2 rounded-full font-semibold transition-all duration-300 shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] text-[13px]"
               >
                 Get a Quote
               </Link>
@@ -93,21 +93,21 @@ export default function Navbar() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors gap-[5px] focus:outline-none focus:ring-2 focus:ring-accent"
+              className="lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-xl border border-slate-200/80 bg-slate-50/80 hover:bg-slate-100 transition-all duration-300 gap-1.25 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <span
-                className={`block w-5 h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${
-                  menuOpen ? "rotate-45 translate-y-[7px]" : ""
+                className={`block w-4.5 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center ${
+                  menuOpen ? "rotate-45 translate-y-1.25" : ""
                 }`}
               />
               <span
-                className={`block w-5 h-[2px] bg-white rounded-full transition-all duration-300 ${
+                className={`block w-4.5 h-0.5 bg-slate-800 rounded-full transition-all duration-300 ${
                   menuOpen ? "opacity-0 scale-x-0" : ""
                 }`}
               />
               <span
-                className={`block w-5 h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${
-                  menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
+                className={`block w-4.5 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center ${
+                  menuOpen ? "-rotate-45 -translate-y-1.25" : ""
                 }`}
               />
             </button>
@@ -123,21 +123,21 @@ export default function Navbar() {
       >
         {/* Backdrop */}
         <div
-          className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+          className="absolute inset-0 bg-slate-950/40 backdrop-blur-xs"
           onClick={() => setMenuOpen(false)}
         />
 
         {/* Drawer */}
         <aside
-          className={`absolute top-0 right-0 h-full w-[min(320px,90vw)] bg-[#0a0a0a] border-l border-white/10 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+          className={`absolute top-0 right-0 h-full w-[min(300px,85vw)] bg-white border-l border-slate-100 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           {/* Drawer header */}
-          <div className="flex items-center justify-between px-6 h-20 border-b border-white/10 flex-shrink-0">
+          <div className="flex items-center justify-between px-5 h-16 border-b border-slate-100 shrink-0">
             <Link
               href="/"
-              className="text-xl font-bold tracking-tighter"
+              className="text-lg font-bold tracking-tight text-slate-900"
               onClick={() => setMenuOpen(false)}
             >
               San <span className="text-gradient">Innovation</span>
@@ -145,39 +145,30 @@ export default function Navbar() {
             <button
               aria-label="Close menu"
               onClick={() => setMenuOpen(false)}
-              className="w-9 h-9 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-gray-400 hover:text-white"
+              className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors text-slate-500 hover:text-slate-800 text-sm font-medium"
             >
               ✕
             </button>
           </div>
 
           {/* Nav links */}
-          <nav className="flex-1 overflow-y-auto px-4 py-6">
+          <nav className="flex-1 overflow-y-auto px-3 py-4">
             <ul className="space-y-1">
               {navLinks.map((link, i) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-medium transition-all duration-200 ${
+                    className={`group flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-medium transition-all duration-200 ${
                       pathname === link.href
-                        ? "bg-accent/15 text-white border border-accent/30"
-                        : "text-gray-400 hover:text-white hover:bg-white/5"
+                        ? "bg-blue-50 text-blue-600 font-semibold border border-blue-100/50"
+                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                     }`}
-                    style={{ animationDelay: `${i * 40}ms` }}
                   >
-                    <span className="text-lg">
-                      {link.href === "/" && "🏠"}
-                      {link.href === "/about-us" && "👥"}
-                      {link.href === "/services" && "⚡"}
-                      {link.href === "/ranchi" && "📍"}
-                      {link.href === "/faq" && "❓"}
-                      {link.href === "/contact-us" && "✉️"}
-                    </span>
-                    {link.label}
-                    {pathname === link.href && (
-                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-accent" />
-                    )}
+                    <span className={`inline-flex h-1.5 w-1.5 rounded-full transition-colors duration-200 ${
+                      pathname === link.href ? "bg-blue-500" : "bg-slate-300 group-hover:bg-slate-500"
+                    }`} />
+                    <span>{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -185,20 +176,22 @@ export default function Navbar() {
           </nav>
 
           {/* Drawer footer CTA */}
-          <div className="px-4 pb-8 pt-4 border-t border-white/10 flex-shrink-0 space-y-3">
+          <div className="px-4 pb-6 pt-4 border-t border-slate-100 shrink-0 space-y-2">
             <Link
               href="/contact-us"
               onClick={() => setMenuOpen(false)}
-              className="block w-full text-center bg-gradient-to-r from-blue-500 to-purple-600 hover:opacity-90 text-white px-6 py-3.5 rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)] text-sm"
+              className="block w-full text-center bg-slate-950 hover:bg-slate-800 text-white px-5 py-3 rounded-full font-semibold transition-all shadow-md text-xs"
             >
-              Get a Free Quote →
+              Get a Free Quote
             </Link>
-            <div className="flex items-center justify-center gap-4 text-sm text-gray-500">
-              <a href="tel:9470352144" className="hover:text-accent transition-colors">
-                📞 9470352144
-              </a>
-            </div>
+            <a
+              href="tel:9470352144"
+              className="flex items-center justify-center gap-2 w-full text-center border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 px-5 py-3 rounded-full font-semibold transition-all text-xs"
+            >
+              📞 Call 9470352144
+            </a>
           </div>
+
         </aside>
       </div>
     </>

@@ -98,7 +98,7 @@ const processSteps = [
 
 export default function GoogleAdsPpc() {
   return (
-    <div className="flex flex-col items-center w-full">
+    <div className="page-container mx-auto">
       {/* HERO */}
       <section className="w-full py-24 px-4 text-center relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-600/15 rounded-full blur-[120px] pointer-events-none -z-10" />

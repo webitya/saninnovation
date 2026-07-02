@@ -58,7 +58,7 @@ export default function FaqPage() {
       <Script id="faq-schema" type="application/ld+json" strategy="afterInteractive">
         {JSON.stringify(faqSchema)}
       </Script>
-      <div className="flex flex-col items-center w-full px-4 py-20">
+      <div className="page-container mx-auto py-20">
         <div className="max-w-4xl w-full">
           <h1 className="text-4xl md:text-6xl font-extrabold mb-12 text-center">
             Frequently Asked <span className="text-gradient">Questions</span>
