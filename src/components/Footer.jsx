@@ -1,114 +1,166 @@
 import Link from "next/link";
+import {
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaArrowRight,
+} from "react-icons/fa";
+
+const serviceLinks = [
+  { href: "/services/seo-services", label: "SEO Services" },
+  { href: "/services/google-ads-ppc", label: "Google Ads & PPC" },
+  { href: "/services/ugc-video-services", label: "UGC Video Services" },
+];
+
+const companyLinks = [
+  { href: "/about-us", label: "About Us" },
+  { href: "/ranchi", label: "Local Agency in Ranchi" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact-us", label: "Contact Us" },
+];
+
+const policyLinks = [
+  { href: "/shipping-policy", label: "Shipping Policy" },
+  { href: "/refund-policy", label: "Refund Policy" },
+  { href: "/cancellation-returns", label: "Cancellation & Returns" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-of-service", label: "Terms of Service" },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-slate-200/60 mt-20 pt-16 pb-12 text-slate-600 font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Contrast Banner Card */}
-        <div className="p-8 md:p-10 rounded-3xl mb-12 bg-slate-950 text-white shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+    <footer className="bg-[#080808] border-t border-white/8 text-white">
+      {/* ── CTA Banner ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-0">
+        <div className="bg-blue-600 rounded-[5px] p-8 md:p-10 mb-12">
           <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-slate-400 mb-2.5 font-semibold">Ready for measurable growth?</p>
-              <h2 className="text-2xl md:text-3.5xl font-extrabold text-white leading-tight">Start your next digital campaign with clarity and confidence.</h2>
-              <p className="text-slate-400 mt-3 text-sm max-w-2xl leading-relaxed">
+              <p className="text-xs uppercase tracking-[0.25em] text-blue-200 mb-2 font-semibold">
+                Ready for measurable growth?
+              </p>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight">
+                Start your next digital campaign with clarity and confidence.
+              </h2>
+              <p className="text-blue-100 mt-3 text-sm leading-relaxed max-w-2xl">
                 Local expertise. Transparent reporting. A performance-driven team that helps your brand win online in Jharkhand and beyond.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
-              <Link href="/contact-us" className="inline-flex items-center justify-center rounded-full bg-white hover:bg-slate-100 px-6 py-3 text-[13px] font-bold text-slate-950 shadow-md hover:shadow-lg transition-all duration-300">
-                Book a Free Consultation
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-white hover:bg-gray-100 px-6 py-3 text-[13px] font-bold text-blue-700 transition-all duration-200"
+              >
+                Book a Free Consultation <FaArrowRight size={11} />
               </Link>
-              <a href="tel:9470352144" className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 hover:bg-white/10 px-6 py-3 text-[13px] font-bold text-white transition-all duration-300">
-                Call 9470352144
+              <a
+                href="tel:9470352144"
+                className="inline-flex items-center justify-center gap-2 rounded-[5px] border border-white/30 bg-white/10 hover:bg-white/20 px-6 py-3 text-[13px] font-bold text-white transition-all duration-200"
+              >
+                <FaPhone size={11} /> Call 9470352144
               </a>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Links Grid */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
-          <div className="space-y-4">
-            <Link href="/" className="text-xl font-extrabold tracking-tight block text-slate-900 hover:opacity-90 transition-opacity">
-              San <span className="text-gradient font-black">Innovation</span>
+      {/* ── Links Grid ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1fr]">
+          {/* Brand Column */}
+          <div className="space-y-5">
+            <Link
+              href="/"
+              className="text-[17px] font-extrabold tracking-tight block text-white hover:text-blue-400 transition-colors"
+            >
+              San <span className="text-blue-500">Innovation</span>
             </Link>
-            <p className="text-slate-500 text-[13px] leading-relaxed max-w-sm">
+            <p className="text-gray-500 text-[13px] leading-relaxed max-w-sm">
               Performance-driven digital marketing for businesses in Ranchi and Jharkhand, built around measurable growth and local expertise.
             </p>
-            <div className="space-y-2 text-[13px] text-slate-500">
-              <p>
-                <span className="font-semibold text-slate-800">Phone:</span>{" "}
-                <a href="tel:9470352144" className="text-slate-600 hover:text-blue-600 transition-colors font-medium">9470352144</a>
-              </p>
-              <p>
-                <span className="font-semibold text-slate-800">Email:</span>{" "}
-                <a href="mailto:info@saninnovation.in" className="text-slate-600 hover:text-blue-600 transition-colors font-medium">info@saninnovation.in</a>
-              </p>
+            <div className="space-y-2.5 text-[13px]">
+              <a
+                href="tel:9470352144"
+                className="flex items-center gap-2.5 text-gray-400 hover:text-white transition-colors group"
+              >
+                <FaPhone size={12} className="text-blue-500 shrink-0" />
+                9470352144
+              </a>
+              <a
+                href="mailto:info@saninnovation.in"
+                className="flex items-center gap-2.5 text-gray-400 hover:text-white transition-colors"
+              >
+                <FaEnvelope size={12} className="text-blue-500 shrink-0" />
+                info@saninnovation.in
+              </a>
+              <div className="flex items-center gap-2.5 text-gray-400">
+                <FaMapMarkerAlt size={12} className="text-blue-500 shrink-0" />
+                Ranchi, Jharkhand, India
+              </div>
             </div>
           </div>
 
+          {/* Services */}
           <div>
-            <h3 className="text-xs font-bold mb-4 uppercase tracking-[0.2em] text-slate-800">Services</h3>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link href="/services/seo-services" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">SEO Services</Link>
-              </li>
-              <li>
-                <Link href="/services/google-ads-ppc" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Google Ads & PPC</Link>
-              </li>
-              <li>
-                <Link href="/services/ugc-video-services" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">UGC Video Services</Link>
-              </li>
+            <h3 className="text-[11px] font-bold mb-4 uppercase tracking-[0.2em] text-gray-500">
+              Services
+            </h3>
+            <ul className="space-y-2.5">
+              {serviceLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-[13px] text-gray-400 hover:text-white hover:pl-1 transition-all duration-150 block font-medium"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
+          {/* Company */}
           <div>
-            <h3 className="text-xs font-bold mb-4 uppercase tracking-[0.2em] text-slate-800">Company</h3>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link href="/about-us" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">About Us</Link>
-              </li>
-              <li>
-                <Link href="/about-us/our-team" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Our Team</Link>
-              </li>
-              <li>
-                <Link href="/ranchi" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Local Agency in Ranchi</Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">FAQ</Link>
-              </li>
+            <h3 className="text-[11px] font-bold mb-4 uppercase tracking-[0.2em] text-gray-500">
+              Company
+            </h3>
+            <ul className="space-y-2.5">
+              {companyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-[13px] text-gray-400 hover:text-white hover:pl-1 transition-all duration-150 block font-medium"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
+          {/* Policies */}
           <div>
-            <h3 className="text-xs font-bold mb-4 uppercase tracking-[0.2em] text-slate-800">Policies</h3>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link href="/shipping-policy" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Shipping Policy</Link>
-              </li>
-              <li>
-                <Link href="/refund-policy" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Refund Policy</Link>
-              </li>
-              <li>
-                <Link href="/cancellation-returns" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Cancellation & Returns</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-bold mb-4 uppercase tracking-[0.2em] text-slate-800">Legal</h3>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link href="/privacy-policy" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Privacy Policy</Link>
-              </li>
-              <li>
-                <Link href="/terms-of-service" className="text-slate-500 hover:text-blue-600 transition-colors font-medium">Terms of Service</Link>
-              </li>
+            <h3 className="text-[11px] font-bold mb-4 uppercase tracking-[0.2em] text-gray-500">
+              Legal
+            </h3>
+            <ul className="space-y-2.5">
+              {policyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-[13px] text-gray-400 hover:text-white hover:pl-1 transition-all duration-150 block font-medium"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-100 text-center text-slate-400 text-xs">
-          &copy; {new Date().getFullYear()} San Innovation Eservice Pvt. Ltd. All rights reserved.
+        {/* Bottom Bar */}
+        <div className="mt-10 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-3 text-gray-600 text-xs">
+          <p>© {new Date().getFullYear()} San Innovation Eservice Pvt. Ltd. All rights reserved.</p>
+          <p className="text-gray-700">Made in Ranchi, Jharkhand</p>
         </div>
       </div>
     </footer>

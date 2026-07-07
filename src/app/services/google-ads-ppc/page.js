@@ -5,15 +5,23 @@ export const metadata = {
 };
 
 import Link from "next/link";
+import {
+  FaBullseye,
+  FaArrowRight,
+  FaCheckCircle,
+  FaChartBar,
+  FaMousePointer,
+  FaCog,
+  FaRocket,
+  FaPhone,
+} from "react-icons/fa";
+import { MdTrendingUp } from "react-icons/md";
 
 const plans = [
   {
     name: "Essentials",
     price: "₹10,000",
-    color: "from-orange-400 to-amber-500",
-    glow: "rgba(251,146,60,0.25)",
     badge: null,
-    icon: "🎯",
     ideal: "Great for testing paid channels",
     features: [
       "Google Search Ads Setup",
@@ -29,10 +37,7 @@ const plans = [
   {
     name: "Performance",
     price: "₹18,000",
-    color: "from-red-500 to-rose-500",
-    glow: "rgba(239,68,68,0.25)",
     badge: "Most Popular",
-    icon: "🔥",
     ideal: "For businesses ready to scale conversions",
     features: [
       "Google Search + Display Ads",
@@ -49,10 +54,7 @@ const plans = [
   {
     name: "Domination",
     price: "₹30,000",
-    color: "from-violet-500 to-purple-600",
-    glow: "rgba(139,92,246,0.25)",
     badge: "Best ROI",
-    icon: "👑",
     ideal: "For market leaders & high-spend brands",
     features: [
       "Full Google Ads Suite",
@@ -72,144 +74,153 @@ const plans = [
 const processSteps = [
   {
     step: "01",
+    icon: FaChartBar,
     title: "Discovery & Audit",
     desc: "We analyse your business, competitors, and target audience to craft a data-backed PPC strategy.",
-    color: "bg-orange-500",
   },
   {
     step: "02",
+    icon: FaCog,
     title: "Campaign Build",
     desc: "Precision keyword targeting, compelling ad copy, and optimised landing pages to maximise your Quality Score.",
-    color: "bg-red-500",
   },
   {
     step: "03",
+    icon: FaMousePointer,
     title: "Launch & Optimise",
     desc: "Continuous bid management, A/B testing, and negative keyword refinement to reduce CPA and boost conversions.",
-    color: "bg-violet-500",
   },
   {
     step: "04",
+    icon: MdTrendingUp,
     title: "Scale & Report",
     desc: "Transparent dashboards with real-time data. We scale what works and cut what doesn't — pure performance.",
-    color: "bg-emerald-500",
   },
+];
+
+const statsData = [
+  { value: "500+", label: "Campaigns Managed" },
+  { value: "4.8×", label: "Average ROAS" },
+  { value: "-35%", label: "Avg. CPA Reduction" },
 ];
 
 export default function GoogleAdsPpc() {
   return (
-    <div className="page-container mx-auto">
-      {/* HERO */}
-      <section className="w-full py-24 px-4 text-center relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-600/15 rounded-full blur-[120px] pointer-events-none -z-10" />
-        <div className="max-w-4xl mx-auto">
-          <span className="inline-block bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full mb-6">Google Ads & PPC</span>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-8 leading-tight">
-            Targeted Growth with <br className="hidden md:block"/>
-            <span className="text-gradient">Google Ads & PPC Services</span>
-          </h1>
-          <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
-            Capture high-intent users actively searching for your services. As a leading PPC company in India, we deliver campaigns engineered for maximum ROI.
-          </p>
-        </div>
-      </section>
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto space-y-4">
 
-      {/* KEY BLOCK */}
-      <section className="w-full px-4 pb-16">
-        <div className="max-w-4xl mx-auto glass p-10 rounded-3xl border border-white/10">
-          <h2 className="text-3xl font-bold mb-6">Immediate Customer Acquisition</h2>
-          <p className="text-gray-400 text-lg mb-4">
-            The fastest way to acquire customers depends on intent. Google Ads captures high-intent users actively searching for your service right now. Our certified experts ensure every click counts.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-            <div className="glass p-5 rounded-2xl border border-orange-500/20 text-center">
-              <p className="text-3xl font-extrabold text-orange-400">500+</p>
-              <p className="text-sm text-gray-400">Campaigns Managed</p>
+        {/* ── HERO ── */}
+        <section className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 md:p-10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[400px] h-[300px] bg-blue-600/8 rounded-full blur-[100px] pointer-events-none" />
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 bg-blue-600/10 border border-blue-600/20 text-blue-400 text-[11px] font-bold uppercase tracking-[0.15em] px-3 py-1.5 rounded-[5px] mb-5">
+              <FaBullseye size={10} /> Google Ads & PPC
             </div>
-            <div className="glass p-5 rounded-2xl border border-red-500/20 text-center">
-              <p className="text-3xl font-extrabold text-red-400">4.8x</p>
-              <p className="text-sm text-gray-400">Average ROAS</p>
-            </div>
-            <div className="glass p-5 rounded-2xl border border-violet-500/20 text-center">
-              <p className="text-3xl font-extrabold text-violet-400">-35%</p>
-              <p className="text-sm text-gray-400">Avg. CPA Reduction</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PROCESS */}
-      <section className="w-full px-4 pb-20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Our <span className="text-gradient">PPC Process</span></h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {processSteps.map((s) => (
-              <div key={s.step} className="glass p-8 rounded-3xl border border-white/10 hover:border-white/20 transition-all group">
-                <span className={`inline-flex items-center justify-center w-10 h-10 rounded-full ${s.color} text-white text-sm font-bold mb-4`}>{s.step}</span>
-                <h3 className="text-xl font-bold mb-2">{s.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section className="w-full py-20 px-4 border-t border-white/10 relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-orange-600/8 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">PPC <span className="text-gradient">Pricing Plans</span></h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">Management fees only — ad spend is billed directly by Google. All plans include conversion tracking, A/B testing, and data-driven optimisation.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {plans.map((plan) => (
-              <div key={plan.name} className="group relative bg-[rgba(20,20,20,0.7)] backdrop-blur-xl border border-white/[0.08] rounded-3xl p-7 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 overflow-hidden">
-                {plan.badge && (
-                  <span className={`absolute top-4 right-4 bg-gradient-to-r ${plan.color} text-white text-[0.65rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full`}>
-                    {plan.badge}
-                  </span>
-                )}
-                <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full blur-[50px] opacity-50 group-hover:opacity-80 transition-opacity pointer-events-none" style={{background: plan.glow}} />
-                <div className="relative z-10">
-                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${plan.color} flex items-center justify-center text-2xl`}>{plan.icon}</div>
-                  <h3 className="text-xl font-bold mt-3 mb-1">{plan.name}</h3>
-                  <p className="text-gray-500 text-xs mb-3">{plan.ideal}</p>
-                  <div className="flex items-end gap-1 mb-1">
-                    <span className={`text-3xl font-extrabold bg-gradient-to-r ${plan.color} bg-clip-text text-transparent`}>{plan.price}</span>
-                    <span className="text-gray-400 text-sm mb-0.5">/ month</span>
-                  </div>
-                  <div className="h-px bg-white/[0.08] my-4" />
-                  <ul className="space-y-2.5 mb-7">
-                    {plan.features.map((f, i) => (
-                      <li key={i} className="flex items-center gap-2.5 text-sm text-gray-300">
-                        <span className={`w-4 h-4 rounded-full bg-gradient-to-r ${plan.color} flex-shrink-0 flex items-center justify-center text-[8px] text-white font-black`}>✓</span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/contact-us" className={`block w-full text-center py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r ${plan.color} hover:opacity-90 hover:scale-[1.02] transition-all`}>
-                    Get Started →
-                  </Link>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight text-white max-w-3xl">
+              Targeted Growth with{" "}
+              <span className="text-blue-500">Google Ads & PPC Services</span>
+            </h1>
+            <p className="text-[13px] text-gray-400 leading-relaxed mb-8 max-w-2xl">
+              Capture high-intent users actively searching for your services. As a leading PPC company in India, we deliver campaigns engineered for maximum ROI.
+            </p>
+            <div className="flex flex-wrap gap-8">
+              {statsData.map((s) => (
+                <div key={s.label}>
+                  <div className="text-2xl font-black text-white">{s.value}</div>
+                  <div className="text-[11px] text-gray-600">{s.label}</div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── PROCESS ── */}
+        <section>
+          <h2 className="text-xl md:text-2xl font-bold text-white mb-4">
+            Our <span className="text-blue-500">PPC Process</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {processSteps.map((s) => {
+              const Icon = s.icon;
+              return (
+                <div key={s.step} className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-5 hover:border-blue-600/30 transition-all group">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-9 h-9 rounded-[5px] bg-blue-600/10 border border-blue-600/20 flex items-center justify-center">
+                      <Icon size={14} className="text-blue-500" />
+                    </div>
+                    <span className="text-3xl font-black text-white/8 leading-none">{s.step}</span>
+                  </div>
+                  <h3 className="text-[13px] font-bold text-white mb-2">{s.title}</h3>
+                  <p className="text-[12px] text-gray-500 leading-relaxed">{s.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── PRICING ── */}
+        <section>
+          <div className="text-center mb-6">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-blue-500 font-bold mb-3">PPC Pricing</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-white">PPC Pricing Plans</h2>
+            <p className="text-[13px] text-gray-400 mt-2 max-w-xl mx-auto">Management fees only — ad spend is billed directly by Google. All plans include conversion tracking, A/B testing, and data-driven optimisation.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {plans.map((plan) => (
+              <div
+                key={plan.name}
+                className={`relative rounded-[5px] bg-[#0f0f0f] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#111] ${
+                  plan.badge ? "border border-blue-600/40" : "border border-white/8"
+                }`}
+              >
+                {plan.badge && (
+                  <div className="absolute right-4 top-4 rounded-[5px] bg-blue-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+                    {plan.badge}
+                  </div>
+                )}
+                <h3 className="text-[15px] font-bold text-white mb-1">{plan.name}</h3>
+                <p className="text-[11px] text-gray-600 mb-4">{plan.ideal}</p>
+                <div className="flex items-end gap-1 mb-4">
+                  <span className="text-2xl font-extrabold text-white">{plan.price}</span>
+                  <span className="text-[12px] text-gray-600 mb-0.5">/ month</span>
+                </div>
+                <div className="h-px bg-white/8 mb-4" />
+                <ul className="space-y-2.5 mb-6">
+                  {plan.features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-2 text-[12px] text-gray-400">
+                      <FaCheckCircle size={11} className="text-blue-500 mt-0.5 shrink-0" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/contact-us"
+                  className="block w-full text-center py-2.5 rounded-[5px] text-[12px] font-bold text-white bg-blue-600 hover:bg-blue-700 transition-all"
+                >
+                  Get Started
+                </Link>
               </div>
             ))}
           </div>
-          <p className="text-center text-gray-500 mt-8 text-xs">* All prices in INR. GST extra. Ad spend billed directly by Google.</p>
-        </div>
-      </section>
+          <p className="text-center text-[11px] text-gray-600 mt-4">* All prices in INR. GST extra. Ad spend billed directly by Google.</p>
+        </section>
 
-      {/* CTA */}
-      <section className="w-full py-16 px-4">
-        <div className="max-w-3xl mx-auto text-center glass p-10 rounded-3xl border border-orange-500/20">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Acquire Customers <span className="text-gradient">Instantly?</span></h2>
-          <p className="text-gray-300 mb-8">Book a free PPC audit and discover how much ROI you&apos;re leaving on the table.</p>
-          <Link href="/contact-us" className="bg-gradient-to-r from-orange-500 to-red-500 hover:opacity-90 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-[0_0_20px_rgba(249,115,22,0.4)]">
-            Get a Free PPC Audit →
-          </Link>
-        </div>
-      </section>
+        {/* ── CTA ── */}
+        <section className="rounded-[5px] border border-blue-600/30 bg-blue-600/5 p-8 text-center">
+          <h2 className="text-xl md:text-2xl font-bold mb-3 text-white">Ready to Acquire Customers <span className="text-blue-500">Instantly?</span></h2>
+          <p className="text-[13px] text-gray-400 mb-6">Book a free PPC audit and discover how much ROI you're leaving on the table.</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-3">
+            <Link href="/contact-us" className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-blue-600 hover:bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.3)] transition-all">
+              Get a Free PPC Audit <FaArrowRight size={11} />
+            </Link>
+            <a href="tel:9470352144" className="inline-flex items-center justify-center gap-2 rounded-[5px] border border-white/10 bg-white/5 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all">
+              <FaPhone size={12} className="text-blue-500" /> Call 9470352144
+            </a>
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }

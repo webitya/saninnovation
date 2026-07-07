@@ -5,15 +5,22 @@ export const metadata = {
 };
 
 import Link from "next/link";
+import {
+  FaSearch,
+  FaArrowRight,
+  FaCheckCircle,
+  FaChartLine,
+  FaLink,
+  FaCode,
+  FaPhone,
+} from "react-icons/fa";
+import { MdAutoGraph } from "react-icons/md";
 
 const plans = [
   {
     name: "Starter",
     price: "₹8,000",
-    color: "from-blue-500 to-cyan-500",
-    glow: "rgba(59,130,246,0.25)",
     badge: null,
-    icon: "🚀",
     ideal: "Ideal for startups & small businesses",
     features: [
       "2 SEO-Optimised Blogs",
@@ -28,10 +35,7 @@ const plans = [
   {
     name: "Growth",
     price: "₹15,000",
-    color: "from-purple-500 to-pink-500",
-    glow: "rgba(168,85,247,0.3)",
     badge: "Most Popular",
-    icon: "📈",
     ideal: "Perfect for growing businesses",
     features: [
       "4 SEO-Optimised Blogs",
@@ -47,10 +51,7 @@ const plans = [
   {
     name: "Pro",
     price: "₹20,000",
-    color: "from-emerald-500 to-teal-500",
-    glow: "rgba(16,185,129,0.25)",
     badge: null,
-    icon: "⚡",
     ideal: "For established businesses scaling fast",
     features: [
       "8 SEO-Optimised Blogs",
@@ -67,10 +68,7 @@ const plans = [
   {
     name: "Enterprise",
     price: "₹30,000",
-    color: "from-orange-500 to-red-500",
-    glow: "rgba(249,115,22,0.25)",
     badge: "Best Value",
-    icon: "👑",
     ideal: "For large businesses & enterprises",
     features: [
       "10 SEO-Optimised Blogs",
@@ -88,125 +86,150 @@ const plans = [
   },
 ];
 
+const pillars = [
+  {
+    num: "1",
+    icon: FaCode,
+    title: "Technical SEO Excellence",
+    desc: "We focus on Core Web Vitals, targeting an LCP under 2.5s and absolute CLS Stability. By implementing Advanced Schema and ensuring a robust Mobile-First architecture, we ensure your website's engine is flawless.",
+  },
+  {
+    num: "2",
+    icon: MdAutoGraph,
+    title: "Content & Entity Optimization",
+    desc: "We discuss and implement Topical Authority (not just keywords), optimizing for Conversational Search. By linking content meticulously, we build strong business Entities that Google trusts, cementing your EEAT profile.",
+  },
+  {
+    num: "3",
+    icon: FaLink,
+    title: "Off-Page Authority & Trust",
+    desc: "We execute high-impact, ethical link building strategies. Our focus is squarely on generating local citations and engaging in digital PR to maximize Authority specifically within the Jharkhand region.",
+  },
+];
+
+const stats = [
+  { value: "+340%", label: "Avg. organic traffic growth" },
+  { value: "5+", label: "Years of SEO expertise" },
+  { value: "150+", label: "Clients ranked on page 1" },
+];
+
 export default function SeoServices() {
   return (
-    <div className="page-container mx-auto">
-      {/* HERO */}
-      <section className="w-full py-24 px-4 text-center relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none -z-10" />
-        <div className="max-w-4xl mx-auto">
-          <span className="inline-block bg-blue-500/15 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full mb-6">SEO Services</span>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-8 leading-tight">
-            Comprehensive SEO Services in Ranchi: <br className="hidden md:block"/>
-            <span className="text-gradient">Earning Your Spot at the Top of Google SERPs</span>
-          </h1>
-        </div>
-      </section>
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto space-y-4">
 
-      {/* WHAT IS MODERN SEO */}
-      <section className="w-full px-4 pb-16">
-        <div className="max-w-4xl mx-auto glass p-8 rounded-3xl border-l-4 border-accent bg-blue-900/10">
-          <h2 className="text-2xl font-bold mb-4 text-white">What is Modern SEO?</h2>
-          <p className="text-xl text-gray-300 leading-relaxed font-medium">
-            Modern SEO is a multi-faceted discipline that combines technical excellence, user experience (UX), and high-EEAT content to secure sustainable organic growth in the age of AI search engines.
-          </p>
-        </div>
-      </section>
-
-      {/* 3 PILLARS */}
-      <section className="w-full px-4 pb-20">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="glass p-10 rounded-3xl border border-white/10 relative overflow-hidden group hover:border-accent/50 transition-all">
-            <div className="absolute -right-10 -top-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all" />
-            <h2 className="text-3xl font-bold mb-6 flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 rounded-full bg-accent text-white text-xl">1</span>
-              Pillar 1: Technical SEO Excellence
-            </h2>
-            <p className="text-lg text-gray-400 leading-relaxed">
-              We focus on Core Web Vitals, targeting an LCP under 2.5s and absolute CLS Stability. By implementing Advanced Schema and ensuring a robust Mobile-First architecture, we ensure your website&apos;s engine is flawless.
+        {/* ── HERO ── */}
+        <section className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 md:p-10 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-[400px] h-[300px] bg-blue-600/8 rounded-full blur-[100px] pointer-events-none" />
+          <div className="relative z-10 max-w-3xl">
+            <div className="inline-flex items-center gap-2 bg-blue-600/10 border border-blue-600/20 text-blue-400 text-[11px] font-bold uppercase tracking-[0.15em] px-3 py-1.5 rounded-[5px] mb-5">
+              <FaSearch size={10} /> SEO Services
+            </div>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight text-white">
+              Comprehensive SEO Services in Ranchi:{" "}
+              <span className="text-blue-500">Earning Your Spot at the Top of Google SERPs</span>
+            </h1>
+            <p className="text-[13px] text-gray-400 leading-relaxed mb-8">
+              Modern SEO is a multi-faceted discipline that combines technical excellence, user experience (UX), and high-EEAT content to secure sustainable organic growth in the age of AI search engines.
             </p>
-          </div>
-
-          <div className="glass p-10 rounded-3xl border border-white/10 relative overflow-hidden group hover:border-accent/50 transition-all">
-            <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-all" />
-            <h2 className="text-3xl font-bold mb-6 flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 rounded-full bg-purple-600 text-white text-xl">2</span>
-              Pillar 2: Content & Entity Optimization
-            </h2>
-            <p className="text-lg text-gray-400 leading-relaxed">
-              We discuss and implement Topical Authority (not just keywords), optimizing for Conversational Search. By linking content meticulously, we build strong business Entities that Google trusts, cementing your EEAT profile.
-            </p>
-          </div>
-
-          <div className="glass p-10 rounded-3xl border border-white/10 relative overflow-hidden group hover:border-accent/50 transition-all">
-            <div className="absolute right-1/2 top-1/2 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl group-hover:bg-emerald-500/20 transition-all" />
-            <h2 className="text-3xl font-bold mb-6 flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500 text-white text-xl">3</span>
-              Pillar 3: Off-Page Authority & Trust
-            </h2>
-            <p className="text-lg text-gray-400 leading-relaxed">
-              We execute high-impact, ethical link building strategies. Our focus is squarely on generating local citations and engaging in digital PR to maximize Authority specifically within the Jharkhand region.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section className="w-full py-20 px-4 border-t border-white/10 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-600/8 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">SEO <span className="text-gradient">Pricing Plans</span></h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">Transparent, performance-driven pricing. All packages include Google Business Profile (GBP) optimisation.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {plans.map((plan) => (
-              <div key={plan.name} className="group relative bg-[rgba(20,20,20,0.7)] backdrop-blur-xl border border-white/[0.08] rounded-3xl p-7 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 overflow-hidden">
-                {plan.badge && (
-                  <span className={`absolute top-4 right-4 bg-gradient-to-r ${plan.color} text-white text-[0.65rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full`}>
-                    {plan.badge}
-                  </span>
-                )}
-                <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full blur-[50px] opacity-50 group-hover:opacity-80 transition-opacity pointer-events-none" style={{background: plan.glow}} />
-                <div className="relative z-10">
-                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${plan.color} flex items-center justify-center text-2xl`}>{plan.icon}</div>
-                  <h3 className="text-xl font-bold mt-3 mb-1">{plan.name}</h3>
-                  <p className="text-gray-500 text-xs mb-3">{plan.ideal}</p>
-                  <div className="flex items-end gap-1 mb-1">
-                    <span className={`text-3xl font-extrabold bg-gradient-to-r ${plan.color} bg-clip-text text-transparent`}>{plan.price}</span>
-                    <span className="text-gray-400 text-sm mb-0.5">/ month</span>
-                  </div>
-                  <div className="h-px bg-white/[0.08] my-4" />
-                  <ul className="space-y-2.5 mb-7">
-                    {plan.features.map((f, i) => (
-                      <li key={i} className="flex items-center gap-2.5 text-sm text-gray-300">
-                        <span className={`w-4 h-4 rounded-full bg-gradient-to-r ${plan.color} flex-shrink-0 flex items-center justify-center text-[8px] text-white font-black`}>✓</span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/contact-us" className={`block w-full text-center py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r ${plan.color} hover:opacity-90 hover:scale-[1.02] transition-all`}>
-                    Get Started →
-                  </Link>
+            <div className="flex flex-wrap gap-6">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <div className="text-xl font-black text-white">{s.value}</div>
+                  <div className="text-[11px] text-gray-600">{s.label}</div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 3 PILLARS ── */}
+        <section>
+          <h2 className="text-xl md:text-2xl font-bold text-white mb-4">
+            Our SEO <span className="text-blue-500">3 Pillars</span>
+          </h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {pillars.map((p) => {
+              const Icon = p.icon;
+              return (
+                <div key={p.num} className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 hover:border-blue-600/30 transition-all group">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-[5px] bg-blue-600/10 border border-blue-600/20 flex items-center justify-center">
+                      <Icon size={16} className="text-blue-500" />
+                    </div>
+                    <span className="text-3xl font-black text-white/8 leading-none">{p.num}</span>
+                  </div>
+                  <h3 className="text-[14px] font-bold text-white mb-2">Pillar {p.num}: {p.title}</h3>
+                  <p className="text-[12px] text-gray-500 leading-relaxed">{p.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── PRICING ── */}
+        <section>
+          <div className="text-center mb-6">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-blue-500 font-bold mb-3">Transparent Pricing</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-white">SEO Pricing Plans</h2>
+            <p className="text-[13px] text-gray-400 mt-2 max-w-xl mx-auto">Transparent, performance-driven pricing. All packages include Google Business Profile (GBP) optimisation.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            {plans.map((plan) => (
+              <div
+                key={plan.name}
+                className={`relative rounded-[5px] bg-[#0f0f0f] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#111] ${
+                  plan.badge ? "border border-blue-600/40" : "border border-white/8"
+                }`}
+              >
+                {plan.badge && (
+                  <div className="absolute right-4 top-4 rounded-[5px] bg-blue-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+                    {plan.badge}
+                  </div>
+                )}
+                <h3 className="text-[15px] font-bold text-white mb-1">{plan.name}</h3>
+                <p className="text-[11px] text-gray-600 mb-4">{plan.ideal}</p>
+                <div className="flex items-end gap-1 mb-4">
+                  <span className="text-2xl font-extrabold text-white">{plan.price}</span>
+                  <span className="text-[12px] text-gray-600 mb-0.5">/ month</span>
+                </div>
+                <div className="h-px bg-white/8 mb-4" />
+                <ul className="space-y-2.5 mb-6">
+                  {plan.features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-2 text-[12px] text-gray-400">
+                      <FaCheckCircle size={11} className="text-blue-500 mt-0.5 shrink-0" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/contact-us"
+                  className="block w-full text-center py-2.5 rounded-[5px] text-[12px] font-bold text-white bg-blue-600 hover:bg-blue-700 transition-all"
+                >
+                  Get Started
+                </Link>
               </div>
             ))}
           </div>
-          <p className="text-center text-gray-500 mt-8 text-xs">* All prices are in Indian Rupees (INR). GST extra as applicable.</p>
-        </div>
-      </section>
+          <p className="text-center text-[11px] text-gray-600 mt-4">* All prices are in Indian Rupees (INR). GST extra as applicable.</p>
+        </section>
 
-      {/* CTA */}
-      <section className="w-full py-16 px-4">
-        <div className="max-w-3xl mx-auto text-center glass p-10 rounded-3xl border border-accent/20">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Dominate Search?</h2>
-          <p className="text-gray-300 mb-8">Book a free SEO consultation and get a custom audit report for your website.</p>
-          <Link href="/contact-us" className="bg-accent hover:bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)]">
-            Book Free Consultation →
-          </Link>
-        </div>
-      </section>
+        {/* ── CTA ── */}
+        <section className="rounded-[5px] border border-blue-600/30 bg-blue-600/5 p-8 text-center">
+          <h2 className="text-xl md:text-2xl font-bold mb-3 text-white">Ready to Dominate Search?</h2>
+          <p className="text-[13px] text-gray-400 mb-6">Book a free SEO consultation and get a custom audit report for your website.</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-3">
+            <Link href="/contact-us" className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-blue-600 hover:bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.3)] transition-all">
+              Book Free Consultation <FaArrowRight size={11} />
+            </Link>
+            <a href="tel:9470352144" className="inline-flex items-center justify-center gap-2 rounded-[5px] border border-white/10 bg-white/5 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all">
+              <FaPhone size={12} className="text-blue-500" /> Call 9470352144
+            </a>
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }

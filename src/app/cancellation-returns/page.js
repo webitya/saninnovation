@@ -3,44 +3,76 @@ export const metadata = {
   description: "Cancellation and Returns policy for San Innovation Eservice Pvt. Ltd.",
 };
 
+import { FaTimesCircle } from "react-icons/fa";
+
+const sections = [
+  {
+    title: "Overview",
+    content: "This policy outlines the procedures for cancelling services with San Innovation Eservice Pvt. Ltd. As a provider of digital marketing services, we do not deal with physical returns.",
+  },
+  {
+    title: "1. Cancelling Monthly Retainers",
+    paragraphs: [
+      "For ongoing services such as Monthly SEO or Ad Management, you may cancel your subscription by providing a written notice of cancellation to our support email at least 15 days prior to your next billing cycle.",
+      "If cancellation notice is given less than 15 days before the next billing cycle, you may be billed for the subsequent month as resources and planning have already been allocated.",
+    ],
+  },
+  {
+    title: "2. Cancelling Fixed-Price Projects",
+    content: "For fixed-price projects (e.g., website development), cancellation must be communicated in writing. If the project is cancelled mid-development, San Innovation reserves the right to retain all payments made up to the point of cancellation to cover labor and resources expended.",
+  },
+  {
+    title: "3. Returns",
+    content: "Because our products are digital services, time, and intellectual property, we cannot accept 'returns' in the traditional sense. Once a service is rendered, it cannot be returned. Please refer to our Refund Policy for financial disputes.",
+  },
+  {
+    title: "4. Contact Information",
+    contactList: [
+      "Company Name: San Innovation Eservice Pvt. Ltd.",
+      "Email: support@saninnovation.in",
+      "Phone: 9470352144",
+      "Address: Ranchi, Jharkhand 834001, India",
+    ],
+  },
+];
+
 export default function CancellationReturns() {
   return (
-    <div className="page-container mx-auto">
-      <div className="max-w-4xl w-full py-20">
-        <h1 className="text-4xl md:text-5xl font-extrabold mb-12 text-center">
-          <span className="text-gradient">Cancellation & Returns</span>
-        </h1>
-        
-        <div className="glass p-8 md:p-12 rounded-3xl border border-white/10 space-y-8 text-gray-300">
-          <p>
-            This policy outlines the procedures for cancelling services with San Innovation Eservice Pvt. Ltd. As a provider of digital marketing services, we do not deal with physical returns.
-          </p>
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto space-y-4">
+        <div className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 md:p-8">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-9 h-9 rounded-[5px] bg-blue-600/10 border border-blue-600/20 flex items-center justify-center">
+              <FaTimesCircle size={15} className="text-blue-500" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-blue-500 font-bold">Legal</p>
+              <h1 className="text-xl md:text-3xl font-extrabold text-white">Cancellation & Returns</h1>
+            </div>
+          </div>
+        </div>
 
-          <h2 className="text-2xl font-bold text-white mt-8 mb-4">1. Cancelling Monthly Retainers</h2>
-          <p>
-            For ongoing services such as Monthly SEO or Ad Management, you may cancel your subscription by providing a written notice of cancellation to our support email at least 15 days prior to your next billing cycle. 
-          </p>
-          <p>
-            If cancellation notice is given less than 15 days before the next billing cycle, you may be billed for the subsequent month as resources and planning have already been allocated.
-          </p>
-
-          <h2 className="text-2xl font-bold text-white mt-8 mb-4">2. Cancelling Fixed-Price Projects</h2>
-          <p>
-            For fixed-price projects (e.g., website development), cancellation must be communicated in writing. If the project is cancelled mid-development, San Innovation reserves the right to retain all payments made up to the point of cancellation to cover labor and resources expended.
-          </p>
-
-          <h2 className="text-2xl font-bold text-white mt-8 mb-4">3. Returns</h2>
-          <p>
-            Because our products are digital services, time, and intellectual property, we cannot accept "returns" in the traditional sense. Once a service is rendered, it cannot be returned. Please refer to our Refund Policy for financial disputes.
-          </p>
-
-          <h2 className="text-2xl font-bold text-white mt-8 mb-4">4. Contact Information</h2>
-          <ul className="list-disc pl-6 mt-4 space-y-2 text-gray-400">
-            <li><strong>Company Name:</strong> San Innovation Eservice Pvt. Ltd.</li>
-            <li><strong>Email:</strong> support@saninnovation.in</li>
-            <li><strong>Phone:</strong> 9470352144</li>
-            <li><strong>Address:</strong> Ranchi, Jharkhand 834001, India</li>
-          </ul>
+        <div className="space-y-3">
+          {sections.map((sec) => (
+            <div key={sec.title} className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6">
+              <h2 className="text-[15px] font-bold text-white mb-3">{sec.title}</h2>
+              {sec.content && <p className="text-[13px] text-gray-400 leading-relaxed">{sec.content}</p>}
+              {sec.paragraphs && (
+                <div className="space-y-3">
+                  {sec.paragraphs.map((p, i) => (
+                    <p key={i} className="text-[13px] text-gray-400 leading-relaxed">{p}</p>
+                  ))}
+                </div>
+              )}
+              {sec.contactList && (
+                <ul className="space-y-2">
+                  {sec.contactList.map((item, i) => (
+                    <li key={i} className="text-[13px] text-gray-500">{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </div>
