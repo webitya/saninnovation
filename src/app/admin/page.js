@@ -44,6 +44,7 @@ export default function AdminDashboard() {
 
   // Blog Form States
   const [showBlogForm, setShowBlogForm] = useState(false);
+  const [editingBlogId, setEditingBlogId] = useState(null);
   const [blogForm, setBlogForm] = useState({
     title: "",
     slug: "",
@@ -252,28 +253,41 @@ export default function AdminDashboard() {
     }
   }, [editorMode, blogForm.content]);
 
-  // 8. Publish Blog handler
+  // 8. Publish / Edit Blog handler
   const handlePublishBlog = async (e) => {
     e.preventDefault();
     setBlogError("");
     setBlogSuccess("");
     setBlogSubmitting(true);
 
+    const isEdit = !!editingBlogId;
+    const url = "/api/admin/blogs";
+    const method = isEdit ? "PUT" : "POST";
+    const payload = isEdit ? { ...blogForm, id: editingBlogId } : blogForm;
+
     try {
-      const res = await fetch("/api/admin/blogs", {
-        method: "POST",
+      const res = await fetch(url, {
+        method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(blogForm),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setBlogSuccess("Blog article published successfully!");
-        setBlogs((prev) => [
-          { ...blogForm, _id: data.blogId, createdAt: new Date().toISOString() },
-          ...prev,
-        ]);
+        setBlogSuccess(isEdit ? "Blog article updated successfully!" : "Blog article published successfully!");
+        
+        if (isEdit) {
+          setBlogs((prev) =>
+            prev.map((b) => (b._id === editingBlogId ? { ...b, ...blogForm } : b))
+          );
+        } else {
+          setBlogs((prev) => [
+            { ...blogForm, _id: data.blogId, createdAt: new Date().toISOString() },
+            ...prev,
+          ]);
+        }
+
         // Reset form
         setBlogForm({
           title: "",
@@ -284,19 +298,62 @@ export default function AdminDashboard() {
           thumbnailUrl: "",
           content: "",
         });
+        setEditingBlogId(null);
         if (editorRef.current) editorRef.current.innerHTML = "";
         setTimeout(() => {
           setShowBlogForm(false);
           setBlogSuccess("");
         }, 1500);
       } else {
-        setBlogError(data.error || "Failed to publish blog article.");
+        setBlogError(data.error || `Failed to ${isEdit ? "update" : "publish"} blog article.`);
       }
     } catch (err) {
       console.error(err);
-      setBlogError("Network error occurred during publication.");
+      setBlogError(`Network error occurred during ${isEdit ? "update" : "publication"}.`);
     } finally {
       setBlogSubmitting(false);
+    }
+  };
+
+  // 8.1 Edit Blog Init
+  const handleEditBlog = (blog) => {
+    setEditingBlogId(blog._id);
+    setBlogForm({
+      title: blog.title,
+      slug: blog.slug,
+      metaTitle: blog.metaTitle || blog.title,
+      metaDescription: blog.metaDescription || blog.excerpt || "",
+      excerpt: blog.excerpt || "",
+      thumbnailUrl: blog.thumbnailUrl || "",
+      content: blog.content,
+    });
+    setShowBlogForm(true);
+    setTimeout(() => {
+      if (editorRef.current) {
+        editorRef.current.innerHTML = blog.content;
+      }
+    }, 100);
+  };
+
+  // 8.2 Delete Blog Handler
+  const handleDeleteBlog = async (id) => {
+    if (!confirm("Are you sure you want to delete this blog article permanently?")) return;
+
+    try {
+      const res = await fetch("/api/admin/blogs", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (res.ok) {
+        setBlogs((prev) => prev.filter((blog) => blog._id !== id));
+      } else {
+        const data = await res.json();
+        alert(data.error || "Failed to delete blog article.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error processing delete request.");
     }
   };
 
@@ -414,7 +471,7 @@ export default function AdminDashboard() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-gray-200/60">
           <div>
             <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight capitalize font-bold">
-              {showBlogForm ? "Write Blog Article" : `${activeTab} Management`}
+              {showBlogForm ? (editingBlogId ? "Edit Blog Article" : "Write Blog Article") : `${activeTab} Management`}
             </h1>
             <p className="text-xs text-gray-500 mt-1 leading-relaxed max-w-xl">
               {activeTab === "leads" && "Read incoming business leads, client goals, and monthly package requests."}
@@ -426,7 +483,20 @@ export default function AdminDashboard() {
           {/* Action strip */}
           {!showBlogForm && activeTab === "blogs" && (
             <button
-              onClick={() => setShowBlogForm(true)}
+              onClick={() => {
+                setEditingBlogId(null);
+                setBlogForm({
+                  title: "",
+                  slug: "",
+                  metaTitle: "",
+                  metaDescription: "",
+                  excerpt: "",
+                  thumbnailUrl: "",
+                  content: "",
+                });
+                if (editorRef.current) editorRef.current.innerHTML = "";
+                setShowBlogForm(true);
+              }}
               className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-sm shadow-sm transition cursor-pointer"
             >
               <FaPlus size={11} /> Create New Blog
@@ -439,6 +509,17 @@ export default function AdminDashboard() {
                 setShowBlogForm(false);
                 setBlogError("");
                 setBlogSuccess("");
+                setEditingBlogId(null);
+                setBlogForm({
+                  title: "",
+                  slug: "",
+                  metaTitle: "",
+                  metaDescription: "",
+                  excerpt: "",
+                  thumbnailUrl: "",
+                  content: "",
+                });
+                if (editorRef.current) editorRef.current.innerHTML = "";
               }}
               className="inline-flex items-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-bold text-xs px-4 py-2.5 rounded-sm shadow-sm transition cursor-pointer"
             >
@@ -708,10 +789,21 @@ export default function AdminDashboard() {
                     </div>
                     <div className="p-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
                       <span>{new Date(blog.createdAt).toLocaleDateString("en-IN")}</span>
-                      <div className="flex gap-2">
-                        <span className="flex items-center gap-1.5 text-blue-600 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-sm font-bold text-[10px]">
-                          <FaGlobe size={10} /> Live
-                        </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleEditBlog(blog)}
+                          className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 border border-blue-200/50 px-2 py-1 rounded-sm text-[10px] font-bold tracking-wide transition-all cursor-pointer shadow-sm bg-white"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteBlog(blog._id)}
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50 border border-red-200/50 px-2 py-1 rounded-sm text-[10px] font-bold tracking-wide transition-all cursor-pointer shadow-sm bg-white"
+                        >
+                          Delete
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -974,10 +1066,10 @@ export default function AdminDashboard() {
               >
                 {blogSubmitting ? (
                   <>
-                    <FaSpinner className="animate-spin text-sm" /> Publishing...
+                    <FaSpinner className="animate-spin text-sm" /> {editingBlogId ? "Updating..." : "Publishing..."}
                   </>
                 ) : (
-                  "Publish Article"
+                  editingBlogId ? "Update Article" : "Publish Article"
                 )}
               </button>
             </div>
