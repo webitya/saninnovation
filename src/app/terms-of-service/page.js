@@ -39,30 +39,32 @@ const sections = [
 
 export default function TermsOfService() {
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
+    <div className="w-full bg-[#fafafa] min-h-[80vh] px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-4xl mx-auto space-y-4">
-        <div className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 md:p-8">
+        
+        {/* Title Header Card */}
+        <div className="rounded-sm border border-gray-200 bg-white p-6 md:p-8 shadow-md">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-9 h-9 rounded-[5px] bg-blue-600/10 border border-blue-600/20 flex items-center justify-center">
-              <FaGavel size={15} className="text-blue-500" />
+            <div className="w-9 h-9 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center shadow-sm">
+              <FaGavel size={15} className="text-blue-600" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-blue-500 font-bold">Legal</p>
-              <h1 className="text-xl md:text-3xl font-extrabold text-white">Terms of Service</h1>
+              <h1 className="text-xl md:text-3xl font-extrabold text-gray-900">Terms of Service</h1>
             </div>
           </div>
-          <p className="text-[12px] text-gray-600">
-            <strong className="text-gray-400">Last Updated:</strong> January 1, 2024
+          <p className="text-[12px] text-gray-500">
+            <strong className="text-gray-700">Last Updated:</strong> January 1, 2024
           </p>
         </div>
 
+        {/* Sections */}
         <div className="space-y-3">
           {sections.map((sec) => (
-            <div key={sec.title} className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6">
-              <h2 className="text-[15px] font-bold text-white mb-3">{sec.title}</h2>
-              {sec.content && <p className="text-[13px] text-gray-400 leading-relaxed">{sec.content}</p>}
+            <div key={sec.title} className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
+              <h2 className="text-[15px] font-bold text-gray-900 mb-3">{sec.title}</h2>
+              {sec.content && <p className="text-[13px] text-gray-600 leading-relaxed">{sec.content}</p>}
               {sec.contactList && (
-                <ul className="space-y-2">
+                <ul className="space-y-2 mt-3">
                   {sec.contactList.map((item, i) => (
                     <li key={i} className="text-[13px] text-gray-500">{item}</li>
                   ))}
@@ -71,6 +73,7 @@ export default function TermsOfService() {
             </div>
           ))}
         </div>
+
       </div>
     </div>
   );

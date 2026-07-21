@@ -1,31 +1,89 @@
-import Script from "next/script";
-import { FaQuestionCircle } from "react-icons/fa";
+"use client";
 
-export const metadata = {
-  title: "FAQ | San Innovation Digital Marketing",
-  description: "Frequently Asked Questions about our Digital Marketing Services, EEAT standards, SEO, and more.",
-};
+import { useState } from "react";
+import Script from "next/script";
+import { FaChevronDown, FaChevronUp, FaQuestionCircle } from "react-icons/fa";
 
 const faqs = [
   {
-    q: "What are the primary advantages of hiring a Digital Marketing Agency in Ranchi versus a large national firm?",
-    a: "The primary advantage is localized expertise. San Innovation understands the specific consumer behavior, regional competitive landscape, and language nuances of Ranchi and Jharkhand, ensuring your campaigns are hyper-targeted and highly relevant, resulting in lower CPCs and higher conversion rates.",
+    q: "What services does San Innovation provide?",
+    a: "We offer comprehensive digital services including Local SEO, Google Ads & PPC, UGC Video Creation, Website Development, Social Media Management, and Custom Digital Campaigns.",
   },
   {
-    q: "How does San Innovation ensure my website meets Google's new EEAT standards?",
-    a: "We implement a comprehensive EEAT audit focusing on transparency and authority. This involves structuring your About Us and Team pages with expert credentials, ensuring content is signed by certified authors, providing clear citation sources, and maintaining exceptional site security and privacy controls.",
+    q: "Where is San Innovation located?",
+    a: "Our office is located in Ranchi, Jharkhand, India. We specialize in growing businesses both locally in Jharkhand and across national markets.",
   },
   {
-    q: "Is SEO still necessary with the rise of Google's Search Generative Experience (SGE)?",
-    a: "Yes, SEO is more critical than ever, but it has evolved into GEO (Generative Engine Optimization). SGE relies entirely on the most authoritative, trusted, and well-structured organic results. If your site doesn't rank organically, it won't appear in the AI Overview. We optimize for SGE structure and direct answers.",
+    q: "How do I pay for services online?",
+    a: "You can securely pay online using our Razorpay payment gateway on the Pay Online page. We accept UPI, Credit/Debit cards, Net Banking, and Wallet transfers.",
   },
   {
-    q: "What is the fastest way to acquire customers: Meta Ads or Google Ads?",
-    a: "The fastest way to acquire customers depends on intent. Google Ads captures high-intent users actively searching for your service right now. Meta Ads (Facebook/Instagram) excel at generating demand and capturing passive users through highly visual, cost-effective campaigns.",
+    q: "Is there any contract lock-in period?",
+    a: "No, we offer flexible month-to-month contracts for our recurring campaigns. You can pause or modify your service package at any time with a 30-day notice.",
   },
   {
-    q: "What are San Innovation's Core Web Vitals targets for new website development projects?",
-    a: "For all new web development projects, San Innovation strictly targets an LCP (Largest Contentful Paint) below 2.0 seconds, a near-zero CLS (Cumulative Layout Shift), and a pristine mobile-first experience, ensuring compliance with Google's highest performance standards.",
+    q: "How long does it take to see results from SEO?",
+    a: "Typically, SEO campaigns start showing search ranking improvement within 90 to 120 days. However, highly competitive keywords can take 6 months or more to achieve page-one placement.",
+  },
+  {
+    q: "Are monthly campaign reports provided?",
+    a: "Yes, we provide transparent, comprehensive monthly performance reports detailing click metrics, impressions, search positioning, conversions, and ROI analysis.",
+  },
+  {
+    q: "Do you manage Google Ads and Meta Ads campaigns?",
+    a: "Yes, our certified experts manage search ads, display networks, YouTube video ads, and Instagram/Facebook social media marketing.",
+  },
+  {
+    q: "Can you design and optimize Google Business Profiles (GBP)?",
+    a: "Yes, local search optimization (GBP setup, weekly posts, citation building, review strategy) is a core component of our Ranchi-first marketing.",
+  },
+  {
+    q: "What is UGC Video Service?",
+    a: "User-Generated Content (UGC) videos are highly engaging, authentic video reviews/ads created by real users to showcase your brand on Instagram Reels, TikTok, and YouTube.",
+  },
+  {
+    q: "Do you build responsive websites?",
+    a: "Yes, we build secure, speed-optimized, and responsive custom websites complying with the latest Google Core Web Vitals and SEO best practices.",
+  },
+  {
+    q: "Do you work with startups and small businesses?",
+    a: "Absolutely. We offer tailored, compact starter packages starting from ₹8,000/month specifically budgeted for small businesses and new startups.",
+  },
+  {
+    q: "How does San Innovation align websites with Google's EEAT guidelines?",
+    a: "We structure pages with clear credentials, add expert bios, cite reliable references, and ensure secure data transmission (SSL/PCI compliance).",
+  },
+  {
+    q: "Are your services compliant with Razorpay's merchant regulations?",
+    a: "Yes, our checkout system is SSL-encrypted and PCI-DSS compliant, adhering strictly to Razorpay's regulatory frameworks.",
+  },
+  {
+    q: "How do you handle project communications?",
+    a: "Every client is assigned a dedicated account coordinator. We hold weekly or bi-weekly sync calls and communicate regularly via Email and WhatsApp.",
+  },
+  {
+    q: "What is GEO (Generative Engine Optimization)?",
+    a: "GEO is the process of optimizing site structure and authority to be referenced in AI search tools like Google's Search Generative Experience (SGE) and ChatGPT.",
+  },
+  {
+    q: "Can I request custom digital campaigns?",
+    a: "Yes, we formulate tailor-made digital strategies matching your business milestones, target audience, and ad budgets.",
+  },
+  {
+    q: "What happens if a payment fails?",
+    a: "If your checkout fails, you will be notified on the screen. Our system logs failed events so we can help you retry, or you can verify with your bank.",
+  },
+  {
+    q: "Do you provide copywriting services?",
+    a: "Yes, we write engaging, SEO-optimized copy for blogs, social media ads, landing pages, and email campaigns.",
+  },
+  {
+    q: "What metrics do you track for PPC?",
+    a: "We track Click-Through-Rate (CTR), Cost-Per-Click (CPC), conversion rate, Quality Score, and overall return on ad spend (ROAS).",
+  },
+  {
+    q: "How do I get started with San Innovation?",
+    a: "You can fill out the contact form on our Contact Us page or reach out directly via info@saninnovation.in.",
   },
 ];
 
@@ -40,67 +98,79 @@ const faqSchema = {
 };
 
 export default function FaqPage() {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const toggleFaq = (idx) => {
+    setOpenIndex(openIndex === idx ? null : idx);
+  };
+
   return (
     <>
       <Script id="faq-schema" type="application/ld+json" strategy="afterInteractive">
         {JSON.stringify(faqSchema)}
       </Script>
 
-      <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
-        <div className="max-w-5xl mx-auto space-y-4">
+      <div className="w-full bg-[#fafafa] min-h-[85vh] px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-4xl mx-auto space-y-6">
 
           {/* ── Header ── */}
-          <section className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 md:p-8">
-            <div className="grid gap-4 md:grid-cols-[1.1fr_0.9fr] items-start">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-blue-600/10 border border-blue-600/20 text-blue-400 text-[11px] font-bold uppercase tracking-[0.15em] px-3 py-1.5 rounded-[5px] mb-4">
-                  FAQ
-                </div>
-                <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight">
-                  Frequently asked questions about our{" "}
-                  <span className="text-blue-500">Ranchi marketing services.</span>
-                </h1>
-              </div>
-              <p className="text-[13px] leading-relaxed text-gray-400 md:mt-4">
-                Answers written in plain language so you can understand how our local SEO, PPC, UGC, and performance systems work.
-              </p>
-            </div>
-          </section>
+          <div className="pb-4 border-b border-gray-200 text-center">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-bold">
+              FAQs <span className="text-gray-500 font-medium text-sm sm:text-base ml-1.5">(Frequently asked questions)</span>
+            </h1>
+          </div>
 
-          {/* ── FAQ Cards ── */}
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-5 md:p-7 hover:border-blue-600/30 transition-all duration-200 hover:bg-[#111]"
-              >
-                <div className="flex gap-4 items-start">
-                  <div className="w-8 h-8 rounded-[5px] bg-blue-600/10 border border-blue-600/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <FaQuestionCircle size={14} className="text-blue-500" />
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-[14px] md:text-[15px] font-semibold text-white leading-snug mb-3">
-                      {faq.q}
-                    </h2>
-                    <p className="text-[13px] md:text-[13px] leading-7 text-gray-400">
+          {/* ── FAQ Accordions (Compact closed by default) ── */}
+          <div className="space-y-2.5">
+            {faqs.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-sm border border-gray-200 bg-white overflow-hidden shadow-sm transition-all duration-200"
+                >
+                  <button
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full flex items-center justify-between text-left p-4 sm:p-5 hover:bg-gray-50/50 transition-colors focus:outline-none cursor-pointer"
+                  >
+                    <div className="flex gap-3.5 items-center pr-4">
+                      <div className="w-6 h-6 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 shadow-sm">
+                        <FaQuestionCircle size={11} className="text-blue-600" />
+                      </div>
+                      <span className="text-xs sm:text-[13px] font-bold text-gray-900 leading-snug">
+                        {faq.q}
+                      </span>
+                    </div>
+                    <span className="text-gray-400 shrink-0">
+                      {isOpen ? <FaChevronUp size={11} /> : <FaChevronDown size={11} />}
+                    </span>
+                  </button>
+
+                  {/* Expandable Panel */}
+                  <div
+                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                      isOpen ? "max-h-52 border-t border-gray-100" : "max-h-0"
+                    }`}
+                  >
+                    <div className="p-4 sm:p-5 bg-gray-50/50 text-[11px] sm:text-xs leading-relaxed text-gray-600">
                       {faq.a}
-                    </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* ── Still have questions ── */}
-          <div className="rounded-[5px] border border-blue-600/30 bg-blue-600/5 p-6 text-center">
-            <h2 className="text-[16px] font-bold text-white mb-2">Still have questions?</h2>
-            <p className="text-[13px] text-gray-400 mb-4">Our team is happy to answer any questions about our services and approach.</p>
+          <div className="rounded-sm border border-gray-200 bg-white p-6 text-center shadow-lg">
+            <h2 className="text-sm sm:text-[15px] font-bold text-gray-900 mb-1.5 font-bold">Still have questions?</h2>
+            <p className="text-xs text-gray-500 mb-4 max-w-md mx-auto">Our team is happy to answer any questions about our services and approach.</p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <a href="mailto:info@saninnovation.in" className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-[13px] font-semibold text-white transition-all">
+              <a href="mailto:info@saninnovation.in" className="inline-flex items-center justify-center gap-2 rounded-sm bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:shadow-md cursor-pointer">
                 Email Us
               </a>
-              <a href="tel:9470352144" className="inline-flex items-center justify-center gap-2 rounded-[5px] border border-white/10 bg-white/5 hover:bg-white/10 px-5 py-2.5 text-[13px] font-semibold text-white transition-all">
-                Call 9470352144
+              <a href="tel:9470352144" className="inline-flex items-center justify-center gap-2 rounded-sm border border-gray-200 bg-white hover:bg-gray-50 px-5 py-2.5 text-xs font-bold text-gray-700 shadow-sm transition cursor-pointer">
+                Call us at 9470352144
               </a>
             </div>
           </div>

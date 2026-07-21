@@ -6,14 +6,11 @@ export const metadata = {
 
 import Link from "next/link";
 import {
-  FaArrowRight,
   FaSearch,
   FaBullseye,
   FaVideo,
-  FaCheckCircle,
-  FaPhone,
+  FaDesktop,
 } from "react-icons/fa";
-import { MdTrendingUp } from "react-icons/md";
 
 const services = [
   {
@@ -44,7 +41,7 @@ const services = [
     href: "/services/ugc-video-services",
     icon: FaVideo,
     title: "UGC Video Services",
-    desc: "Authentic, high-converting User Generated Content for Meta. The human element required to build T-E-A-T.",
+    desc: "Authentic, high-converting User Generated Content for Meta. The human element required to build E-E-A-T.",
     startingPrice: "₹12,000",
     points: [
       "Creator-sourced performance video content",
@@ -52,192 +49,109 @@ const services = [
       "Testing hooks, captions, and thumbnails",
     ],
   },
-];
-
-const pricingTiers = [
   {
-    category: "SEO",
-    plans: [
-      { name: "Starter", price: "₹8,000", badge: null },
-      { name: "Growth", price: "₹15,000", badge: "Most Popular" },
-      { name: "Pro", price: "₹20,000", badge: null },
-      { name: "Enterprise", price: "₹30,000", badge: "Best Value" },
+    href: "/contact-us",
+    icon: FaDesktop,
+    title: "Website Development",
+    desc: "Secure, high-performance, and speed-optimized responsive website engineering built to convert traffic into customers.",
+    startingPrice: "₹15,000",
+    points: [
+      "Mobile-first responsive design",
+      "Core Web Vitals speed optimization",
+      "SEO semantic structure integration",
     ],
   },
-  {
-    category: "Google Ads / PPC",
-    plans: [
-      { name: "Essentials", price: "₹10,000", badge: null },
-      { name: "Performance", price: "₹18,000", badge: "Most Popular" },
-      { name: "Domination", price: "₹30,000", badge: "Best ROI" },
-    ],
-  },
-  {
-    category: "UGC Video",
-    plans: [
-      { name: "Basic", price: "₹12,000", badge: null },
-      { name: "Growth", price: "₹22,000", badge: "Most Popular" },
-      { name: "Scale", price: "₹40,000", badge: "Max Impact" },
-    ],
-  },
-];
-
-const reasons = [
-  {
-    title: "Local expertise, national-level systems",
-    desc: "We blend Jharkhand market knowledge with modern digital processes so your campaigns hit the right audience quickly.",
-  },
-  {
-    title: "Clear ROI focus",
-    desc: "Every strategy is built around conversions, not vanity metrics, with performance reporting that keeps you aligned.",
-  },
-  {
-    title: "Responsive teams and faster launches",
-    desc: "A smaller, experienced team means faster onboarding, quicker campaign setups, and tighter ongoing optimisation.",
-  },
-];
-
-const processCards = [
-  { title: "Plan", text: "Start with a clear strategy so every campaign begins with measurable goals and a tight roadmap." },
-  { title: "Launch", text: "Deploy campaigns quickly with data-backed ads, SEO fixes, and creator-led content built for conversion." },
-  { title: "Improve", text: "Iterate with weekly insights, tests, and optimization to keep performance moving in the right direction." },
 ];
 
 export default function ServicesHub() {
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-7xl mx-auto space-y-4">
+    <div className="w-full bg-[#fafafa] min-h-[85vh] px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-6xl mx-auto space-y-12">
 
-        {/* ── HERO ── */}
-        <section className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 md:p-10">
-          <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 bg-blue-600/10 border border-blue-600/20 text-blue-400 text-[11px] font-bold uppercase tracking-[0.15em] px-3 py-1.5 rounded-[5px] mb-5">
-                Our Services
-              </div>
-              <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-                Performance-led digital marketing for Jharkhand brands that need{" "}
-                <span className="text-blue-500">measurable growth.</span>
-              </h1>
-              <p className="text-[13px] text-gray-400 leading-relaxed">
-                A compact suite of services built to win attention, convert demand, and scale revenue through SEO, PPC, and UGC video.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {["Lead-focused campaigns", "Local market intelligence", "Clear monthly reporting", "Fast launch-ready execution"].map((item) => (
-                <div key={item} className="rounded-[5px] border border-white/8 bg-[#111] p-4 text-[12px] text-gray-400 flex items-start gap-2">
-                  <FaCheckCircle size={11} className="text-blue-500 mt-0.5 shrink-0" />
-                  {item}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* ── Header (Simple and text only, no boxed cards) ── */}
+        <div className="pb-6 border-b border-gray-200 text-center">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-bold">
+            Our Services <span className="text-gray-500 font-medium text-sm sm:text-base ml-1.5">(Performance-driven growth solutions)</span>
+          </h1>
+          <p className="text-xs text-gray-500 mt-1 max-w-2xl mx-auto leading-relaxed">
+            Explore our core marketing and development systems designed to scale your brand, improve customer acquisition, and capture organic demand.
+          </p>
+        </div>
 
-        {/* ── SERVICE CARDS ── */}
-        <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {/* ── SERVICE CARDS (4 cards per row, card effects only here) ── */}
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => {
             const Icon = s.icon;
             return (
               <Link
                 key={s.href}
                 href={s.href}
-                className="group rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 hover:border-blue-600/40 hover:bg-[#111] transition-all duration-300 hover:-translate-y-0.5 flex flex-col"
+                className="group rounded-sm border border-gray-200 bg-white p-5 hover:border-blue-500/30 hover:shadow-md shadow-sm transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="w-10 h-10 rounded-[5px] bg-blue-600/10 border border-blue-600/20 flex items-center justify-center mb-4">
-                  <Icon size={18} className="text-blue-500" />
+                <div>
+                  <div className="w-9 h-9 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center mb-4 shadow-sm">
+                    <Icon size={14} className="text-blue-600" />
+                  </div>
+                  <h2 className="text-sm font-bold mb-2 text-gray-900 group-hover:text-blue-600 transition-colors">{s.title}</h2>
+                  <p className="text-[11px] leading-relaxed text-gray-500 mb-4">{s.desc}</p>
+                  <ul className="space-y-1.5 text-[11px] text-gray-600 mb-5">
+                    {s.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <span className="mt-1.5 w-1 h-1 rounded-full bg-blue-600 shrink-0" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h2 className="text-[16px] font-bold mb-2 text-white group-hover:text-blue-400 transition-colors">{s.title}</h2>
-                <p className="text-[12px] leading-relaxed text-gray-500 mb-4 flex-1">{s.desc}</p>
-                <ul className="space-y-2 text-[12px] text-gray-400 mb-5">
-                  {s.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2">
-                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-4 text-[11px]">
-                  <span className="text-gray-600 uppercase tracking-[0.18em]">Starting price</span>
-                  <span className="rounded-[5px] bg-[#111] border border-white/8 px-3 py-1.5 text-[12px] font-semibold text-white">{s.startingPrice} / month</span>
+                <div className="flex items-center justify-between gap-2 border-t border-gray-100 pt-4 text-[10px]">
+                  <span className="text-gray-400 uppercase tracking-wider font-bold">Starting price</span>
+                  <span className="rounded-sm bg-gray-50 border border-gray-200 px-2.5 py-1 text-[11px] font-bold text-gray-800 shadow-sm">{s.startingPrice}</span>
                 </div>
               </Link>
             );
           })}
         </section>
 
-        {/* ── WHY US ── */}
-        <section className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6">
-          <h2 className="text-xl md:text-2xl font-bold text-white mb-5">Why San Innovation is the better choice</h2>
-          <div className="grid gap-3 md:grid-cols-3">
-            {reasons.map((r) => (
-              <div key={r.title} className="rounded-[5px] border border-white/8 bg-[#111] p-5 hover:border-blue-600/30 transition-all">
-                <p className="font-semibold text-white text-[13px] mb-2">{r.title}</p>
-                <p className="text-[12px] leading-relaxed text-gray-500">{r.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── PRICING OVERVIEW ── */}
-        <section className="space-y-4">
-          <div className="text-center">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-blue-500 font-bold mb-3">Pricing Simplified</p>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">Compact pricing plans for every growth stage</h2>
-            <p className="mt-3 text-[13px] text-gray-400 max-w-2xl mx-auto">Choose the service that matches your goals and budget, with transparent deliverables and predictable monthly support.</p>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {pricingTiers.map((tier) => (
-              <div key={tier.category} className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-500 mb-4">{tier.category}</p>
-                <div className="space-y-2">
-                  {tier.plans.map((plan) => (
-                    <div key={plan.name} className="flex items-center justify-between rounded-[5px] border border-white/8 bg-[#111] px-4 py-2.5">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[13px] font-medium text-white">{plan.name}</span>
-                        {plan.badge && (
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-blue-400 bg-blue-600/10 border border-blue-600/20 px-1.5 py-0.5 rounded-[3px]">
-                            {plan.badge}
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-[13px] font-bold text-white">{plan.price}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-center text-[11px] text-gray-600">* Prices exclude GST. Custom packages available on request.</p>
-        </section>
-
-        {/* ── PROCESS ── */}
-        <section className="grid gap-3 md:grid-cols-3">
-          {processCards.map((item) => (
-            <div key={item.title} className="rounded-[5px] border border-white/8 bg-[#0f0f0f] p-6 hover:border-blue-600/30 transition-all">
-              <div className="w-8 h-8 rounded-[5px] bg-blue-600/10 border border-blue-600/20 flex items-center justify-center mb-4">
-                <MdTrendingUp size={14} className="text-blue-500" />
-              </div>
-              <h3 className="text-[15px] font-semibold text-white mb-2">{item.title}</h3>
-              <p className="text-[12px] leading-relaxed text-gray-500">{item.text}</p>
+        {/* ── WHY US (Plain text layout, no cards) ── */}
+        <div className="pt-8 border-t border-gray-200">
+          <h2 className="text-md font-bold text-gray-900 mb-5 font-bold">Why Partner With San Innovation</h2>
+          <div className="grid gap-6 sm:grid-cols-3 text-[11px] leading-relaxed">
+            <div>
+              <p className="font-bold text-gray-900 mb-1">Local Expertise, National Systems</p>
+              <p className="text-gray-500">We blend deep Jharkhand market insights with standard search optimization processes so campaigns launch quickly and correctly.</p>
             </div>
-          ))}
-        </section>
+            <div>
+              <p className="font-bold text-gray-900 mb-1">Clear ROI Focus</p>
+              <p className="text-gray-500">Every campaign milestone is aligned directly with customer acquisition metrics and conversion actions, not vanity metrics.</p>
+            </div>
+            <div>
+              <p className="font-bold text-gray-900 mb-1">Direct Developer Access</p>
+              <p className="text-gray-500">Work directly with the digital coordinators executing your campaigns, ensuring fast turnarounds and direct communication.</p>
+            </div>
+          </div>
+        </div>
 
-        {/* ── CTA ── */}
-        <section className="rounded-[5px] border border-blue-600/30 bg-blue-600/5 p-8 text-center">
-          <h2 className="text-xl md:text-3xl font-bold mb-3 text-white">Need a tailored blend of services?</h2>
-          <p className="max-w-2xl mx-auto text-gray-400 mb-6 text-[13px]">If you want a custom package that combines the right mix of SEO, PPC, and UGC, we'll design it around your revenue goals and market opportunity.</p>
+        {/* ── CTA (Text and actions only, no box) ── */}
+        <div className="text-center pt-8 border-t border-gray-150">
+          <h2 className="text-md font-bold text-gray-900 mb-1 font-bold">Need a custom digital strategy?</h2>
+          <p className="text-xs text-gray-500 max-w-md mx-auto mb-5 leading-relaxed">
+            Let's discuss your marketing budget and design a bespoke roadmap built around your business goals.
+          </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link href="/contact-us" className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-blue-600 hover:bg-blue-700 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.3)] transition-all">
-              Contact Us <FaArrowRight size={11} />
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center justify-center gap-2 rounded-sm bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:shadow-md cursor-pointer"
+            >
+              Book a Consultation
             </Link>
-            <a href="tel:9470352144" className="inline-flex items-center justify-center gap-2 rounded-[5px] border border-white/10 bg-white/5 hover:bg-white/10 px-8 py-3.5 text-sm font-semibold text-white transition-all">
-              <FaPhone size={12} className="text-blue-500" /> Call: 9470352144
+            <a
+              href="tel:9470352144"
+              className="inline-flex items-center justify-center gap-2 rounded-sm border border-gray-200 bg-white hover:bg-gray-50 px-5 py-2.5 text-xs font-bold text-gray-700 shadow-sm transition cursor-pointer"
+            >
+              Call 9470352144
             </a>
           </div>
-        </section>
+        </div>
 
       </div>
     </div>

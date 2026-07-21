@@ -1,8 +1,6 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import StickyContact from "@/components/StickyContact";
+import LayoutWrapper from "@/components/LayoutWrapper";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -18,11 +16,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geist.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-black text-white overflow-x-hidden font-[family-name:var(--font-geist-sans)]">
-        <Navbar />
-        <main className="grow pt-16">{children}</main>
-        <Footer />
-        <StickyContact />
+      <body className="min-h-full flex flex-col bg-[#fafafa] text-gray-900 overflow-x-hidden font-[family-name:var(--font-geist-sans)]">
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );
