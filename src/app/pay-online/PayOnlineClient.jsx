@@ -14,16 +14,8 @@ import {
   FaInfoCircle,
 } from "react-icons/fa";
 
-const packagePresets = [
-  { label: "SEO Package (1-Year)", base: 24000 },
-  { label: "SEO + Website Package", base: 28000 },
-  { label: "SEO Monthly (Starter)", base: 8000 },
-  { label: "Google Ads & PPC (Essentials)", base: 10000 },
-  { label: "UGC Video Services (Basic)", base: 12000 },
-  { label: "Website Development", base: 15000 },
-];
-
-export default function PayOnlineClient() {
+export default function PayOnlineClient({ presets = [] }) {
+  const packagePresets = presets;
   const searchParams = useSearchParams();
 
   const initialPurpose = searchParams.get("purpose") || "";
@@ -680,14 +672,14 @@ export default function PayOnlineClient() {
                 Pay securely via UPI, Credit/Debit Cards, or Net Banking. Instant digital receipt with itemized 18% GST breakdown generated on completion.
               </p>
               <div className="w-full max-w-xs border-t border-white/15 pt-4 text-left space-y-2 text-[13px] text-[#CBD5E1]">
-                <div className="flex justify-between gap-2">
-                  <span>SEO Package (1-Year)</span>
-                  <span className="font-semibold text-white tabular-nums shrink-0">₹28,320 incl. GST</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span>SEO + Website Package</span>
-                  <span className="font-semibold text-white tabular-nums shrink-0">₹33,040 incl. GST</span>
-                </div>
+                {packagePresets.slice(0, 2).map((p) => (
+                  <div key={p.label} className="flex justify-between gap-2">
+                    <span className="truncate">{p.label}</span>
+                    <span className="font-semibold text-white tabular-nums shrink-0">
+                      ₹{Number(p.total || Math.round(p.base * 1.18)).toLocaleString("en-IN")} incl. GST
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

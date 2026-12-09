@@ -1,10 +1,13 @@
 export const metadata = {
   title: "AEO + GEO + SEO + Google Maps & Website Packages | San Innovation",
   description:
-    "Complete 1-Year SEO Package (₹24,000 + 18% GST) and SEO + Informative Website Package (₹28,000 + 18% GST) with Google Maps Ranking and AI-Powered Google Review QR.",
+    "Complete 1-Year SEO Package and SEO + Informative Website Package with Google Maps Ranking, AI-Powered Google Review QR, and 18% GST billing.",
 };
 
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
+import { getCatalogFromMongo } from "@/lib/catalog";
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -16,112 +19,6 @@ import {
   FaQrcode,
 } from "react-icons/fa";
 import { MdAutoGraph } from "react-icons/md";
-
-const annualPackages = [
-  {
-    name: "SEO Package",
-    subtitle: "Complete 1-Year Service Package",
-    basePrice: 24000,
-    gstAmount: 4320,
-    totalPrice: 28320,
-    recommended: false,
-    purposeParam: "SEO Package (1-Year)",
-    features: [
-      "SEO Optimization",
-      "GEO Optimization",
-      "On-Page SEO",
-      "Off-Page SEO",
-      "Google Maps Ranking",
-      "Google Map Post",
-      "5–15 Keywords",
-      "AEO Optimization",
-      "Keyword Research",
-      "Technical SEO",
-      "Google Business Profile",
-      "AI Search Optimization",
-      "1000+ Backlinks",
-      "AI-Powered Google Review QR",
-    ],
-  },
-  {
-    name: "SEO + Website",
-    subtitle: "Package + Informative Website",
-    basePrice: 28000,
-    gstAmount: 5040,
-    totalPrice: 33040,
-    recommended: true,
-    purposeParam: "SEO + Website Package",
-    features: [
-      "Everything in the SEO Package",
-      "Google Maps ranking included",
-      "AI-Powered Google Review QR included",
-      "Informative business website",
-      "Mobile-friendly, fast-loading design",
-      "SEO-ready page structure",
-      "Clear service and contact pages",
-      "Built to work with your ongoing SEO",
-    ],
-  },
-];
-
-const monthlyPlans = [
-  {
-    name: "Starter",
-    basePrice: 8000,
-    gstAmount: 1440,
-    totalPrice: 9440,
-    ideal: "Ideal for startups & local businesses",
-    features: [
-      "2 SEO-Optimised Blogs",
-      "300 High-Quality Backlinks",
-      "Google Business Profile Setup",
-      "Monthly Performance Report",
-      "Basic Keyword Research & On-Page SEO",
-    ],
-  },
-  {
-    name: "Growth",
-    basePrice: 15000,
-    gstAmount: 2700,
-    totalPrice: 17700,
-    ideal: "For growing brands scaling search",
-    features: [
-      "4 SEO-Optimised Blogs",
-      "400 Premium Backlinks",
-      "20+ Target Keywords",
-      "GBP Optimisation & Local Citations",
-      "Technical SEO Audit & Bi-Weekly Reports",
-    ],
-  },
-  {
-    name: "Pro",
-    basePrice: 20000,
-    gstAmount: 3600,
-    totalPrice: 23600,
-    ideal: "For established businesses scaling fast",
-    features: [
-      "8 SEO-Optimised Blogs",
-      "500 Authority Backlinks",
-      "30+ Target Keywords & Schema Markup",
-      "GBP Management & Google Map Posts",
-      "Weekly Reporting & Strategy Calls",
-    ],
-  },
-  {
-    name: "Enterprise",
-    basePrice: 30000,
-    gstAmount: 5400,
-    totalPrice: 35400,
-    ideal: "For multi-location & enterprise brands",
-    features: [
-      "10 SEO-Optimised Blogs",
-      "700 Premium Backlinks & PR",
-      "40+ Target Keywords & Full AEO/GEO",
-      "Dedicated Account Manager",
-      "Competitor Tracking & Priority Support",
-    ],
-  },
-];
 
 const pillars = [
   {
@@ -156,7 +53,11 @@ const stats = [
   { value: "150+", label: "Clients ranked on page 1" },
 ];
 
-export default function SeoServices() {
+export default async function SeoServices() {
+  const { pricingPlans } = await getCatalogFromMongo({ includeInactive: false });
+  const annualPackages = pricingPlans.filter((p) => p.category === "seo-annual");
+  const monthlyPlans = pricingPlans.filter((p) => p.category === "seo-monthly");
+
   return (
     <div className="w-full bg-white">
       {/* 1. HERO */}
@@ -183,7 +84,7 @@ export default function SeoServices() {
         </div>
       </section>
 
-      {/* 2. YOUR INVESTMENT — FLAGSHIP 1-YEAR PACKAGES */}
+      {/* 2. YOUR INVESTMENT — FLAGSHIP 1-YEAR PACKAGES FROM MONGODB */}
       <section className="w-full bg-grid-navy py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
@@ -198,7 +99,7 @@ export default function SeoServices() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {annualPackages.map((pkg) => (
               <div
-                key={pkg.name}
+                key={pkg._id || pkg.name}
                 className={`rounded-lg p-6 sm:p-7 flex flex-col justify-between ${
                   pkg.recommended
                     ? "bg-[#0E4D82] text-white border border-white/25 shadow-[0_16px_40px_rgba(6,26,44,0.34)]"
@@ -215,7 +116,9 @@ export default function SeoServices() {
                       {pkg.name}
                     </h3>
                     {pkg.recommended && (
-                      <span className="text-[12px] font-bold text-[#F16336]">Best Value</span>
+                      <span className="text-[12px] font-bold text-[#F16336]">
+                        {pkg.badgeText || "Best Value"}
+                      </span>
                     )}
                   </div>
                   <p
@@ -226,7 +129,6 @@ export default function SeoServices() {
                     {pkg.subtitle}
                   </p>
 
-                  {/* Pricing with explicit 18% GST */}
                   <div className="mb-4">
                     <div className="flex items-baseline gap-2">
                       <span
@@ -234,14 +136,14 @@ export default function SeoServices() {
                           pkg.recommended ? "text-white" : "text-[#0A2E4D]"
                         }`}
                       >
-                        ₹{pkg.basePrice.toLocaleString("en-IN")}
+                        ₹{Number(pkg.basePrice).toLocaleString("en-IN")}
                       </span>
                       <span
                         className={`text-[13.5px] font-bold ${
                           pkg.recommended ? "text-[#F16336]" : "text-[#1463B8]"
                         }`}
                       >
-                        + 18% GST
+                        + {pkg.gstRate ?? 18}% GST
                       </span>
                     </div>
                     <div
@@ -249,9 +151,10 @@ export default function SeoServices() {
                         pkg.recommended ? "text-[#CBD5E1]" : "text-[#475569]"
                       }`}
                     >
-                      GST @18%: ₹{pkg.gstAmount.toLocaleString("en-IN")} &nbsp;|&nbsp;{" "}
+                      GST @{pkg.gstRate ?? 18}%: ₹
+                      {Number(pkg.gstAmount).toLocaleString("en-IN")} &nbsp;|&nbsp;{" "}
                       <strong className={pkg.recommended ? "text-white" : "text-[#0A2E4D]"}>
-                        Total: ₹{pkg.totalPrice.toLocaleString("en-IN")}
+                        Total: ₹{Number(pkg.totalPrice).toLocaleString("en-IN")}
                       </strong>
                     </div>
                   </div>
@@ -264,10 +167,10 @@ export default function SeoServices() {
 
                   <ul
                     className={`grid grid-cols-1 ${
-                      pkg.features.length > 10 ? "sm:grid-cols-2" : ""
+                      (pkg.features?.length || 0) > 10 ? "sm:grid-cols-2" : ""
                     } gap-x-4 gap-y-2.5 mb-6`}
                   >
-                    {pkg.features.map((f) => (
+                    {(pkg.features || []).map((f) => (
                       <li
                         key={f}
                         className={`flex items-start gap-2 text-[13.5px] leading-snug ${
@@ -289,12 +192,13 @@ export default function SeoServices() {
                 <div className="space-y-2.5 pt-1">
                   <Link
                     href={`/pay-online?purpose=${encodeURIComponent(
-                      pkg.purposeParam
+                      pkg.purposeParam || pkg.name
                     )}&base=${pkg.basePrice}`}
                     className="flex items-center justify-center gap-2 w-full bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3 px-5 rounded-md text-[14px] transition-colors"
                   >
                     <FaCreditCard size={13} />
-                    Pay ₹{pkg.totalPrice.toLocaleString("en-IN")} (Incl. 18% GST)
+                    Pay ₹{Number(pkg.totalPrice).toLocaleString("en-IN")} (Incl.{" "}
+                    {pkg.gstRate ?? 18}% GST)
                   </Link>
                   <Link
                     href="/contact-us"
@@ -373,71 +277,73 @@ export default function SeoServices() {
         </div>
       </section>
 
-      {/* 4. MONTHLY RETAINER OPTIONS */}
-      <section className="w-full bg-grid-slate py-12 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
-              Monthly SEO Retainer Plans
-            </h2>
-            <p className="text-[#475569] text-[14.5px] mt-2 max-w-xl mx-auto">
-              Prefer month-to-month billing? All monthly plans include 18% GST billing and direct Razorpay payment.
-            </p>
-          </div>
+      {/* 4. MONTHLY RETAINER OPTIONS FROM MONGODB */}
+      {monthlyPlans.length > 0 && (
+        <section className="w-full bg-grid-slate py-12 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
+                Monthly SEO Retainer Plans
+              </h2>
+              <p className="text-[#475569] text-[14.5px] mt-2 max-w-xl mx-auto">
+                Prefer month-to-month billing? All monthly plans include 18% GST billing and direct Razorpay payment.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
-            {monthlyPlans.map((plan) => (
-              <div
-                key={plan.name}
-                className="bg-white border border-[#E2E8F0] rounded-lg p-5 flex flex-col justify-between shadow-xs"
-              >
-                <div>
-                  <h3 className="text-[16.5px] font-bold text-[#0A2E4D] mb-0.5">{plan.name}</h3>
-                  <p className="text-[12.5px] text-[#64748B] mb-3.5">{plan.ideal}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+              {monthlyPlans.map((plan) => (
+                <div
+                  key={plan._id || plan.name}
+                  className="bg-white border border-[#E2E8F0] rounded-lg p-5 flex flex-col justify-between shadow-xs"
+                >
+                  <div>
+                    <h3 className="text-[16.5px] font-bold text-[#0A2E4D] mb-0.5">{plan.name}</h3>
+                    <p className="text-[12.5px] text-[#64748B] mb-3.5">{plan.ideal}</p>
 
-                  <div className="mb-3.5">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-extrabold text-[#0A2E4D] tabular-nums">
-                        ₹{plan.basePrice.toLocaleString("en-IN")}
-                      </span>
-                      <span className="text-[12px] font-semibold text-[#1463B8]">
-                        + 18% GST / mo
-                      </span>
+                    <div className="mb-3.5">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-2xl font-extrabold text-[#0A2E4D] tabular-nums">
+                          ₹{Number(plan.basePrice).toLocaleString("en-IN")}
+                        </span>
+                        <span className="text-[12px] font-semibold text-[#1463B8]">
+                          + {plan.gstRate ?? 18}% GST / mo
+                        </span>
+                      </div>
+                      <div className="text-[12px] text-[#475569] mt-0.5 tabular-nums">
+                        GST: ₹{Number(plan.gstAmount).toLocaleString("en-IN")} · Total: ₹
+                        {Number(plan.totalPrice).toLocaleString("en-IN")}/mo
+                      </div>
                     </div>
-                    <div className="text-[12px] text-[#475569] mt-0.5 tabular-nums">
-                      GST: ₹{plan.gstAmount.toLocaleString("en-IN")} · Total: ₹
-                      {plan.totalPrice.toLocaleString("en-IN")}/mo
-                    </div>
+
+                    <div className="h-px bg-[#E2E8F0] mb-3.5" />
+
+                    <ul className="space-y-2 mb-5">
+                      {(plan.features || []).map((f) => (
+                        <li
+                          key={f}
+                          className="flex items-start gap-2 text-[12.5px] text-[#475569] leading-snug"
+                        >
+                          <FaCheckCircle size={11} className="text-[#1463B8] mt-0.5 shrink-0" />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <div className="h-px bg-[#E2E8F0] mb-3.5" />
-
-                  <ul className="space-y-2 mb-5">
-                    {plan.features.map((f) => (
-                      <li
-                        key={f}
-                        className="flex items-start gap-2 text-[12.5px] text-[#475569] leading-snug"
-                      >
-                        <FaCheckCircle size={11} className="text-[#1463B8] mt-0.5 shrink-0" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Link
+                    href={`/pay-online?purpose=${encodeURIComponent(
+                      plan.purposeParam || `SEO Monthly (${plan.name})`
+                    )}&base=${plan.basePrice}`}
+                    className="block w-full text-center py-2.5 rounded-md text-[13px] font-semibold bg-[#0A2E4D] hover:bg-[#1463B8] text-white transition-colors"
+                  >
+                    Pay ₹{Number(plan.totalPrice).toLocaleString("en-IN")} (Incl. GST)
+                  </Link>
                 </div>
-
-                <Link
-                  href={`/pay-online?purpose=${encodeURIComponent(
-                    `SEO Monthly (${plan.name})`
-                  )}&base=${plan.basePrice}`}
-                  className="block w-full text-center py-2.5 rounded-md text-[13px] font-semibold bg-[#0A2E4D] hover:bg-[#1463B8] text-white transition-colors"
-                >
-                  Pay ₹{plan.totalPrice.toLocaleString("en-IN")} (Incl. GST)
-                </Link>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 5. CTA */}
       <section className="w-full bg-grid-light py-11 sm:py-12 px-4 sm:px-6 lg:px-8 text-center">

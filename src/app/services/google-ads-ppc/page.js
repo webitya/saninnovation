@@ -4,7 +4,10 @@ export const metadata = {
     "Drive immediate, high-intent traffic with our expert Google Ads & PPC Services. Transparent INR pricing with 18% GST billing.",
 };
 
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
+import { getCatalogFromMongo } from "@/lib/catalog";
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -15,66 +18,6 @@ import {
   FaCreditCard,
 } from "react-icons/fa";
 import { MdTrendingUp } from "react-icons/md";
-
-const plans = [
-  {
-    name: "Essentials",
-    basePrice: 10000,
-    gstAmount: 1800,
-    totalPrice: 11800,
-    recommended: false,
-    ideal: "Great for testing paid search channels",
-    features: [
-      "Google Search Ads Setup",
-      "Up to 2 Campaigns",
-      "50 Keywords Targeting",
-      "Ad Copy A/B Testing",
-      "Monthly Reporting",
-      "Landing Page Recommendations",
-      "Negative Keyword Refinement",
-      "Budget: Up to ₹30K Ad Spend",
-    ],
-  },
-  {
-    name: "Performance",
-    basePrice: 18000,
-    gstAmount: 3240,
-    totalPrice: 21240,
-    recommended: true,
-    ideal: "For businesses ready to scale conversions",
-    features: [
-      "Google Search + Display Ads",
-      "Up to 5 Campaigns",
-      "150 Keywords Targeting",
-      "Competitor Bid Analysis",
-      "Conversion Tracking Setup",
-      "Bi-Weekly Optimisation",
-      "Remarketing Campaigns",
-      "Custom Landing Pages",
-      "Budget: Up to ₹80K Ad Spend",
-    ],
-  },
-  {
-    name: "Domination",
-    basePrice: 30000,
-    gstAmount: 5400,
-    totalPrice: 35400,
-    recommended: false,
-    ideal: "For market leaders & high-spend brands",
-    features: [
-      "Full Google Ads Suite",
-      "Unlimited Campaigns",
-      "300+ Keywords Targeting",
-      "Shopping & YouTube Ads",
-      "Advanced Audience Targeting",
-      "Weekly Optimisation & Calls",
-      "Custom Dashboard Access",
-      "Dedicated PPC Manager",
-      "A/B Landing Page Testing",
-      "Budget: Up to ₹2L Ad Spend",
-    ],
-  },
-];
 
 const processSteps = [
   {
@@ -109,7 +52,10 @@ const statsData = [
   { value: "-35%", label: "Avg. CPA Reduction" },
 ];
 
-export default function GoogleAdsPpc() {
+export default async function GoogleAdsPpc() {
+  const { pricingPlans } = await getCatalogFromMongo({ includeInactive: false });
+  const plans = pricingPlans.filter((p) => p.category === "ppc");
+
   return (
     <div className="w-full bg-white">
       {/* 1. HERO */}
@@ -173,7 +119,7 @@ export default function GoogleAdsPpc() {
         </div>
       </section>
 
-      {/* 3. PPC PRICING */}
+      {/* 3. PPC PRICING FROM MONGODB */}
       <section className="w-full bg-grid-slate py-12 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-9">
@@ -188,7 +134,7 @@ export default function GoogleAdsPpc() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {plans.map((plan) => (
               <div
-                key={plan.name}
+                key={plan._id || plan.name}
                 className={`rounded-lg p-6 flex flex-col justify-between ${
                   plan.recommended
                     ? "bg-[#0A2E4D] text-white shadow-[0_18px_40px_rgba(10,46,77,0.22)]"
@@ -206,7 +152,7 @@ export default function GoogleAdsPpc() {
                     </h3>
                     {plan.recommended && (
                       <span className="text-[12px] font-semibold text-[#F16336]">
-                        Recommended
+                        {plan.badgeText || "Recommended"}
                       </span>
                     )}
                   </div>
@@ -225,14 +171,14 @@ export default function GoogleAdsPpc() {
                           plan.recommended ? "text-white" : "text-[#0A2E4D]"
                         }`}
                       >
-                        ₹{plan.basePrice.toLocaleString("en-IN")}
+                        ₹{Number(plan.basePrice).toLocaleString("en-IN")}
                       </span>
                       <span
                         className={`text-[12.5px] font-semibold ${
                           plan.recommended ? "text-[#F16336]" : "text-[#1463B8]"
                         }`}
                       >
-                        + 18% GST / mo
+                        + {plan.gstRate ?? 18}% GST {plan.billingLabel || "/ mo"}
                       </span>
                     </div>
                     <div
@@ -240,8 +186,9 @@ export default function GoogleAdsPpc() {
                         plan.recommended ? "text-[#CBD5E1]" : "text-[#475569]"
                       }`}
                     >
-                      GST @18%: ₹{plan.gstAmount.toLocaleString("en-IN")} | Total: ₹
-                      {plan.totalPrice.toLocaleString("en-IN")}
+                      GST @{plan.gstRate ?? 18}%: ₹
+                      {Number(plan.gstAmount).toLocaleString("en-IN")} | Total: ₹
+                      {Number(plan.totalPrice).toLocaleString("en-IN")}
                     </div>
                   </div>
 
@@ -252,7 +199,7 @@ export default function GoogleAdsPpc() {
                   />
 
                   <ul className="space-y-2.5 mb-6">
-                    {plan.features.map((f) => (
+                    {(plan.features || []).map((f) => (
                       <li
                         key={f}
                         className={`flex items-start gap-2 text-[13px] leading-snug ${
@@ -273,7 +220,7 @@ export default function GoogleAdsPpc() {
 
                 <Link
                   href={`/pay-online?purpose=${encodeURIComponent(
-                    `Google Ads & PPC (${plan.name})`
+                    plan.purposeParam || `Google Ads & PPC (${plan.name})`
                   )}&base=${plan.basePrice}`}
                   className={`flex items-center justify-center gap-2 w-full text-center py-2.5 rounded-md text-[13.5px] font-semibold transition-colors ${
                     plan.recommended
@@ -281,7 +228,8 @@ export default function GoogleAdsPpc() {
                       : "bg-[#0A2E4D] hover:bg-[#1463B8] text-white"
                   }`}
                 >
-                  <FaCreditCard size={12} /> Pay ₹{plan.totalPrice.toLocaleString("en-IN")} (Incl. GST)
+                  <FaCreditCard size={12} /> Pay ₹
+                  {Number(plan.totalPrice).toLocaleString("en-IN")} (Incl. GST)
                 </Link>
               </div>
             ))}

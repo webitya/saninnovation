@@ -1,19 +1,11 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
-import { decryptSession } from "@/lib/auth";
 import { ObjectId } from "mongodb";
-
-async function verifyAuth(request) {
-  const sessionCookie = request.cookies.get("admin_session");
-  if (!sessionCookie) return false;
-  const payload = decryptSession(sessionCookie.value);
-  if (!payload || !payload.username || Date.now() > payload.exp) return false;
-  return true;
-}
+import clientPromise from "@/lib/mongodb";
+import { verifyAdminRequest } from "@/lib/adminAuth";
 
 export async function GET(request) {
   try {
-    if (!(await verifyAuth(request))) {
+    if (!verifyAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 
@@ -25,9 +17,11 @@ export async function GET(request) {
       .sort({ createdAt: -1 })
       .toArray();
 
-    const formattedLeads = leads.map(l => ({
+    const formattedLeads = leads.map((l) => ({
       ...l,
       _id: l._id.toString(),
+      status: l.status || "New",
+      notes: l.notes || "",
     }));
 
     return NextResponse.json({ success: true, leads: formattedLeads });
@@ -37,9 +31,41 @@ export async function GET(request) {
   }
 }
 
+export async function PATCH(request) {
+  try {
+    if (!verifyAdminRequest(request)) {
+      return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
+    }
+
+    const { id, status, notes } = await request.json();
+    if (!id) {
+      return NextResponse.json({ error: "Missing lead ID" }, { status: 400 });
+    }
+
+    const updateFields = { updatedAt: new Date() };
+    if (status) updateFields.status = status;
+    if (notes !== undefined) updateFields.notes = notes;
+
+    const client = await clientPromise;
+    const db = client.db();
+    const result = await db
+      .collection("leads")
+      .updateOne({ _id: new ObjectId(id) }, { $set: updateFields });
+
+    if (result.matchedCount === 0) {
+      return NextResponse.json({ error: "Lead not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Update Lead API error:", error);
+    return NextResponse.json({ error: "Failed to update lead" }, { status: 500 });
+  }
+}
+
 export async function DELETE(request) {
   try {
-    if (!(await verifyAuth(request))) {
+    if (!verifyAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 

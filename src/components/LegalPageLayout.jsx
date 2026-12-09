@@ -1,11 +1,19 @@
 import Link from "next/link";
+import {
+  FaShieldAlt,
+  FaGavel,
+  FaFileAlt,
+  FaTruck,
+  FaTimesCircle,
+  FaCheckCircle,
+} from "react-icons/fa";
 
 const policyNav = [
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms-of-service", label: "Terms of Service" },
-  { href: "/refund-policy", label: "Refund Policy" },
-  { href: "/shipping-policy", label: "Shipping & Delivery Policy" },
-  { href: "/cancellation-returns", label: "Cancellation & Returns" },
+  { href: "/privacy-policy", label: "Privacy Policy", icon: FaShieldAlt },
+  { href: "/terms-of-service", label: "Terms of Service", icon: FaGavel },
+  { href: "/refund-policy", label: "Refund Policy", icon: FaFileAlt },
+  { href: "/shipping-policy", label: "Shipping & Delivery Policy", icon: FaTruck },
+  { href: "/cancellation-returns", label: "Cancellation & Returns", icon: FaTimesCircle },
 ];
 
 export default function LegalPageLayout({
@@ -17,27 +25,35 @@ export default function LegalPageLayout({
   intro,
   sections,
 }) {
+  const activePolicy = policyNav.find((p) => p.href === currentPath);
+  const HeaderIcon = activePolicy?.icon || FaFileAlt;
+
   return (
     <div className="w-full bg-white">
       {/* Compact Header */}
       <section className="w-full bg-grid-light py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
-            {title}
-          </h1>
-          {subtitle && (
-            <p className="text-[14.5px] sm:text-[15.5px] text-[#475569] mt-2 max-w-2xl leading-relaxed">
-              {subtitle}
-            </p>
-          )}
-          {effectiveDate && (
-            <p className="text-[13px] text-[#64748B] mt-2.5">
-              <span className="font-semibold text-[#0A2E4D]">
-                {effectiveLabel || "Effective Date"}:
-              </span>{" "}
-              {effectiveDate}
-            </p>
-          )}
+        <div className="max-w-6xl mx-auto flex items-start gap-4">
+          <div className="w-11 h-11 rounded-lg bg-[#EEF5FC] border border-[#E2E8F0] text-[#1463B8] flex items-center justify-center shrink-0 mt-0.5">
+            <HeaderIcon size={18} />
+          </div>
+          <div>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              {title}
+            </h1>
+            {subtitle && (
+              <p className="text-[14.5px] sm:text-[15.5px] text-[#475569] mt-1.5 max-w-2xl leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+            {effectiveDate && (
+              <p className="text-[13px] text-[#64748B] mt-2">
+                <span className="font-semibold text-[#0A2E4D]">
+                  {effectiveLabel || "Effective Date"}:
+                </span>{" "}
+                {effectiveDate}
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
@@ -49,20 +65,28 @@ export default function LegalPageLayout({
             <h2 className="text-[13px] font-bold text-[#0A2E4D] mb-2.5 px-2">
               Legal &amp; Policy Documents
             </h2>
-            <nav aria-label="Legal policies" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1">
+            <nav
+              aria-label="Legal policies"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1"
+            >
               {policyNav.map((item) => {
                 const active = currentPath === item.href;
+                const NavIcon = item.icon;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`block px-3 py-2 rounded-md text-[13px] transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition-colors ${
                       active
                         ? "bg-[#0A2E4D] text-white font-semibold"
                         : "text-[#475569] hover:bg-[#F7F9FC] hover:text-[#0A2E4D] font-medium"
                     }`}
                   >
-                    {item.label}
+                    <NavIcon
+                      size={12}
+                      className={active ? "text-[#F16336]" : "text-[#64748B]"}
+                    />
+                    <span>{item.label}</span>
                   </Link>
                 );
               })}
@@ -94,13 +118,16 @@ export default function LegalPageLayout({
                     </div>
                   )}
                   {sec.list && (
-                    <ul className="space-y-1.5 pt-0.5">
+                    <ul className="space-y-2 pt-0.5">
                       {sec.list.map((item, i) => (
                         <li
                           key={i}
                           className="flex items-start gap-2.5 text-[14px] text-[#475569] leading-[1.6]"
                         >
-                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#F16336] shrink-0" />
+                          <FaCheckCircle
+                            size={12}
+                            className="text-[#F16336] mt-1 shrink-0"
+                          />
                           <span>{item}</span>
                         </li>
                       ))}

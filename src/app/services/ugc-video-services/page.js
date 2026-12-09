@@ -4,7 +4,10 @@ export const metadata = {
     "High-Converting UGC Video Services for Meta by San Innovation. Transparent INR pricing with 18% GST billing and Razorpay checkout.",
 };
 
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
+import { getCatalogFromMongo } from "@/lib/catalog";
 import {
   FaVideo,
   FaArrowRight,
@@ -15,63 +18,6 @@ import {
   FaPhone,
   FaCreditCard,
 } from "react-icons/fa";
-
-const plans = [
-  {
-    name: "Basic",
-    basePrice: 12000,
-    gstAmount: 2160,
-    totalPrice: 14160,
-    recommended: false,
-    ideal: "Test UGC creative for the first time",
-    features: [
-      "2 UGC Videos (30–60 sec)",
-      "1 Creator Sourced & Vetted",
-      "Performance Script Writing",
-      "1 Revision Round",
-      "Vertical Format (Reels)",
-      "Raw + Edited Files Delivered",
-      "7–10 Day Turnaround",
-    ],
-  },
-  {
-    name: "Growth",
-    basePrice: 22000,
-    gstAmount: 3960,
-    totalPrice: 25960,
-    recommended: true,
-    ideal: "For brands running active Meta ad campaigns",
-    features: [
-      "5 UGC Videos (30–90 sec)",
-      "3 Creators Sourced & Vetted",
-      "Hook-Optimised Scripting",
-      "2 Revision Rounds",
-      "A/B Hook Variations",
-      "Ad-Ready Formats (Meta)",
-      "Subtitle Overlay Included",
-      "Monthly Content Calendar",
-    ],
-  },
-  {
-    name: "Scale",
-    basePrice: 40000,
-    gstAmount: 7200,
-    totalPrice: 47200,
-    recommended: false,
-    ideal: "For high-budget, volume-driven brands",
-    features: [
-      "10 UGC Videos (30–120 sec)",
-      "5+ Creators Sourced & Vetted",
-      "Advanced Performance Scripts",
-      "Unlimited Revisions",
-      "Multi-Platform Formats",
-      "Iterative Testing & Optimisation",
-      "Dedicated Project Manager",
-      "Priority Turnaround (7 days)",
-      "Perpetual Usage Rights",
-    ],
-  },
-];
 
 const offerings = [
   {
@@ -97,7 +43,10 @@ const whyStats = [
   { value: "73%", label: "Higher Viewer Engagement" },
 ];
 
-export default function UgcVideoServices() {
+export default async function UgcVideoServices() {
+  const { pricingPlans } = await getCatalogFromMongo({ includeInactive: false });
+  const plans = pricingPlans.filter((p) => p.category === "ugc");
+
   return (
     <div className="w-full bg-white">
       {/* 1. HERO */}
@@ -166,7 +115,7 @@ export default function UgcVideoServices() {
         </div>
       </section>
 
-      {/* 3. UGC PRICING */}
+      {/* 3. UGC PRICING FROM MONGODB */}
       <section className="w-full bg-grid-slate py-12 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-9">
@@ -181,7 +130,7 @@ export default function UgcVideoServices() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {plans.map((plan) => (
               <div
-                key={plan.name}
+                key={plan._id || plan.name}
                 className={`rounded-lg p-6 flex flex-col justify-between ${
                   plan.recommended
                     ? "bg-[#0A2E4D] text-white shadow-[0_18px_40px_rgba(10,46,77,0.22)]"
@@ -201,7 +150,7 @@ export default function UgcVideoServices() {
                     </div>
                     {plan.recommended && (
                       <span className="text-[12px] font-semibold text-[#F16336]">
-                        Recommended
+                        {plan.badgeText || "Recommended"}
                       </span>
                     )}
                   </div>
@@ -228,14 +177,14 @@ export default function UgcVideoServices() {
                           plan.recommended ? "text-white" : "text-[#0A2E4D]"
                         }`}
                       >
-                        ₹{plan.basePrice.toLocaleString("en-IN")}
+                        ₹{Number(plan.basePrice).toLocaleString("en-IN")}
                       </span>
                       <span
                         className={`text-[12.5px] font-semibold ${
                           plan.recommended ? "text-[#F16336]" : "text-[#1463B8]"
                         }`}
                       >
-                        + 18% GST
+                        + {plan.gstRate ?? 18}% GST
                       </span>
                     </div>
                     <div
@@ -243,8 +192,9 @@ export default function UgcVideoServices() {
                         plan.recommended ? "text-[#CBD5E1]" : "text-[#475569]"
                       }`}
                     >
-                      GST @18%: ₹{plan.gstAmount.toLocaleString("en-IN")} | Total: ₹
-                      {plan.totalPrice.toLocaleString("en-IN")}
+                      GST @{plan.gstRate ?? 18}%: ₹
+                      {Number(plan.gstAmount).toLocaleString("en-IN")} | Total: ₹
+                      {Number(plan.totalPrice).toLocaleString("en-IN")}
                     </div>
                   </div>
 
@@ -255,7 +205,7 @@ export default function UgcVideoServices() {
                   />
 
                   <ul className="space-y-2.5 mb-6">
-                    {plan.features.map((f) => (
+                    {(plan.features || []).map((f) => (
                       <li
                         key={f}
                         className={`flex items-start gap-2 text-[13px] leading-snug ${
@@ -276,7 +226,7 @@ export default function UgcVideoServices() {
 
                 <Link
                   href={`/pay-online?purpose=${encodeURIComponent(
-                    `UGC Video Services (${plan.name})`
+                    plan.purposeParam || `UGC Video Services (${plan.name})`
                   )}&base=${plan.basePrice}`}
                   className={`flex items-center justify-center gap-2 w-full text-center py-2.5 rounded-md text-[13.5px] font-semibold transition-colors ${
                     plan.recommended
@@ -284,7 +234,8 @@ export default function UgcVideoServices() {
                       : "bg-[#0A2E4D] hover:bg-[#1463B8] text-white"
                   }`}
                 >
-                  <FaCreditCard size={12} /> Pay ₹{plan.totalPrice.toLocaleString("en-IN")} (Incl. GST)
+                  <FaCreditCard size={12} /> Pay ₹
+                  {Number(plan.totalPrice).toLocaleString("en-IN")} (Incl. GST)
                 </Link>
               </div>
             ))}

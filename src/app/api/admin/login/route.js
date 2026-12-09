@@ -21,11 +21,15 @@ export async function POST(request) {
 
       const response = NextResponse.json({ success: true, message: "Logged in successfully" });
       
+      const isHttps =
+        request.headers.get("x-forwarded-proto") === "https" ||
+        request.url.startsWith("https://");
+
       response.cookies.set({
         name: "admin_session",
         value: token,
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: isHttps,
         sameSite: "strict",
         path: "/",
         maxAge: 24 * 60 * 60,

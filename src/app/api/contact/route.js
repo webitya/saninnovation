@@ -23,6 +23,8 @@ export async function POST(request) {
       service: service || "",
       budget: budget || "",
       message: message || "",
+      status: "New",
+      notes: "",
       createdAt: new Date(),
     };
 

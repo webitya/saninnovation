@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import clientPromise from "@/lib/mongodb";
+import { getCatalogFromMongo } from "@/lib/catalog";
 import {
   FaSearch,
   FaBullseye,
@@ -8,6 +9,7 @@ import {
   FaGlobe,
   FaShareAlt,
   FaBrain,
+  FaDesktop,
   FaArrowRight,
   FaPhone,
   FaGoogle,
@@ -36,6 +38,7 @@ import {
   FaHeartbeat,
   FaRocket,
   FaBookOpen,
+  FaUserTie,
 } from "react-icons/fa";
 import { MdOutlineVerified, MdTrendingUp, MdAutoGraph } from "react-icons/md";
 import {
@@ -44,44 +47,17 @@ import {
   HomeConsultationForm,
 } from "@/components/HomeInteractiveSections";
 
-const coreServices = [
-  {
-    icon: FaSearch,
-    title: "SEO, AEO & Google Maps",
-    desc: "1-Year SEO + GEO + AEO, Google Maps Ranking, 1000+ Backlinks, and AI-Powered Google Review QR from ₹24,000 + 18% GST.",
-    href: "/services/seo-services",
-  },
-  {
-    icon: FaBullseye,
-    title: "Google Ads & PPC",
-    desc: "Precision-targeted search, display, and remarketing campaigns engineered for lower cost-per-lead from ₹10,000 + 18% GST.",
-    href: "/services/google-ads-ppc",
-  },
-  {
-    icon: FaVideo,
-    title: "UGC Video Services",
-    desc: "Creator-led, scroll-stopping vertical video ads built around real human stories for Meta Reels from ₹12,000 + 18% GST.",
-    href: "/services/ugc-video-services",
-  },
-  {
-    icon: FaGlobe,
-    title: "SEO + Informative Website",
-    desc: "Complete 1-Year SEO Package paired with a fast, mobile-friendly, SEO-ready business website at ₹28,000 + 18% GST.",
-    href: "/services/seo-services",
-  },
-  {
-    icon: FaShareAlt,
-    title: "Social Media Marketing",
-    desc: "Consistent brand storytelling and community growth across Instagram, Facebook, and LinkedIn without fluff.",
-    href: "/services",
-  },
-  {
-    icon: FaBrain,
-    title: "AI Search & GEO",
-    desc: "Entity architecture and E-E-A-T authority building so your brand appears in Google AI Overviews and ChatGPT.",
-    href: "/services/seo-services",
-  },
-];
+export const dynamic = "force-dynamic";
+
+const SERVICE_ICONS = {
+  search: FaSearch,
+  desktop: FaDesktop,
+  bullseye: FaBullseye,
+  video: FaVideo,
+  share: FaShareAlt,
+  brain: FaBrain,
+  globe: FaGlobe,
+};
 
 const whyChooseItems = [
   {
@@ -164,19 +140,19 @@ const kpiMetrics = [
 
 const teamPreview = [
   {
-    initials: "SA",
+    icon: FaUserTie,
     name: "San Innovation Leadership",
     role: "Technical SEO & Growth Strategy",
     detail: "Google Partner certified lead focused on SERP dominance and E-E-A-T architecture.",
   },
   {
-    initials: "PP",
+    icon: FaBullseye,
     name: "Performance Media Lead",
     role: "Google Ads & Meta Blueprint",
     detail: "Specialist in high-intent search funnels, ROAS optimization, and conversion tracking.",
   },
   {
-    initials: "UG",
+    icon: FaVideo,
     name: "Creative & UGC Studio",
     role: "Video Storytelling & Web UX",
     detail: "Creator sourcing, hook-driven scripting, and Core Web Vitals engineering.",
@@ -214,6 +190,10 @@ const fallbackBlogs = [
 ];
 
 export default async function Home() {
+  const { services, pricingPlans } = await getCatalogFromMongo({ includeInactive: false });
+  const coreServices = services.filter((s) => s.showOnHome !== false);
+  const flagshipPlans = pricingPlans.filter((p) => p.category === "seo-annual").slice(0, 2);
+
   let latestBlogs = [];
   try {
     const client = await clientPromise;
@@ -316,10 +296,16 @@ export default async function Home() {
               <div className="absolute inset-6 sm:inset-7 rounded-full border border-[#E2E8F0]" />
               <div className="absolute inset-12 sm:inset-14 rounded-full border border-dashed border-[#1463B8]/30" />
 
-              {/* Subtle orbit nodes */}
-              <div className="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#F16336]" />
-              <div className="absolute bottom-8 right-6 w-2.5 h-2.5 rounded-full bg-[#1463B8]" />
-              <div className="absolute top-1/2 left-4 w-2 h-2 rounded-full bg-[#0A2E4D]" />
+              {/* Real icon orbit nodes */}
+              <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#F16336]">
+                <FaSearch size={12} />
+              </div>
+              <div className="absolute bottom-6 right-3 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#1463B8]">
+                <FaBullseye size={12} />
+              </div>
+              <div className="absolute top-1/2 left-1 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#0A2E4D]">
+                <FaChartLine size={12} />
+              </div>
 
               <div className="relative z-10 w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white border border-[#E2E8F0] shadow-[0_12px_30px_rgba(10,46,77,0.10)] flex flex-col items-center justify-center p-4 text-center">
                 <img
@@ -431,11 +417,11 @@ export default async function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {coreServices.map((svc) => {
-              const Icon = svc.icon;
+              const Icon = SERVICE_ICONS[svc.iconKey] || FaSearch;
               return (
                 <Link
-                  key={svc.title}
-                  href={svc.href}
+                  key={svc._id || svc.title}
+                  href={svc.href || "/services"}
                   className="group bg-white rounded-lg p-6 flex flex-col justify-between text-center shadow-[0_14px_30px_rgba(6,26,44,0.25)] hover:-translate-y-0.5 transition-transform duration-200"
                 >
                   <div>
@@ -446,7 +432,7 @@ export default async function Home() {
                       {svc.title}
                     </h3>
                     <p className="text-[#475569] text-[13.5px] leading-relaxed">
-                      {svc.desc}
+                      {svc.shortDesc || svc.description}
                     </p>
                   </div>
                   <div className="mt-5 pt-3.5 border-t border-[#E2E8F0] inline-flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
@@ -584,72 +570,91 @@ export default async function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
-            <div className="bg-white rounded-lg p-6 flex flex-col justify-between shadow-[0_14px_30px_rgba(6,26,44,0.25)]">
-              <div>
-                <h3 className="text-lg font-bold text-[#0A2E4D]">SEO Package</h3>
-                <p className="text-[13px] text-[#64748B] mt-1">
-                  Complete 1-Year Service Package (5–15 Keywords · 1000+ Backlinks · AI Review QR)
-                </p>
-                <div className="mt-3.5">
-                  <span className="text-3xl font-extrabold text-[#0A2E4D] tabular-nums">
-                    ₹24,000
-                  </span>{" "}
-                  <span className="text-[13px] font-semibold text-[#1463B8]">+ 18% GST</span>
-                  <div className="text-[12.5px] text-[#475569] mt-1 tabular-nums">
-                    GST @18%: ₹4,320 | <strong className="text-[#0A2E4D]">Total: ₹28,320</strong>
+            {flagshipPlans.map((plan) => (
+              <div
+                key={plan._id || plan.name}
+                className={`rounded-lg p-6 flex flex-col justify-between shadow-[0_14px_30px_rgba(6,26,44,0.28)] ${
+                  plan.recommended
+                    ? "bg-[#0E4D82] border border-white/20 text-white"
+                    : "bg-white text-[#0A2E4D]"
+                }`}
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3
+                      className={`text-lg font-bold ${
+                        plan.recommended ? "text-white" : "text-[#0A2E4D]"
+                      }`}
+                    >
+                      {plan.name}
+                    </h3>
+                    {plan.recommended && (
+                      <span className="text-[12px] font-bold text-[#F16336]">
+                        {plan.badgeText || "Best Value"}
+                      </span>
+                    )}
+                  </div>
+                  <p
+                    className={`text-[13px] mt-1 ${
+                      plan.recommended ? "text-[#CBD5E1]" : "text-[#64748B]"
+                    }`}
+                  >
+                    {plan.subtitle} {plan.ideal ? `(${plan.ideal})` : ""}
+                  </p>
+                  <div className="mt-3.5">
+                    <span
+                      className={`text-3xl font-extrabold tabular-nums ${
+                        plan.recommended ? "text-white" : "text-[#0A2E4D]"
+                      }`}
+                    >
+                      ₹{Number(plan.basePrice).toLocaleString("en-IN")}
+                    </span>{" "}
+                    <span
+                      className={`text-[13px] font-semibold ${
+                        plan.recommended ? "text-[#F16336]" : "text-[#1463B8]"
+                      }`}
+                    >
+                      + {plan.gstRate ?? 18}% GST
+                    </span>
+                    <div
+                      className={`text-[12.5px] mt-1 tabular-nums ${
+                        plan.recommended ? "text-[#E2E8F0]" : "text-[#475569]"
+                      }`}
+                    >
+                      GST @{plan.gstRate ?? 18}%: ₹
+                      {Number(plan.gstAmount).toLocaleString("en-IN")} |{" "}
+                      <strong className={plan.recommended ? "text-white" : "text-[#0A2E4D]"}>
+                        Total: ₹{Number(plan.totalPrice).toLocaleString("en-IN")}
+                      </strong>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
-                <Link
-                  href="/pay-online?purpose=SEO%20Package%20(1-Year)&base=24000"
-                  className="flex-1 text-center bg-[#0A2E4D] hover:bg-[#1463B8] text-white font-semibold py-2.5 px-4 rounded-md text-[13.5px] transition-colors"
-                >
-                  Pay ₹28,320 Online
-                </Link>
-                <Link
-                  href="/services/seo-services"
-                  className="text-center px-4 py-2.5 rounded-md border border-[#CBD5E1] text-[#0A2E4D] hover:bg-[#F7F9FC] text-[13.5px] font-semibold transition-colors"
-                >
-                  Details
-                </Link>
-              </div>
-            </div>
-
-            <div className="bg-[#0E4D82] border border-white/20 rounded-lg p-6 text-white flex flex-col justify-between shadow-[0_14px_30px_rgba(6,26,44,0.3)]">
-              <div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-bold text-white">SEO + Website</h3>
-                  <span className="text-[12px] font-bold text-[#F16336]">Best Value</span>
-                </div>
-                <p className="text-[13px] text-[#CBD5E1] mt-1">
-                  Everything in SEO Package + Fast, Mobile-Friendly Informative Website
-                </p>
-                <div className="mt-3.5">
-                  <span className="text-3xl font-extrabold text-white tabular-nums">
-                    ₹28,000
-                  </span>{" "}
-                  <span className="text-[13px] font-semibold text-[#F16336]">+ 18% GST</span>
-                  <div className="text-[12.5px] text-[#E2E8F0] mt-1 tabular-nums">
-                    GST @18%: ₹5,040 | <strong className="text-white">Total: ₹33,040</strong>
-                  </div>
+                <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
+                  <Link
+                    href={`/pay-online?purpose=${encodeURIComponent(
+                      plan.purposeParam || plan.name
+                    )}&base=${plan.basePrice}`}
+                    className={`flex-1 text-center font-semibold py-2.5 px-4 rounded-md text-[13.5px] transition-colors ${
+                      plan.recommended
+                        ? "bg-[#F16336] hover:bg-[#D94E24] text-white"
+                        : "bg-[#0A2E4D] hover:bg-[#1463B8] text-white"
+                    }`}
+                  >
+                    Pay ₹{Number(plan.totalPrice).toLocaleString("en-IN")} Online
+                  </Link>
+                  <Link
+                    href="/services/seo-services"
+                    className={`text-center px-4 py-2.5 rounded-md border text-[13.5px] font-semibold transition-colors ${
+                      plan.recommended
+                        ? "border-white/25 text-white hover:bg-white/10"
+                        : "border-[#CBD5E1] text-[#0A2E4D] hover:bg-[#F7F9FC]"
+                    }`}
+                  >
+                    Details
+                  </Link>
                 </div>
               </div>
-              <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
-                <Link
-                  href="/pay-online?purpose=SEO%20%2B%20Website%20Package&base=28000"
-                  className="flex-1 text-center bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-2.5 px-4 rounded-md text-[13.5px] transition-colors"
-                >
-                  Pay ₹33,040 Online
-                </Link>
-                <Link
-                  href="/services/seo-services"
-                  className="text-center px-4 py-2.5 rounded-md border border-white/25 text-white hover:bg-white/10 text-[13.5px] font-semibold transition-colors"
-                >
-                  Details
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="text-center">
@@ -731,25 +736,28 @@ export default async function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-            {teamPreview.map((member) => (
-              <div
-                key={member.name}
-                className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-white flex flex-col justify-between shadow-xs"
-              >
-                <div className="p-6 text-center flex-1 flex flex-col items-center justify-center bg-grid-slate">
-                  <div className="w-20 h-20 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-xl font-extrabold text-[#0A2E4D] mb-3">
-                    {member.initials}
+            {teamPreview.map((member) => {
+              const Icon = member.icon;
+              return (
+                <div
+                  key={member.name}
+                  className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-white flex flex-col justify-between shadow-xs"
+                >
+                  <div className="p-6 text-center flex-1 flex flex-col items-center justify-center bg-grid-slate">
+                    <div className="w-16 h-16 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#1463B8] mb-3">
+                      <Icon size={22} />
+                    </div>
+                    <p className="text-[13px] text-[#475569] leading-relaxed">
+                      {member.detail}
+                    </p>
                   </div>
-                  <p className="text-[13px] text-[#475569] leading-relaxed">
-                    {member.detail}
-                  </p>
+                  <div className="bg-[#F16336] text-white px-4 py-3.5 text-center">
+                    <div className="text-[14.5px] font-bold">{member.name}</div>
+                    <div className="text-[12px] text-white/90 mt-0.5">{member.role}</div>
+                  </div>
                 </div>
-                <div className="bg-[#F16336] text-white px-4 py-3.5 text-center">
-                  <div className="text-[14.5px] font-bold">{member.name}</div>
-                  <div className="text-[12px] text-white/90 mt-0.5">{member.role}</div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="text-center mt-6">
@@ -837,7 +845,7 @@ export default async function Home() {
       </section>
 
       {/* 12. PRE-FOOTER CONSULTATION FORM (#0A2E4D) */}
-      <HomeConsultationForm />
+      <HomeConsultationForm serviceOptions={services.map((s) => s.title)} />
     </>
   );
 }

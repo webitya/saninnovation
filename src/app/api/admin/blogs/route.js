@@ -1,14 +1,7 @@
 import { NextResponse } from "next/server";
+import { ObjectId } from "mongodb";
 import clientPromise from "@/lib/mongodb";
-import { decryptSession } from "@/lib/auth";
-
-async function verifyAuth(request) {
-  const sessionCookie = request.cookies.get("admin_session");
-  if (!sessionCookie) return false;
-  const payload = decryptSession(sessionCookie.value);
-  if (!payload || !payload.username || Date.now() > payload.exp) return false;
-  return true;
-}
+import { verifyAdminRequest } from "@/lib/adminAuth";
 
 export async function GET() {
   try {
@@ -34,7 +27,7 @@ export async function GET() {
 
 export async function POST(request) {
   try {
-    if (!(await verifyAuth(request))) {
+    if (!verifyAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 
@@ -79,7 +72,7 @@ export async function POST(request) {
 
 export async function PUT(request) {
   try {
-    if (!(await verifyAuth(request))) {
+    if (!verifyAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 
@@ -90,7 +83,6 @@ export async function PUT(request) {
       return NextResponse.json({ error: "Missing required fields (id, title, slug, content)" }, { status: 400 });
     }
 
-    const { ObjectId } = require("mongodb");
     const client = await clientPromise;
     const db = client.db();
 
@@ -135,7 +127,7 @@ export async function PUT(request) {
 
 export async function DELETE(request) {
   try {
-    if (!(await verifyAuth(request))) {
+    if (!verifyAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 
@@ -146,7 +138,6 @@ export async function DELETE(request) {
       return NextResponse.json({ error: "Missing required field (id)" }, { status: 400 });
     }
 
-    const { ObjectId } = require("mongodb");
     const client = await clientPromise;
     const db = client.db();
 

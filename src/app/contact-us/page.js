@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   FaCheckCircle,
   FaArrowRight,
@@ -22,6 +22,20 @@ export default function ContactUs() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [catalogServices, setCatalogServices] = useState([]);
+  const [catalogPlans, setCatalogPlans] = useState([]);
+
+  useEffect(() => {
+    fetch("/api/catalog")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success) {
+          setCatalogServices(data.services || []);
+          setCatalogPlans(data.pricingPlans || []);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -254,14 +268,12 @@ export default function ContactUs() {
                       className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
                     >
                       <option value="">Select a service</option>
-                      <option>SEO Package (1-Year · ₹24,000 + GST)</option>
-                      <option>SEO + Website (₹28,000 + GST)</option>
-                      <option>SEO Services (Monthly)</option>
-                      <option>Google Ads / PPC</option>
-                      <option>Social Media Marketing</option>
-                      <option>Website Development</option>
-                      <option>UGC Video Services</option>
-                      <option>Custom Package</option>
+                      {catalogServices.map((s) => (
+                        <option key={s._id || s.title} value={s.title}>
+                          {s.title}
+                        </option>
+                      ))}
+                      <option value="Custom Package">Custom Package</option>
                     </select>
                   </div>
 
@@ -280,11 +292,15 @@ export default function ContactUs() {
                       className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
                     >
                       <option value="">Select budget</option>
-                      <option>₹24,000 + GST (1-Year SEO)</option>
-                      <option>₹28,000 + GST (1-Year SEO + Website)</option>
-                      <option>₹8,000 – ₹15,000 / mo</option>
-                      <option>₹20,000 – ₹30,000 / mo</option>
-                      <option>Custom Budget</option>
+                      {catalogPlans.slice(0, 6).map((p) => (
+                        <option
+                          key={p._id || p.name}
+                          value={`₹${Number(p.basePrice).toLocaleString("en-IN")} + ${p.gstRate ?? 18}% GST (${p.name})`}
+                        >
+                          ₹{Number(p.basePrice).toLocaleString("en-IN")} + {p.gstRate ?? 18}% GST — {p.name}
+                        </option>
+                      ))}
+                      <option value="Custom Budget">Custom Budget</option>
                     </select>
                   </div>
                 </div>

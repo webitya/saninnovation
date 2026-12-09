@@ -5,11 +5,20 @@ export const metadata = {
 };
 
 import Link from "next/link";
-import { FaArrowRight, FaGoogle, FaFacebook, FaVideo, FaCode, FaPhone } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaGoogle,
+  FaFacebook,
+  FaVideo,
+  FaCode,
+  FaPhone,
+  FaUserTie,
+  FaBullseye,
+} from "react-icons/fa";
 
 const teamMembers = [
   {
-    initials: "SL",
+    avatarIcon: FaUserTie,
     name: "San Innovation Leadership",
     role: "Technical SEO & Growth Strategy",
     credential: "Google Partner Certified",
@@ -17,7 +26,7 @@ const teamMembers = [
     bio: "Specializes in Technical SEO, Core Web Vitals architecture, E-E-A-T authority building, and multi-city search expansion across Jharkhand.",
   },
   {
-    initials: "PM",
+    avatarIcon: FaBullseye,
     name: "PPC & Paid Media Lead",
     role: "Performance Acquisition",
     credential: "Meta Blueprint & Search Certified",
@@ -25,7 +34,7 @@ const teamMembers = [
     bio: "Manages high-intent Google Search, Display, and Meta ad funnels engineered to maximize ROAS and lower cost-per-lead.",
   },
   {
-    initials: "UC",
+    avatarIcon: FaVideo,
     name: "UGC & Creative Strategist",
     role: "Creator Storytelling & Reels",
     credential: "Short-Form Conversion Specialist",
@@ -33,7 +42,7 @@ const teamMembers = [
     bio: "Leads creator vetting, scroll-stopping hook scripts, and iterative A/B creative testing for authentic brand trust.",
   },
   {
-    initials: "WD",
+    avatarIcon: FaCode,
     name: "Web & Analytics Engineering",
     role: "Conversion Web Development",
     credential: "Core Web Vitals & Schema Specialist",
@@ -62,14 +71,15 @@ export default function OurTeam() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {teamMembers.map((member) => {
             const Icon = member.icon;
+            const AvatarIcon = member.avatarIcon;
             return (
               <div
                 key={member.name}
                 className="bg-white rounded-lg border border-[#E2E8F0] overflow-hidden flex flex-col justify-between shadow-xs"
               >
                 <div className="p-6 text-center flex-1 flex flex-col items-center">
-                  <div className="w-20 h-20 rounded-full bg-[#EEF5FC] border border-[#E2E8F0] flex items-center justify-center text-xl font-extrabold text-[#0A2E4D] mb-3.5">
-                    {member.initials}
+                  <div className="w-16 h-16 rounded-full bg-[#EEF5FC] border border-[#E2E8F0] flex items-center justify-center text-[#1463B8] mb-3.5">
+                    <AvatarIcon size={22} />
                   </div>
                   <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1463B8] mb-2.5">
                     <Icon size={12} />

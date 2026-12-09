@@ -10,6 +10,7 @@ import {
   FaArrowRight,
   FaCheckCircle,
   FaQuoteLeft,
+  FaUserTie,
 } from "react-icons/fa";
 
 const testimonials = [
@@ -127,8 +128,8 @@ export function TestimonialsSection() {
                 </p>
               </div>
               <div className="flex items-center gap-3 pt-4 border-t border-[#E2E8F0]">
-                <div className="w-9 h-9 rounded-full bg-[#EEF5FC] text-[#0A2E4D] font-bold text-sm flex items-center justify-center shrink-0">
-                  {item.name.charAt(0)}
+                <div className="w-9 h-9 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
+                  <FaUserTie size={14} />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[14px] font-bold text-[#0A2E4D] truncate">{item.name}</div>
@@ -206,7 +207,7 @@ export function SplitFaqSection() {
   );
 }
 
-export function HomeConsultationForm() {
+export function HomeConsultationForm({ serviceOptions = [] }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -323,12 +324,12 @@ export function HomeConsultationForm() {
                 className="w-full bg-white rounded-md px-4 py-3 text-[14px] text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#F16336]"
               >
                 <option value="">Select Service Needed</option>
-                <option value="SEO Services">SEO Services</option>
-                <option value="Google Ads / PPC">Google Ads &amp; PPC</option>
-                <option value="UGC Video Services">UGC Video Services</option>
-                <option value="Website Development">Website Development</option>
-                <option value="Social Media Marketing">Social Media Marketing</option>
-                <option value="Custom Package">Custom Growth Package</option>
+                {serviceOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+                <option value="Custom Growth Package">Custom Growth Package</option>
               </select>
             </div>
 
