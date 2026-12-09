@@ -4,6 +4,36 @@ import clientPromise from "@/lib/mongodb";
 import { verifyAdminRequest } from "@/lib/adminAuth";
 import { computeGstBreakdown, getCatalogFromMongo } from "@/lib/catalog";
 
+const DEFAULT_CATEGORY_LABELS = {
+  "seo-annual": "SEO 1-Year Packages",
+  "seo-monthly": "SEO Monthly Retainers",
+  ppc: "Google Ads & PPC",
+  ugc: "UGC Video Services",
+};
+
+function slugifyCategory(input) {
+  return String(input || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+async function resolveServiceLink(db, serviceId) {
+  if (!serviceId || typeof serviceId !== "string" || !ObjectId.isValid(serviceId)) {
+    return { serviceId: null, serviceSlug: "", serviceTitle: "" };
+  }
+  const svc = await db.collection("services").findOne({ _id: new ObjectId(serviceId) });
+  if (!svc) {
+    return { serviceId: null, serviceSlug: "", serviceTitle: "" };
+  }
+  return {
+    serviceId: svc._id.toString(),
+    serviceSlug: svc.slug || "",
+    serviceTitle: svc.title || "",
+  };
+}
+
 export async function GET(request) {
   try {
     if (!verifyAdminRequest(request)) {
@@ -26,6 +56,8 @@ export async function POST(request) {
     const body = await request.json();
     const {
       category = "seo-annual",
+      categoryLabel = "",
+      serviceId = "",
       name,
       subtitle,
       ideal,
@@ -47,11 +79,23 @@ export async function POST(request) {
       );
     }
 
+    const cleanCategory = slugifyCategory(category || categoryLabel) || "seo-annual";
+    const resolvedCategoryLabel =
+      String(categoryLabel || "").trim() ||
+      DEFAULT_CATEGORY_LABELS[cleanCategory] ||
+      String(category || cleanCategory).trim();
+
     const gst = computeGstBreakdown(basePrice, gstRate);
     const now = new Date();
 
+    const client = await clientPromise;
+    const db = client.db();
+    const serviceLink = await resolveServiceLink(db, serviceId);
+
     const doc = {
-      category,
+      category: cleanCategory,
+      categoryLabel: resolvedCategoryLabel,
+      ...serviceLink,
       name: name.trim(),
       subtitle: (subtitle || "").trim(),
       ideal: (ideal || "").trim(),
@@ -72,8 +116,6 @@ export async function POST(request) {
       updatedAt: now,
     };
 
-    const client = await clientPromise;
-    const db = client.db();
     const res = await db.collection("pricing_plans").insertOne(doc);
 
     return NextResponse.json({
@@ -96,6 +138,8 @@ export async function PUT(request) {
     const {
       id,
       category = "seo-annual",
+      categoryLabel = "",
+      serviceId = "",
       name,
       subtitle,
       ideal,
@@ -110,13 +154,26 @@ export async function PUT(request) {
       active = true,
     } = body;
 
-    if (!id || !name) {
-      return NextResponse.json({ error: "Plan ID and name are required." }, { status: 400 });
+    if (!id || !ObjectId.isValid(id) || !name) {
+      return NextResponse.json({ error: "Valid plan ID and name are required." }, { status: 400 });
     }
 
+    const cleanCategory = slugifyCategory(category || categoryLabel) || "seo-annual";
+    const resolvedCategoryLabel =
+      String(categoryLabel || "").trim() ||
+      DEFAULT_CATEGORY_LABELS[cleanCategory] ||
+      String(category || cleanCategory).trim();
+
     const gst = computeGstBreakdown(basePrice, gstRate);
+
+    const client = await clientPromise;
+    const db = client.db();
+    const serviceLink = await resolveServiceLink(db, serviceId);
+
     const updateFields = {
-      category,
+      category: cleanCategory,
+      categoryLabel: resolvedCategoryLabel,
+      ...serviceLink,
       name: name.trim(),
       subtitle: (subtitle || "").trim(),
       ideal: (ideal || "").trim(),
@@ -136,8 +193,6 @@ export async function PUT(request) {
       updatedAt: new Date(),
     };
 
-    const client = await clientPromise;
-    const db = client.db();
     const res = await db
       .collection("pricing_plans")
       .updateOne({ _id: new ObjectId(id) }, { $set: updateFields });
@@ -163,8 +218,8 @@ export async function DELETE(request) {
     }
 
     const { id } = await request.json();
-    if (!id) {
-      return NextResponse.json({ error: "Plan ID is required" }, { status: 400 });
+    if (!id || !ObjectId.isValid(id)) {
+      return NextResponse.json({ error: "Valid plan ID is required" }, { status: 400 });
     }
 
     const client = await clientPromise;

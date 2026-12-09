@@ -22,8 +22,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-[#0F172A] overflow-x-hidden font-sans">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
+    >
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-white text-[#0F172A] overflow-x-hidden font-sans"
+      >
         <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>

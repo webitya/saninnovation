@@ -19,6 +19,14 @@ const CATEGORY_LABELS = {
   ugc: "UGC Video Services",
 };
 
+function slugifyCategory(val) {
+  return String(val || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
 const ICON_OPTIONS = [
   { value: "search", label: "Search / SEO" },
   { value: "desktop", label: "Website / Desktop" },
@@ -41,10 +49,30 @@ export default function AdminCatalogManager({
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState("");
 
+  // Dynamic category registry built from core categories, MongoDB services, and existing plans
+  const categoryMap = new Map(Object.entries(CATEGORY_LABELS));
+  services.forEach((s) => {
+    const key = slugifyCategory(s.slug || s.title);
+    if (key && !categoryMap.has(key)) {
+      categoryMap.set(key, s.title);
+    }
+  });
+  pricingPlans.forEach((p) => {
+    if (p.category && !categoryMap.has(p.category)) {
+      categoryMap.set(p.category, p.categoryLabel || p.category);
+    }
+  });
+  const dynamicCategories = Array.from(categoryMap.entries()).map(([id, label]) => ({
+    id,
+    label,
+  }));
+
   // Plan Modal State
   const [editingPlan, setEditingPlan] = useState(null); // null | object
   const [planForm, setPlanForm] = useState({
     category: "seo-annual",
+    customCategoryLabel: "",
+    serviceId: "",
     name: "",
     subtitle: "",
     ideal: "",
@@ -79,9 +107,12 @@ export default function AdminCatalogManager({
   });
 
   const openNewPlan = () => {
+    const defaultCategory = categoryFilter !== "all" ? categoryFilter : "seo-annual";
     setEditingPlan({ _id: null });
     setPlanForm({
-      category: "seo-annual",
+      category: defaultCategory,
+      customCategoryLabel: "",
+      serviceId: "",
       name: "",
       subtitle: "",
       ideal: "",
@@ -98,9 +129,12 @@ export default function AdminCatalogManager({
   };
 
   const openEditPlan = (plan) => {
+    const existingCat = plan.category || "seo-annual";
     setEditingPlan(plan);
     setPlanForm({
-      category: plan.category || "seo-annual",
+      category: existingCat,
+      customCategoryLabel: plan.categoryLabel || "",
+      serviceId: plan.serviceId || "",
       name: plan.name || "",
       subtitle: plan.subtitle || "",
       ideal: plan.ideal || "",
@@ -121,9 +155,19 @@ export default function AdminCatalogManager({
     setSaving(true);
     setFeedback("");
     const isEdit = Boolean(editingPlan?._id);
+    const isCustomCat = planForm.category === "__custom__";
+    const resolvedCategory = isCustomCat
+      ? slugifyCategory(planForm.customCategoryLabel) || "custom-plan"
+      : planForm.category;
+    const resolvedCategoryLabel = isCustomCat
+      ? planForm.customCategoryLabel.trim()
+      : categoryMap.get(planForm.category) || planForm.category;
+
     const payload = {
       ...(isEdit ? { id: editingPlan._id } : {}),
-      category: planForm.category,
+      category: resolvedCategory,
+      categoryLabel: resolvedCategoryLabel,
+      serviceId: planForm.serviceId || "",
       name: planForm.name,
       subtitle: planForm.subtitle,
       ideal: planForm.ideal,
@@ -378,27 +422,34 @@ export default function AdminCatalogManager({
           <AdminCatalogSkeleton mode="plans" />
         ) : (
           <div className="space-y-3">
-          <div className="flex flex-wrap gap-1.5">
-            {[
-              { id: "all", label: "All Categories" },
-              { id: "seo-annual", label: "SEO 1-Year" },
-              { id: "seo-monthly", label: "SEO Monthly" },
-              { id: "ppc", label: "Google Ads & PPC" },
-              { id: "ugc", label: "UGC Video" },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCategoryFilter(cat.id)}
-                className={`px-3 py-1 rounded-md text-[12px] font-semibold border cursor-pointer transition-colors ${
-                  categoryFilter === cat.id
-                    ? "bg-[#EEF5FC] border-[#1463B8] text-[#0A2E4D]"
-                    : "bg-white border-[#E2E8F0] text-[#64748B] hover:text-[#0A2E4D]"
-                }`}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 bg-white border border-[#E2E8F0] rounded-lg px-3.5 py-2.5 shadow-xs">
+            <div className="flex items-center gap-2.5">
+              <label
+                htmlFor="plan-category-filter"
+                className="text-[12px] font-semibold text-[#0A2E4D] whitespace-nowrap"
               >
-                {cat.label}
-              </button>
-            ))}
+                Plan Category
+              </label>
+              <select
+                id="plan-category-filter"
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3 py-1.5 text-[12.5px] font-semibold text-[#0A2E4D] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1463B8]"
+              >
+                <option value="all">All Categories ({pricingPlans.length})</option>
+                {dynamicCategories.map((cat) => {
+                  const count = pricingPlans.filter((p) => p.category === cat.id).length;
+                  return (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.label} ({count})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+            <span className="text-[12px] text-[#64748B] tabular-nums">
+              Showing {filteredPlans.length} of {pricingPlans.length} plans
+            </span>
           </div>
 
           <div className="bg-white border border-[#E2E8F0] rounded-lg overflow-hidden shadow-xs">
@@ -432,7 +483,12 @@ export default function AdminCatalogManager({
                         </div>
                       </td>
                       <td className="px-4 py-3 text-[#475569] font-medium">
-                        {CATEGORY_LABELS[plan.category] || plan.category}
+                        {plan.categoryLabel || categoryMap.get(plan.category) || plan.category}
+                        {plan.serviceTitle && (
+                          <div className="text-[11px] text-[#64748B] mt-0.5">
+                            Service: {plan.serviceTitle}
+                          </div>
+                        )}
                       </td>
                       <td className="px-4 py-3 font-semibold text-[#0A2E4D] tabular-nums">
                         ₹{Number(plan.basePrice || 0).toLocaleString("en-IN")}
@@ -579,25 +635,63 @@ export default function AdminCatalogManager({
                   <select
                     value={planForm.category}
                     onChange={(e) => setPlanForm((p) => ({ ...p, category: e.target.value }))}
-                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3 py-2"
+                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3 py-2 cursor-pointer"
                   >
-                    <option value="seo-annual">SEO 1-Year Packages</option>
-                    <option value="seo-monthly">SEO Monthly Retainers</option>
-                    <option value="ppc">Google Ads &amp; PPC</option>
-                    <option value="ugc">UGC Video Services</option>
+                    {dynamicCategories.map((cat) => (
+                      <option key={cat.id} value={cat.id}>
+                        {cat.label}
+                      </option>
+                    ))}
+                    <option value="__custom__">+ Create Custom Category...</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#0A2E4D] mb-1">Plan Name *</label>
+                  <label className="block font-semibold text-[#0A2E4D] mb-1">
+                    Linked Service (Optional)
+                  </label>
+                  <select
+                    value={planForm.serviceId}
+                    onChange={(e) => setPlanForm((p) => ({ ...p, serviceId: e.target.value }))}
+                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3 py-2 cursor-pointer"
+                  >
+                    <option value="">No specific service link</option>
+                    {services.map((s) => (
+                      <option key={s._id} value={s._id}>
+                        {s.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {planForm.category === "__custom__" && (
+                <div>
+                  <label className="block font-semibold text-[#0A2E4D] mb-1">
+                    Custom Category Name *
+                  </label>
                   <input
                     type="text"
                     required
-                    value={planForm.name}
-                    onChange={(e) => setPlanForm((p) => ({ ...p, name: e.target.value }))}
-                    placeholder="e.g. SEO + Website"
+                    value={planForm.customCategoryLabel}
+                    onChange={(e) =>
+                      setPlanForm((p) => ({ ...p, customCategoryLabel: e.target.value }))
+                    }
+                    placeholder="e.g. Social Media Retainers"
                     className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3 py-2"
                   />
                 </div>
+              )}
+
+              <div>
+                <label className="block font-semibold text-[#0A2E4D] mb-1">Plan Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={planForm.name}
+                  onChange={(e) => setPlanForm((p) => ({ ...p, name: e.target.value }))}
+                  placeholder="e.g. SEO + Website"
+                  className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3 py-2"
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
