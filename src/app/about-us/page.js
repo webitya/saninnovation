@@ -1,177 +1,267 @@
 export const metadata = {
-  title: "About San Innovation Eservice Pvt. Ltd.",
-  description: "Our Expertise & Trust. Built on Performance, Driven by Trust in Ranchi, Jharkhand.",
+  title: "About San Innovation Eservice Pvt. Ltd. | Ranchi Digital Agency",
+  description:
+    "Our agency story, philosophy, and mission. Performance-driven digital marketing built in Ranchi, Jharkhand.",
 };
 
 import Link from "next/link";
 import {
   FaArrowRight,
-  FaUsers,
   FaChartLine,
   FaGoogle,
   FaBullseye,
   FaRocket,
   FaSearch,
   FaShieldAlt,
+  FaHandshake,
+  FaPhone,
 } from "react-icons/fa";
 import { MdAutoGraph } from "react-icons/md";
 
 const statItems = [
-  { label: "5+ Years", value: "Ranchi market expertise", icon: FaChartLine },
-  { label: "250+", value: "Digital campaigns delivered", icon: FaRocket },
-  { label: "Google", value: "Partner certified", icon: FaGoogle },
-  { label: "100%", value: "ROI-first mindset", icon: FaBullseye },
+  { value: "5+ Years", label: "On-ground Jharkhand market expertise", icon: FaChartLine },
+  { value: "250+", label: "Digital campaigns delivered", icon: FaRocket },
+  { value: "150+", label: "Active & retained business partners", icon: FaGoogle },
+  { value: "98%", label: "Annual client retention rate", icon: FaBullseye },
 ];
 
 const differentiators = [
   {
-    title: "Local expertise with modern systems",
-    desc: "A deep understanding of Jharkhand's market, combined with national-standard digital service delivery.",
+    title: "Local Expertise With National Systems",
+    desc: "We combine deep intuition for Ranchi and Jharkhand buyers with technical execution standards trusted across India.",
     icon: FaSearch,
   },
   {
-    title: "Built for AI-first search",
-    desc: "Every strategy is designed to win in today's search landscape, including Generative AI and EEAT-driven ranking factors.",
+    title: "Built for AI-First Search & GEO",
+    desc: "Every content and site architecture plan is engineered for Google SERPs, AI Overviews, and E-E-A-T authority.",
     icon: MdAutoGraph,
   },
   {
-    title: "Transparent delivery",
-    desc: "You get clear progress updates, measurable goals, and a partner who cares about your bottom line.",
+    title: "Transparent, Direct Delivery",
+    desc: "You work directly with your campaign coordinators—no hidden agency layers, clear ROI reporting, and zero lock-in traps.",
     icon: FaShieldAlt,
   },
 ];
 
-const steps = [
-  { title: "Audit", text: "Identify the biggest growth opportunities from technical SEO to conversion flow.", step: "01" },
-  { title: "Authority", text: "Build credibility through content, local signals, and trusted brand positioning.", step: "02" },
-  { title: "Execution", text: "Launch campaigns that deliver leads, traffic, and measurable business impact.", step: "03" },
-  { title: "Scale", text: "Optimize continuously with data-driven insights and AI-assisted growth.", step: "04" },
+const processSteps = [
+  {
+    step: "01",
+    title: "Audit & Discovery",
+    text: "Identify your highest-leverage opportunities from technical SEO health and local GBP signals to ad funnel leaks.",
+  },
+  {
+    step: "02",
+    title: "Authority & Architecture",
+    text: "Build lasting credibility through entity-rich content, regional citations, and trustworthy brand positioning.",
+  },
+  {
+    step: "03",
+    title: "Focused Execution",
+    text: "Launch precision search, Meta, and UGC campaigns calibrated to generate qualified enquiries and sales.",
+  },
+  {
+    step: "04",
+    title: "Compound & Scale",
+    text: "Review transparent monthly metrics, refine winning creatives, and scale budgets strictly on proven ROI.",
+  },
 ];
 
 export default function AboutUs() {
   return (
-    <div className="w-full bg-[#fafafa] min-h-[85vh] px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-6xl mx-auto space-y-16">
-
-        {/* ── Center Header (No cards) ── */}
-        <div className="pb-6 border-b border-gray-200 text-center">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-bold">
-            About Us <span className="text-gray-500 font-medium text-sm sm:text-base ml-1.5">(Our agency philosophy & values)</span>
+    <div className="w-full bg-white">
+      {/* 1. EDITORIAL HEADER (#FFFFFF) */}
+      <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-4xl mx-auto text-center space-y-5">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.1]">
+            A Digital Partner Built on{" "}
+            <span className="text-[#1463B8]">Accountability &amp; Trust</span>
           </h1>
-          <p className="text-xs text-gray-500 mt-1 max-w-2xl mx-auto leading-relaxed">
-            We partner with businesses in Ranchi to turn digital presence into real revenue. Our work combines local insights with modern digital processes.
+          <p className="text-[#475569] text-[16px] sm:text-[17px] leading-[1.65] max-w-2xl mx-auto">
+            We partner with ambitious businesses in Ranchi and across India to turn search, paid ads, and digital experiences into measurable revenue.
           </p>
         </div>
+      </section>
 
-        {/* ── Split Layout: Story & Image (Different from other pages) ── */}
-        <section className="grid gap-12 lg:grid-cols-12 items-center">
-          {/* Left: Content details */}
+      {/* 2. ORIGIN STORY & ILLUSTRATION (#FFFFFF) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">
-              A digital marketing partner built for Jharkhand's growing brands.
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] leading-tight">
+              Why We Started San Innovation in Ranchi
             </h2>
-            <p className="text-xs text-gray-500 leading-relaxed">
-              San Innovation began because we saw too many local businesses in Ranchi investing in digital advertising with little proof of returns. We built a team that focuses strictly on measurable progress over vanity clicks.
+            <p className="text-[15px] text-[#475569] leading-[1.7]">
+              San Innovation Eservice Pvt. Ltd. began with a clear observation: too many local businesses across Jharkhand were investing in digital marketing without ever seeing honest, verifiable returns. Outside agencies rarely understood local buyer trust, regional search habits, or seasonal demand across Ranchi, Jamshedpur, Dhanbad, and Bokaro.
             </p>
-            <div className="grid gap-4 sm:grid-cols-2 pt-2">
-              <div className="border-l-2 border-blue-600 pl-4 space-y-1">
-                <p className="font-bold text-gray-900 text-xs uppercase tracking-wider">Our Mission</p>
-                <p className="text-[11px] text-gray-500 leading-relaxed">Deliver growth that is accountable, transparent, and built to scale.</p>
+            <p className="text-[15px] text-[#475569] leading-[1.7]">
+              We built our team around one principle—measurable progress over vanity clicks. Today, our specialists manage technical SEO, Google Ads, Meta UGC campaigns, and fast web engineering with direct coordinator access and zero long-term lock-in contracts.
+            </p>
+
+            <div className="grid gap-6 sm:grid-cols-2 pt-4">
+              <div className="border-l-2 border-[#F16336] pl-4 space-y-1.5">
+                <h3 className="font-bold text-[#0A2E4D] text-[15px]">Our Mission</h3>
+                <p className="text-[14px] text-[#475569] leading-relaxed">
+                  Deliver digital growth that is transparent, accountable, and built to compound over time.
+                </p>
               </div>
-              <div className="border-l-2 border-blue-600 pl-4 space-y-1">
-                <p className="font-bold text-gray-900 text-xs uppercase tracking-wider">Our Promise</p>
-                <p className="text-[11px] text-gray-500 leading-relaxed">Provide direct coordinator access, clear metrics, and results that matter.</p>
+              <div className="border-l-2 border-[#1463B8] pl-4 space-y-1.5">
+                <h3 className="font-bold text-[#0A2E4D] text-[15px]">Our Promise</h3>
+                <p className="text-[14px] text-[#475569] leading-relaxed">
+                  Provide direct specialist access, clear monthly ROI metrics, and zero confusing jargon.
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right: Custom generated illustration */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-md bg-white border border-gray-200 rounded-sm p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
-              <img
-                src="/about_us_illustration.png"
-                alt="About Us Digital Marketing Consultation"
-                className="w-full h-auto object-contain rounded-sm"
+            <div className="relative w-full max-w-md">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-4 -right-4 w-28 h-28 rounded-full bg-[#F16336]/15"
               />
+              <div className="relative bg-white border border-[#E2E8F0] rounded-lg p-5 shadow-[0_12px_30px_rgba(10,46,77,0.07)]">
+                <img
+                  src="/about_us_illustration.png"
+                  alt="San Innovation Digital Marketing Consultation"
+                  className="w-full h-auto object-contain rounded"
+                />
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── Statistics Grid (Clean styling, no borders or backgrounds) ── */}
-        <section className="grid gap-6 sm:grid-cols-4 pt-4 border-t border-gray-200">
+      {/* 3. KPI STRIP (#FDF8F2 Warm Sand) */}
+      <section className="w-full bg-[#FDF8F2] py-14 px-4 sm:px-6 lg:px-8 border-t border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {statItems.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="text-center sm:text-left space-y-1">
-                <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <Icon size={12} className="text-blue-600" />
-                  <span className="text-lg font-bold text-gray-900 leading-none">{item.label}</span>
+              <div key={item.value} className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-lg bg-white border border-[#E2E8F0] text-[#F16336] flex items-center justify-center shrink-0">
+                  <Icon size={17} />
                 </div>
-                <p className="text-[11px] text-gray-500 leading-relaxed">{item.value}</p>
-              </div>
-            );
-          })}
-        </section>
-
-        {/* ── Differentiators List (Clean, minimal outline cards only) ── */}
-        <section className="grid gap-4 sm:grid-cols-3 pt-4 border-t border-gray-200">
-          {differentiators.map((d) => {
-            const Icon = d.icon;
-            return (
-              <div
-                key={d.title}
-                className="group rounded-sm border border-gray-200 bg-white p-5 hover:shadow-md transition-all duration-300 flex flex-col justify-between"
-              >
                 <div>
-                  <div className="w-8 h-8 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center mb-3.5 shadow-sm">
-                    <Icon size={12} className="text-blue-600" />
+                  <div className="text-2xl font-extrabold text-[#0A2E4D] tabular-nums leading-none">
+                    {item.value}
                   </div>
-                  <h3 className="text-xs font-bold text-gray-900 mb-1.5 group-hover:text-blue-600 transition-colors">{d.title}</h3>
-                  <p className="text-[11px] text-gray-500 leading-relaxed">{d.desc}</p>
+                  <p className="text-[13.5px] text-[#475569] mt-1.5 leading-snug">
+                    {item.label}
+                  </p>
                 </div>
               </div>
             );
           })}
-        </section>
+        </div>
+      </section>
 
-        {/* ── Roadmap Steps (No background boxes, just text timeline layout) ── */}
-        <section className="pt-8 border-t border-gray-200">
-          <h2 className="text-md font-bold text-gray-900 mb-6 text-center sm:text-left">Our Operational Process</h2>
-          <div className="grid gap-6 sm:grid-cols-4">
-            {steps.map((item) => (
-              <div key={item.step} className="space-y-1.5 relative pl-4 border-l border-gray-200">
-                <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-blue-600" />
-                <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Step {item.step}</p>
-                <p className="font-bold text-gray-900 text-xs">{item.title}</p>
-                <p className="text-[11px] text-gray-500 leading-relaxed">{item.text}</p>
+      {/* 4. WHAT SETS US APART — Deep Navy Band (#0A2E4D) */}
+      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              How We Work Differently
+            </h2>
+            <p className="text-[#CBD5E1] text-[15px] mt-3 max-w-2xl mx-auto">
+              Every engagement combines local market clarity with disciplined technical systems.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {differentiators.map((d) => {
+              const Icon = d.icon;
+              return (
+                <div
+                  key={d.title}
+                  className="bg-white rounded-lg p-7 shadow-[0_16px_36px_rgba(6,26,44,0.28)]"
+                >
+                  <div className="w-11 h-11 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-5">
+                    <Icon size={18} />
+                  </div>
+                  <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-2.5">{d.title}</h3>
+                  <p className="text-[14px] text-[#475569] leading-relaxed">{d.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. 4-STEP OPERATIONAL PROCESS (#FFFFFF) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              Our Operational Process
+            </h2>
+            <p className="text-[#475569] text-[15px] mt-3 max-w-xl mx-auto">
+              A clear four-stage rhythm from initial audit to compounding digital growth.
+            </p>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((item) => (
+              <div
+                key={item.step}
+                className="relative pt-6 border-t-2 border-[#E2E8F0] hover:border-[#F16336] transition-colors"
+              >
+                <div className="text-3xl font-extrabold text-[#1463B8]/25 tabular-nums mb-3">
+                  {item.step}
+                </div>
+                <h3 className="text-[16px] font-bold text-[#0A2E4D] mb-2">{item.title}</h3>
+                <p className="text-[14px] text-[#475569] leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
-        </section>
 
-        {/* ── CTA (Text & buttons only, no box) ── */}
-        <div className="text-center pt-8 border-t border-gray-150">
-          <h2 className="text-md font-bold text-gray-900 mb-1 font-bold">Ready to get started?</h2>
-          <p className="text-xs text-gray-500 max-w-md mx-auto mb-5 leading-relaxed">
-            Partner with a performance agency that understands your local market and delivers absolute clarity.
+          <div className="mt-14 pt-10 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
+                <FaHandshake size={16} />
+              </div>
+              <div>
+                <div className="text-[15px] font-bold text-[#0A2E4D]">
+                  Want to meet the specialists executing your campaigns?
+                </div>
+                <div className="text-[13.5px] text-[#64748B]">
+                  Get to know our certified SEO, PPC, and creative leads.
+                </div>
+              </div>
+            </div>
+            <Link
+              href="/about-us/our-team"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1463B8] hover:text-[#0A2E4D] transition-colors shrink-0"
+            >
+              Meet Our Team <FaArrowRight size={11} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FINAL CTA BAND (#0A2E4D) */}
+      <section className="w-full bg-[#0A2E4D] py-16 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-2xl mx-auto space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            Ready to Partner With San Innovation?
+          </h2>
+          <p className="text-[#CBD5E1] text-[15px] leading-relaxed">
+            Book a free consultation with our Ranchi team for clear, honest recommendations tailored to your business goals.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
+          <div className="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center gap-2 rounded-sm bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:shadow-md cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors"
             >
-              Contact Us
+              Book a Consultation <FaArrowRight size={12} />
             </Link>
             <a
               href="tel:9470352144"
-              className="inline-flex items-center justify-center gap-2 rounded-sm border border-gray-200 bg-white hover:bg-gray-50 px-5 py-2.5 text-xs font-bold text-gray-700 shadow-sm transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 hover:bg-white/10 px-6 py-3.5 text-[14.5px] font-semibold text-white transition-colors tabular-nums"
             >
-              Call 9470352144
+              <FaPhone size={12} /> Call 9470352144
             </a>
           </div>
         </div>
-
-      </div>
+      </section>
     </div>
   );
 }

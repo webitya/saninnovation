@@ -1,0 +1,224 @@
+================================================================================
+SAN INNOVATION ESERVICE PVT. LTD. — BRAND STYLE, DESIGN THEORY & BRAND STORY
+================================================================================
+Website: https://saninnovation.in
+Location: Ranchi, Jharkhand, India (834001)
+Contact: +91 9470352144 | info@saninnovation.in
+
+This document defines the complete visual identity, typography, color system,
+UI/UX design theory, layout architecture, and brand story for San Innovation.
+Every page (Home, Services, About Us, Ranchi, Blog, FAQ, Pay Online, Contact,
+and Legal pages) should follow these guidelines for a cohesive, simple, and
+elegant user experience.
+
+
+--------------------------------------------------------------------------------
+1. BRAND STORY (WHO WE ARE & WHY WE EXIST)
+--------------------------------------------------------------------------------
+The Origin:
+San Innovation began in Ranchi with a simple observation: too many ambitious
+businesses across Jharkhand were spending hard-earned money on digital
+advertising without ever seeing clear, honest returns. Agencies from outside
+the state didn't understand local buying habits, regional trust, or how people
+in Ranchi, Jamshedpur, Dhanbad, Bokaro, Hazaribagh, and Deoghar actually
+search, compare, and buy. Meanwhile, local vendors often delivered vanity
+clicks instead of real revenue.
+
+We built San Innovation Eservice Pvt. Ltd. to close that gap.
+
+Our Philosophy:
+We believe great digital marketing should feel calm, transparent, and deeply
+accountable. No confusing jargon, no bloated retainers, and no long-term
+lock-in contracts. Just focused strategy, clean execution, and numbers you can
+verify in your own bank account and analytics dashboard.
+
+Today, with 5+ years of on-ground experience, 150+ clients served, 250+
+campaigns delivered, and an average 3x ROI (98% client retention), San
+Innovation blends deep Jharkhand market intuition with national-standard
+execution—spanning Technical SEO, Google & Meta Ads, UGC Video Storytelling,
+High-Speed Web Development, and Generative Engine Optimization (GEO) for AI
+search.
+
+Mission:
+To turn digital presence into measurable, compounding revenue for growing
+brands in Jharkhand and across India—with complete clarity at every step.
+
+Vision:
+To be India's most trusted regional-first performance agency, where local
+businesses compete on equal footing with national brands in Google Search,
+AI Overviews, and social feeds.
+
+Brand Promise:
+- Direct account coordinator access (no layers of bureaucracy)
+- Month-to-month flexibility with zero lock-in traps
+- Transparent monthly reporting tied to leads, ROAS, and real business impact
+- Google Partner & Meta Blueprint certified execution
+
+Brand Voice & Tone:
+- Confident, not loud: Let proof and numbers speak quietly.
+- Clear, not technical-for-the-sake-of-it: Explain SEO, PPC, and AI search in
+  plain business language.
+- Warm & grounded: Rooted in Ranchi, speaking to business owners as partners.
+
+
+--------------------------------------------------------------------------------
+2. COLOR SYSTEM (ELEVATED NAVY, CORAL & WARM NEUTRALS)
+--------------------------------------------------------------------------------
+Our palette pairs the calm authority of deep ocean navy with crisp editorial
+whites, warm sand surfaces, and a focused coral-orange conversion accent.
+Instead of boxing every block in gray borders, we use background rhythm to
+naturally separate sections.
+
+A. Primary Brand & Surface Colors
+---------------------------------
+- Deep Authority Navy      : #0A2E4D  (Primary dark sections: Services, FAQ
+                                       panel, Tailored Banner, Lead Form)
+- Deep Navy Gradient End   : #08243E  (Subtle depth gradient for dark bands)
+- Midnight Footer Navy     : #061A2C  (Global Footer & bottom legal bar)
+- Primary Coral-Orange     : #F16336  (Primary CTA buttons, active focus, key
+                                       metric icons — reserved for action)
+- Coral-Orange Hover       : #D94E24  (Button hover & active press state)
+- Soft Coral Tint          : #FFF3EE  (Subtle icon/accent background on light)
+
+B. Secondary & Supporting Colors
+--------------------------------
+- Cerulean Trust Blue      : #1463B8  (Links, secondary highlights, service
+                                       card icons, interactive underlines)
+- Deep Cerulean Block      : #0E4D82  (Split highlight block paired w/ Coral)
+- Soft Ice Blue Tint       : #EEF5FC  (Icon container fill on white cards)
+
+C. Light Surfaces (Alternating Editorial Rhythm)
+------------------------------------------------
+- Pure Crisp White         : #FFFFFF  (Hero, Why Choose Us, Industries, Team,
+                                       Blog, Navbar)
+- Soft Cool Slate          : #F7F9FC  (Testimonials, subtle sub-page surfaces)
+- Warm Sand / Ivory        : #FDF8F2  (Client Logo Showcase & Trust bands)
+
+D. Typography & Hairline Colors
+-------------------------------
+- Primary Ink (Headings)   : #0F172A  (Deep slate-black on light backgrounds)
+- Body Text (Light BG)     : #475569  (Readable, soft contrast slate)
+- Muted Caption (Light BG) : #64748B  (Secondary metadata, form hints)
+- Text on Dark Navy        : #FFFFFF  (Headings on #0A2E4D / #061A2C)
+- Body on Dark Navy        : #CBD5E1  (Clean readable light slate on dark)
+- Light Hairline Border    : #E2E8F0  (Subtle 1px dividers & card outlines)
+- Dark Hairline Border     : rgba(255, 255, 255, 0.12)
+
+
+--------------------------------------------------------------------------------
+3. TYPOGRAPHY & FONT HIERARCHY
+--------------------------------------------------------------------------------
+We use a clean two-font Google Fonts pairing loaded via `next/font/google`
+for instant rendering and crisp editorial clarity.
+
+Font Families:
+- Display & Headings : "Plus Jakarta Sans" (Weights: 600, 700, 800)
+  Why: Geometric precision with subtle humanist warmth. Feels modern,
+  architectural, and trustworthy at large sizes without looking cold.
+- Body & UI Controls : "Inter" (Weights: 400, 500, 600)
+  Why: Exceptional legibility at 13px–16px, clean form inputs, and balanced
+  metrics when paired with `tabular-nums`.
+
+Type Scale & Rules:
+- Hero H1            : 40px–54px (2.5rem–3.375rem), Weight 800,
+                       Line-height 1.08, Letter-spacing -0.025em
+- Section H2         : 28px–38px (1.75rem–2.375rem), Weight 700–800,
+                       Line-height 1.15, Letter-spacing -0.02em
+- Card / Sub H3      : 17px–20px (1.06rem–1.25rem), Weight 700,
+                       Line-height 1.3
+- Body Lead          : 16px–17px (1rem–1.0625rem), Weight 400,
+                       Line-height 1.65, Max-width 60ch
+- Body Standard      : 14px–15px (0.875rem–0.9375rem), Weight 400,
+                       Line-height 1.65
+- Navigation / UI    : 13.5px–14px, Weight 500–600
+- Metadata / Micro   : 12px, Weight 500 (plain text—avoid noisy ALL-CAPS pills)
+- Numbers / KPIs     : Always apply `font-variant-numeric: tabular-nums`
+
+
+--------------------------------------------------------------------------------
+4. DESIGN THEORY & UI/UX PRINCIPLES
+--------------------------------------------------------------------------------
+
+RULE 1: STRICT ANTI-BADGE & NO-NOISE HEADING POLICY
+-------------------------------------------------
+Do NOT clutter headings or cards with pill badges.
+- NO eyebrow pill badges above headings (e.g., avoid "[★ OUR SERVICES]" or
+  "[TRUSTED AGENCY]" capsules before every H1/H2).
+- Let the headline typography, color contrast, and generous whitespace carry
+  the hierarchy on its own.
+- Do NOT stamp "Certified", "Proven", "Popular", or "New" pills inside cards.
+  State credentials cleanly as part of the card title, icon, or short copy.
+- Use simple plain text for blog dates/categories instead of rounded colored
+  tags.
+- Minimalism creates luxury and authority: if an element doesn't help the user
+  read or decide, remove it.
+
+RULE 2: RHYTHMIC SECTION CONTRAST (NO "BOX-IN-A-BOX" FATIGUE)
+-------------------------------------------------------------
+Follow a calm, deliberate cadence down the page so the user never feels lost:
+1. Floating Clean Navbar (White surface, centered pill nav group, Coral CTA)
+2. Hero Section (Pure White #FFFFFF, split layout: bold statement + single
+   Coral CTA on left; subtle concentric radar/orbit brand mark on right)
+3. Agency Intro & Partner Strip (Pure White #FFFFFF, clean illustration on
+   left; story + Google/Meta partner logos on right)
+4. Certifications / Awards Row (Pure White #FFFFFF, clean centered emblems)
+5. Core Digital Solutions (Deep Navy #0A2E4D full-bleed band, 6 crisp white
+   cards in a 3x2 grid with blue top-centered icons & clean "Read More" links)
+6. Why Choose Us (Pure White #FFFFFF, open borderless 3x3 icon-first grid
+   with subtle hairline separators—NO heavy boxes)
+7. Client Trust & Split Value Banner (Warm Sand #FDF8F2 logo grid followed
+   by 2-column split Coral #F16336 + Deep Blue #0E4D82 highlight cards, then
+   a centered Deep Navy #0A2E4D banner)
+8. Industries We Serve & Key Metrics (Pure White #FFFFFF, clean 4x3 minimal
+   icon grid + horizontal 4-stat bar with Coral accents)
+9. Meet Our Team (Pure White #FFFFFF, clean portraits with crisp Coral
+   nameplates)
+10. Client Testimonials (Soft Slate #F7F9FC, heading + top-right Coral
+    arrow controls + 2 clean quote cards)
+11. Interactive FAQ Split (Left: Pure White intro heading; Right: Deep Navy
+    #0A2E4D panel with crisp white accordion questions & smooth +/- toggles)
+12. Latest Blog Insights (Pure White #FFFFFF, 3 editorial cards with clean
+    16:9 thumbnails, plain-text date/topic, bold title, short excerpt)
+13. Pre-Footer Consultation Form (Deep Navy #0A2E4D, centered white form
+    grid with Coral Submit button & subtle geometric corner accents)
+14. Deep Midnight Footer (#061A2C, 4 clean columns: Brand + Contact, Services,
+    Company, Legal)
+
+RULE 3: SIMPLE, ELEGANT CARD & COMPONENT GEOMETRY
+-------------------------------------------------
+- Border Radius:
+  - Cards & Panels    : 8px (`rounded-lg`) — softer and more refined than 2px
+  - Buttons & Inputs  : 6px (`rounded-md`) — crisp, approachable, clickable
+  - Nav Pill Container: 9999px (`rounded-full`) for the subtle nav link bar
+- Elevation & Borders:
+  - On White/Sand backgrounds: `1px solid #E2E8F0` with very soft hover
+    elevation `0 12px 28px rgba(10, 46, 77, 0.07)`.
+  - On Deep Navy backgrounds: pure `#FFFFFF` cards with `0 16px 36px
+    rgba(6, 26, 44, 0.28)` — zero heavy borders needed.
+- Breathing Room (Whitespace):
+  - Section vertical padding: `72px–96px` on desktop, `56px` on mobile.
+  - Card internal padding: `24px–32px`.
+  - Max content container: `1200px` (`max-w-7xl`), body prose `60ch–68ch`.
+
+RULE 4: SINGLE-FOCUS CONVERSION UX
+----------------------------------
+- Reserve Coral-Orange (#F16336) almost exclusively for primary CTAs
+  ("Get a Free Quote", "Book a Consultation", "Submit Now") and key numeric
+  anchors. When everything is highlighted, nothing stands out.
+- Secondary actions ("Call 9470352144", "Learn More") use clean outline
+  buttons (`1px solid #CBD5E1`) or quiet text links with an arrow icon.
+- Every page ends with a clear, low-friction next step (Consultation Form or
+  Direct Call/Pay Online), keeping navigation effortless on both desktop and
+  mobile.
+
+RULE 5: ACCESSIBILITY, SPEED & SEO/E-E-A-T ALIGNMENT
+----------------------------------------------------
+- Maintain >= 4.5:1 text contrast on every surface (especially white text on
+  #0A2E4D navy and #F16336 coral—use bold 600+ weight for white text on coral).
+- Keep Core Web Vitals crisp: minimal DOM nesting, SVG/lightweight icons,
+  fast `next/font` loading, and semantic HTML (`<header>`, `<main>`,
+  `<section>`, `<footer>`) with structured JSON-LD preserved across pages.
+
+================================================================================
+END OF BRAND STYLE GUIDE
+================================================================================

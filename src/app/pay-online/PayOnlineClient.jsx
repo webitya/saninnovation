@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Script from "next/script";
 import {
   FaLock,
@@ -13,45 +14,66 @@ import {
   FaInfoCircle,
 } from "react-icons/fa";
 
+const packagePresets = [
+  { label: "SEO Package (1-Year)", base: 24000 },
+  { label: "SEO + Website Package", base: 28000 },
+  { label: "SEO Monthly (Starter)", base: 8000 },
+  { label: "Google Ads & PPC (Essentials)", base: 10000 },
+  { label: "UGC Video Services (Basic)", base: 12000 },
+  { label: "Website Development", base: 15000 },
+];
+
 export default function PayOnlineClient() {
-  // Form State
+  const searchParams = useSearchParams();
+
+  const initialPurpose = searchParams.get("purpose") || "";
+  const initialBase = searchParams.get("base") || "";
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    purpose: "",
-    amount: "",
+    purpose: initialPurpose,
+    baseAmount: initialBase,
   });
 
-  // UI States
-  const [sdkLoaded, setSdkLoaded] = useState(false);
+  const [includeGst, setIncludeGst] = useState(true);
+  const [sdkLoaded, setSdkLoaded] = useState(
+    () => typeof window !== "undefined" && typeof window.Razorpay === "function"
+  );
   const [sdkError, setSdkWarning] = useState(false);
   const [loading, setLoading] = useState(false);
   const [verificationLoading, setVerificationLoading] = useState(false);
-  const [paymentStatus, setPaymentStatus] = useState("idle"); // 'idle' | 'processing' | 'success' | 'failed'
+  const [paymentStatus, setPaymentStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [txDetails, setTxDetails] = useState(null);
-
-  // Field Validation Errors
   const [errors, setErrors] = useState({});
+
+  const numericBase = Number(form.baseAmount) > 0 ? Number(form.baseAmount) : 0;
+  const gstAmount = includeGst ? Math.round(numericBase * 0.18) : 0;
+  const totalPayable = numericBase + gstAmount;
 
   const validate = () => {
     const tempErrors = {};
     if (!form.name.trim()) tempErrors.name = "Full name is required.";
-    else if (form.name.trim().length < 3) tempErrors.name = "Name must be at least 3 characters.";
+    else if (form.name.trim().length < 3)
+      tempErrors.name = "Name must be at least 3 characters.";
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!form.email.trim()) tempErrors.email = "Email is required.";
-    else if (!emailRegex.test(form.email)) tempErrors.email = "Please enter a valid email address.";
+    else if (!emailRegex.test(form.email))
+      tempErrors.email = "Please enter a valid email address.";
 
     const phoneRegex = /^[6-9]\d{9}$/;
     if (!form.phone.trim()) tempErrors.phone = "Phone number is required.";
-    else if (!phoneRegex.test(form.phone)) tempErrors.phone = "Enter a valid 10-digit Indian phone number.";
+    else if (!phoneRegex.test(form.phone))
+      tempErrors.phone = "Enter a valid 10-digit Indian phone number.";
 
-    if (!form.purpose) tempErrors.purpose = "Please select a purpose of payment.";
+    if (!form.purpose) tempErrors.purpose = "Please select a service or payment purpose.";
 
-    if (!form.amount) tempErrors.amount = "Please enter the amount.";
-    else if (isNaN(form.amount) || Number(form.amount) < 1) tempErrors.amount = "Amount must be at least ₹1.";
+    if (!form.baseAmount) tempErrors.baseAmount = "Please enter the amount.";
+    else if (Number.isNaN(Number(form.baseAmount)) || Number(form.baseAmount) < 1)
+      tempErrors.baseAmount = "Amount must be at least ₹1.";
 
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
@@ -60,25 +82,32 @@ export default function PayOnlineClient() {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    // Clear error as user types
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
-  const handleAmountSelect = (val) => {
-    setForm((prev) => ({ ...prev, amount: val }));
-    if (errors.amount) {
-      setErrors((prev) => ({ ...prev, amount: "" }));
-    }
+  const handlePresetSelect = (preset) => {
+    setForm((prev) => ({
+      ...prev,
+      purpose: preset.label,
+      baseAmount: String(preset.base),
+    }));
+    setIncludeGst(true);
+    setErrors((prev) => ({ ...prev, purpose: "", baseAmount: "" }));
   };
 
   const handlePayment = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
-    if (!sdkLoaded || !window.Razorpay) {
-      setErrorMsg("Razorpay SDK is loading. Please wait a moment and try again.");
+    const razorpayAvailable =
+      typeof window !== "undefined" && typeof window.Razorpay === "function";
+
+    if (!razorpayAvailable && !sdkLoaded) {
+      setErrorMsg(
+        "Razorpay checkout script is still loading or blocked. Please wait a moment and try again."
+      );
       setPaymentStatus("failed");
       return;
     }
@@ -88,12 +117,13 @@ export default function PayOnlineClient() {
     setErrorMsg("");
 
     try {
-      // 1. Create order on the server
       const orderRes = await fetch("/api/razorpay/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          amount: form.amount,
+          amount: totalPayable,
+          baseAmount: numericBase,
+          gstAmount,
           purpose: form.purpose,
           customerName: form.name,
           customerEmail: form.email,
@@ -107,17 +137,18 @@ export default function PayOnlineClient() {
         throw new Error(orderData.error || "Failed to initiate payment transaction.");
       }
 
-      // 2. Open Razorpay Checkout Modal
       const options = {
-        key: orderData.keyId,
+        key: orderData.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: orderData.amount,
-        currency: orderData.currency,
-        name: "San Innovation",
-        description: form.purpose,
-        image: "https://saninnovation.in/logo.png",
+        currency: orderData.currency || "INR",
+        name: "San Innovation Eservice Pvt. Ltd.",
+        description: `${form.purpose}${includeGst ? " (Incl. 18% GST)" : ""}`,
+        image:
+          typeof window !== "undefined"
+            ? `${window.location.origin}/saninnovationlogo.jpeg`
+            : "/saninnovationlogo.jpeg",
         order_id: orderData.orderId,
         handler: async function (response) {
-          // Triggered on payment success
           setVerificationLoading(true);
           try {
             const verifyRes = await fetch("/api/razorpay/verify-payment", {
@@ -129,7 +160,9 @@ export default function PayOnlineClient() {
                 email: form.email,
                 phone: form.phone,
                 purpose: form.purpose,
-                amount: Number(form.amount),
+                amount: totalPayable,
+                baseAmount: numericBase,
+                gstAmount,
               }),
             });
 
@@ -139,7 +172,9 @@ export default function PayOnlineClient() {
               setTxDetails({
                 paymentId: response.razorpay_payment_id,
                 orderId: response.razorpay_order_id,
-                amount: form.amount,
+                baseAmount: numericBase,
+                gstAmount,
+                amount: totalPayable,
                 purpose: form.purpose,
                 name: form.name,
                 email: form.email,
@@ -165,13 +200,14 @@ export default function PayOnlineClient() {
         },
         notes: {
           purpose: form.purpose,
+          baseAmount: String(numericBase),
+          gstAmount: String(gstAmount),
         },
         theme: {
-          color: "#2563eb", // San Innovation blue
+          color: "#0A2E4D",
         },
         modal: {
           ondismiss: function () {
-            // Revert state if modal closed
             setLoading(false);
             setPaymentStatus("idle");
           },
@@ -179,8 +215,16 @@ export default function PayOnlineClient() {
       };
 
       const paymentObject = new window.Razorpay(options);
+      paymentObject.on("payment.failed", function (response) {
+        const desc =
+          response?.error?.description ||
+          response?.error?.reason ||
+          "Payment was declined by your bank or card issuer.";
+        setErrorMsg(desc);
+        setPaymentStatus("failed");
+        setLoading(false);
+      });
       paymentObject.open();
-
     } catch (err) {
       console.error("Razorpay workflow error:", err);
       setErrorMsg(err.message || "An unexpected error occurred during checkout.");
@@ -199,8 +243,9 @@ export default function PayOnlineClient() {
       email: "",
       phone: "",
       purpose: "",
-      amount: "",
+      baseAmount: "",
     });
+    setIncludeGst(true);
     setPaymentStatus("idle");
     setTxDetails(null);
     setErrorMsg("");
@@ -208,7 +253,6 @@ export default function PayOnlineClient() {
 
   return (
     <>
-      {/* Load Razorpay SDK Script */}
       <Script
         src="https://checkout.razorpay.com/v1/checkout.js"
         onLoad={() => setSdkLoaded(true)}
@@ -216,80 +260,91 @@ export default function PayOnlineClient() {
         strategy="afterInteractive"
       />
 
-      <div className="w-full max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex flex-col items-center print:py-0 print:px-0">
-        
-        {/* ── SUCCESS STATE ── */}
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center print:py-0 print:px-0">
+        {/* SUCCESS RECEIPT */}
         {paymentStatus === "success" && txDetails && (
-          <div className="w-full max-w-2xl bg-white border border-gray-200 shadow-lg rounded-sm p-6 sm:p-10 transition-all duration-300 print:border-none print:shadow-none print:p-0">
-            
-            {/* Success Header (Hidden in Print) */}
-            <div className="flex flex-col items-center text-center pb-8 border-b border-gray-200 print:hidden">
-              <FaCheckCircle className="text-emerald-500 text-6xl mb-4" />
-              <h2 className="text-3xl font-extrabold text-gray-900">Payment Successful!</h2>
-              <p className="text-gray-500 mt-2 text-sm">
-                Thank you for your business. Your transaction has been completed and verified.
+          <div className="w-full max-w-2xl bg-white border border-[#E2E8F0] shadow-xs rounded-lg p-7 sm:p-10 print:border-none print:shadow-none print:p-0">
+            <div className="flex flex-col items-center text-center pb-8 border-b border-[#E2E8F0] print:hidden">
+              <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <FaCheckCircle size={32} />
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
+                Payment Successful
+              </h2>
+              <p className="text-[#475569] mt-2 text-[14.5px]">
+                Thank you for your payment. Your transaction has been verified and recorded.
               </p>
             </div>
 
-            {/* Print Only Header */}
-            <div className="hidden print:flex flex-col items-center text-center pb-6 border-b border-gray-200">
-              <h1 className="text-2xl font-bold text-gray-900">SAN INNOVATION</h1>
-              <p className="text-xs text-gray-500 mt-1">Performance-Driven Digital Agency</p>
-              <h2 className="text-lg font-semibold text-gray-800 mt-4">PAYMENT RECEIPT</h2>
+            <div className="hidden print:flex flex-col items-center text-center pb-6 border-b border-[#E2E8F0]">
+              <h1 className="text-2xl font-bold text-[#0A2E4D]">
+                SAN INNOVATION ESERVICE PVT. LTD.
+              </h1>
+              <p className="text-xs text-[#64748B] mt-1">
+                Ranchi, Jharkhand 834001 · www.saninnovation.in
+              </p>
+              <h2 className="text-base font-semibold text-[#0A2E4D] mt-4">TAX INVOICE / RECEIPT</h2>
             </div>
 
-            {/* Receipt Content */}
-            <div className="py-8 space-y-4 print:py-6">
-              <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest print:text-gray-500">
+            <div className="py-8 space-y-5 print:py-6">
+              <h3 className="text-[13px] font-bold text-[#64748B] tracking-wide">
                 Transaction Details
               </h3>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:gap-6">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-[14px]">
                 <div>
-                  <span className="block text-gray-400 text-xs uppercase tracking-wider">Customer Name</span>
-                  <span className="font-semibold text-gray-900">{txDetails.name}</span>
+                  <span className="block text-[#64748B] text-[12px]">Customer Name</span>
+                  <span className="font-semibold text-[#0A2E4D]">{txDetails.name}</span>
                 </div>
                 <div>
-                  <span className="block text-gray-400 text-xs uppercase tracking-wider">Email Address</span>
-                  <span className="font-semibold text-gray-900">{txDetails.email}</span>
+                  <span className="block text-[#64748B] text-[12px]">Email Address</span>
+                  <span className="font-semibold text-[#0A2E4D]">{txDetails.email}</span>
                 </div>
                 <div>
-                  <span className="block text-gray-400 text-xs uppercase tracking-wider">Phone Number</span>
-                  <span className="font-semibold text-gray-900">+91 {txDetails.phone}</span>
+                  <span className="block text-[#64748B] text-[12px]">Phone Number</span>
+                  <span className="font-semibold text-[#0A2E4D] tabular-nums">
+                    +91 {txDetails.phone}
+                  </span>
                 </div>
                 <div>
-                  <span className="block text-gray-400 text-xs uppercase tracking-wider">Date & Time</span>
-                  <span className="font-semibold text-gray-900">{txDetails.date}</span>
+                  <span className="block text-[#64748B] text-[12px]">Date &amp; Time</span>
+                  <span className="font-semibold text-[#0A2E4D]">{txDetails.date}</span>
                 </div>
                 <div>
-                  <span className="block text-gray-400 text-xs uppercase tracking-wider">Payment ID</span>
-                  <span className="font-semibold font-mono text-blue-600 text-xs sm:text-sm">
+                  <span className="block text-[#64748B] text-[12px]">Payment ID</span>
+                  <span className="font-semibold font-mono text-[#1463B8] text-[13px]">
                     {txDetails.paymentId}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-gray-400 text-xs uppercase tracking-wider">Order ID</span>
-                  <span className="font-semibold font-mono text-gray-800 text-xs sm:text-sm">
+                  <span className="block text-[#64748B] text-[12px]">Order ID</span>
+                  <span className="font-semibold font-mono text-[#0A2E4D] text-[13px]">
                     {txDetails.orderId}
                   </span>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-gray-200">
-                <div className="flex justify-between items-center bg-gray-50 border border-gray-200 rounded-sm p-4 sm:p-6">
-                  <div>
-                    <span className="block text-gray-400 text-xs uppercase tracking-wider">
-                      Payment Purpose
-                    </span>
-                    <span className="font-bold text-gray-800 text-sm sm:text-base">
-                      {txDetails.purpose}
+              <div className="mt-6 pt-6 border-t border-[#E2E8F0]">
+                <div className="bg-[#F7F9FC] border border-[#E2E8F0] rounded-lg p-5 space-y-3">
+                  <div className="flex justify-between items-center text-[14px]">
+                    <span className="text-[#475569]">Service / Purpose</span>
+                    <span className="font-bold text-[#0A2E4D]">{txDetails.purpose}</span>
+                  </div>
+                  <div className="flex justify-between items-center text-[14px]">
+                    <span className="text-[#475569]">Base Price</span>
+                    <span className="font-semibold text-[#0A2E4D] tabular-nums">
+                      ₹{Number(txDetails.baseAmount).toLocaleString("en-IN")}.00
                     </span>
                   </div>
-                  <div className="text-right">
-                    <span className="block text-gray-400 text-xs uppercase tracking-wider">
-                      Amount Paid
+                  <div className="flex justify-between items-center text-[14px]">
+                    <span className="text-[#475569]">GST @ 18%</span>
+                    <span className="font-semibold text-[#0A2E4D] tabular-nums">
+                      ₹{Number(txDetails.gstAmount).toLocaleString("en-IN")}.00
                     </span>
-                    <span className="text-2xl sm:text-3xl font-extrabold text-blue-600">
+                  </div>
+                  <div className="pt-3 border-t border-[#E2E8F0] flex justify-between items-center">
+                    <span className="font-bold text-[#0A2E4D] text-[15px]">Total Paid (INR)</span>
+                    <span className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tabular-nums">
                       ₹{Number(txDetails.amount).toLocaleString("en-IN")}.00
                     </span>
                   </div>
@@ -297,50 +352,49 @@ export default function PayOnlineClient() {
               </div>
             </div>
 
-            {/* Print Footer Details */}
-            <div className="hidden print:block text-center pt-8 border-t border-gray-200 text-[10px] text-gray-400">
+            <div className="hidden print:block text-center pt-8 border-t border-[#E2E8F0] text-[11px] text-[#64748B]">
               <p>This is a computer-generated receipt and does not require a physical signature.</p>
-              <p className="mt-1">San Innovation Eservice Pvt. Ltd. | Contact: info@saninnovation.in</p>
+              <p className="mt-1">San Innovation Eservice Pvt. Ltd. | info@saninnovation.in</p>
             </div>
 
-            {/* Actions (Hidden in Print) */}
-            <div className="flex flex-col sm:flex-row gap-4 mt-4 pt-6 border-t border-gray-200 print:hidden">
+            <div className="flex flex-col sm:flex-row gap-3.5 mt-4 pt-6 border-t border-[#E2E8F0] print:hidden">
               <button
                 onClick={handlePrint}
-                className="flex-1 flex items-center justify-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-6 rounded-sm shadow-sm transition-colors cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-2 border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] font-semibold py-3 px-6 rounded-md transition-colors cursor-pointer text-[14px]"
               >
                 <FaPrint size={14} /> Print Receipt
               </button>
               <button
                 onClick={handleReset}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-sm shadow-md transition-colors hover:shadow-lg cursor-pointer"
+                className="flex-1 bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3 px-6 rounded-md transition-colors cursor-pointer text-[14px]"
               >
-                Pay Again
+                Make Another Payment
               </button>
             </div>
           </div>
         )}
 
-        {/* ── FAILURE STATE ── */}
+        {/* FAILURE STATE */}
         {paymentStatus === "failed" && (
-          <div className="w-full max-w-md bg-white border border-gray-200 shadow-lg rounded-sm p-8 sm:p-10 text-center">
-            <FaTimesCircle className="text-red-500 text-6xl mx-auto mb-4" />
-            <h2 className="text-2xl font-extrabold text-gray-900">Payment Failed</h2>
-            
-            <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-sm p-4 my-6 text-left leading-relaxed">
-              <strong>Error Info:</strong> {errorMsg || "The transaction was cancelled or declined by the provider."}
+          <div className="w-full max-w-md bg-white border border-[#E2E8F0] shadow-xs rounded-lg p-8 text-center">
+            <FaTimesCircle className="text-red-500 text-5xl mx-auto mb-4" />
+            <h2 className="text-2xl font-extrabold text-[#0A2E4D]">Payment Failed</h2>
+
+            <div className="bg-red-50 border border-red-200 text-red-700 text-[13.5px] rounded-md p-4 my-6 text-left leading-relaxed">
+              <strong>Details:</strong>{" "}
+              {errorMsg || "The transaction was cancelled or declined by the payment provider."}
             </div>
 
             <div className="flex flex-col gap-3">
               <button
                 onClick={() => setPaymentStatus("idle")}
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-sm shadow-sm cursor-pointer"
+                className="w-full bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3 px-6 rounded-md cursor-pointer text-[14px]"
               >
                 Retry Checkout
               </button>
               <button
                 onClick={handleReset}
-                className="w-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-6 rounded-sm shadow-sm transition-colors cursor-pointer"
+                className="w-full border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] font-semibold py-3 px-6 rounded-md transition-colors cursor-pointer text-[14px]"
               >
                 Reset Form
               </button>
@@ -348,49 +402,83 @@ export default function PayOnlineClient() {
           </div>
         )}
 
-        {/* ── PROCESSING STATE (DURING ORDER SIGNATURE VERIFICATION) ── */}
+        {/* PROCESSING STATE */}
         {paymentStatus === "processing" && verificationLoading && (
-          <div className="w-full max-w-md bg-white border border-gray-200 shadow-lg rounded-sm p-10 text-center">
-            <FaSpinner className="animate-spin text-blue-600 text-6xl mx-auto mb-6" />
-            <h2 className="text-xl font-bold text-gray-900">Verifying Payment...</h2>
-            <p className="text-gray-500 mt-2 text-sm">
-              Please do not refresh the page or click back. We are verifying your transaction signature securely on our server.
+          <div className="w-full max-w-md bg-white border border-[#E2E8F0] shadow-xs rounded-lg p-10 text-center">
+            <FaSpinner className="animate-spin text-[#1463B8] text-5xl mx-auto mb-5" />
+            <h2 className="text-xl font-bold text-[#0A2E4D]">Verifying Payment...</h2>
+            <p className="text-[#475569] mt-2 text-[14px] leading-relaxed">
+              Please do not refresh or close this tab while we confirm your transaction signature securely.
             </p>
           </div>
         )}
 
-        {/* ── FORM STATE ── */}
+        {/* IDLE FORM STATE */}
         {paymentStatus === "idle" && (
-          <div className="w-full max-w-5xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-stretch">
-            
-            {/* Left Column: Form Card */}
-            <div className="bg-white border border-gray-200 shadow-lg rounded-sm p-5 sm:p-6 transition-all flex flex-col justify-between">
+          <div className="w-full grid lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left Payment Form */}
+            <div className="lg:col-span-7 bg-white border border-[#E2E8F0] shadow-xs rounded-lg p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                {/* Header */}
-                <div className="pb-4 mb-4 border-b border-gray-100 text-center">
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900">Pay Online</h1>
-                  <p className="text-gray-500 mt-1 text-xs">
-                    Pay securely for SEO, Web Development, & Digital Marketing campaigns.
+                <div className="pb-5 mb-6 border-b border-[#E2E8F0]">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
+                    Pay Online Securely
+                  </h1>
+                  <p className="text-[#475569] mt-1.5 text-[14px]">
+                    Select a service package or enter your invoice amount. 18% GST is calculated transparently below.
                   </p>
                 </div>
 
-                {/* Form */}
-                <form onSubmit={handlePayment} className="space-y-3.5">
-                  
-                  {/* SDK Loading Warn */}
+                <form onSubmit={handlePayment} className="space-y-4">
                   {sdkError && (
-                    <div className="bg-amber-50 border border-amber-200 rounded-sm p-3 flex gap-3 text-xs text-amber-800">
+                    <div className="bg-amber-50 border border-amber-200 rounded-md p-3.5 flex gap-3 text-[13px] text-amber-800">
                       <FaInfoCircle className="text-amber-600 text-base shrink-0 mt-0.5" />
                       <span>
-                        Warning: Unable to load Razorpay. Please verify you have an active internet connection and ad-blockers are disabled.
+                        Unable to load Razorpay checkout. Please verify your internet connection and disable ad-blockers for this page.
                       </span>
                     </div>
                   )}
 
-                  {/* Full Name */}
+                  {/* Quick Package Presets */}
                   <div>
-                    <label htmlFor="name" className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Full Name
+                    <div className="text-[12.5px] font-semibold text-[#475569] mb-2">
+                      Quick Select Package (Base + 18% GST)
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {packagePresets.map((preset) => {
+                        const active =
+                          form.purpose === preset.label &&
+                          Number(form.baseAmount) === preset.base;
+                        return (
+                          <button
+                            key={preset.label}
+                            type="button"
+                            onClick={() => handlePresetSelect(preset)}
+                            className={`text-left px-3.5 py-2.5 rounded-md border transition-colors cursor-pointer flex items-center justify-between gap-2 text-[13px] ${
+                              active
+                                ? "bg-[#0A2E4D] border-[#0A2E4D] text-white"
+                                : "bg-[#F7F9FC] border-[#CBD5E1] text-[#0A2E4D] hover:bg-white"
+                            }`}
+                          >
+                            <span className="font-semibold truncate">{preset.label}</span>
+                            <span
+                              className={`tabular-nums shrink-0 font-bold ${
+                                active ? "text-[#F16336]" : "text-[#1463B8]"
+                              }`}
+                            >
+                              ₹{preset.base.toLocaleString("en-IN")}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="name"
+                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                    >
+                      Full Name *
                     </label>
                     <input
                       id="name"
@@ -399,19 +487,20 @@ export default function PayOnlineClient() {
                       value={form.name}
                       onChange={handleInputChange}
                       placeholder="Rahul Verma"
-                      className={`w-full bg-gray-50 border rounded-sm px-3 py-2 text-xs text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all ${
-                        errors.name ? "border-red-500" : "border-gray-200"
+                      className={`w-full bg-[#F7F9FC] border rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1463B8] transition-all ${
+                        errors.name ? "border-red-500" : "border-[#CBD5E1]"
                       }`}
                     />
                     {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                   </div>
 
-                  {/* Contact Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {/* Email Address */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="email" className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                        Email Address
+                      <label
+                        htmlFor="email"
+                        className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      >
+                        Email Address *
                       </label>
                       <input
                         id="email"
@@ -420,17 +509,19 @@ export default function PayOnlineClient() {
                         value={form.email}
                         onChange={handleInputChange}
                         placeholder="rahul.verma@gmail.com"
-                        className={`w-full bg-gray-50 border rounded-sm px-3 py-2 text-xs text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all ${
-                          errors.email ? "border-red-500" : "border-gray-200"
+                        className={`w-full bg-[#F7F9FC] border rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1463B8] transition-all ${
+                          errors.email ? "border-red-500" : "border-[#CBD5E1]"
                         }`}
                       />
                       {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                     </div>
 
-                    {/* Phone Number */}
                     <div>
-                      <label htmlFor="phone" className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                        Phone Number
+                      <label
+                        htmlFor="phone"
+                        className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      >
+                        Phone Number *
                       </label>
                       <input
                         id="phone"
@@ -439,132 +530,166 @@ export default function PayOnlineClient() {
                         value={form.phone}
                         onChange={handleInputChange}
                         placeholder="9876543210"
-                        className={`w-full bg-gray-50 border rounded-sm px-3 py-2 text-xs text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all ${
-                          errors.phone ? "border-red-500" : "border-gray-200"
+                        className={`w-full bg-[#F7F9FC] border rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1463B8] transition-all ${
+                          errors.phone ? "border-red-500" : "border-[#CBD5E1]"
                         }`}
                       />
                       {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                     </div>
                   </div>
 
-                  {/* Purpose */}
-                  <div>
-                    <label htmlFor="purpose" className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Purpose of Payment
-                    </label>
-                    <div className="relative">
-                      <select
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="purpose"
+                        className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      >
+                        Purpose of Payment *
+                      </label>
+                      <input
                         id="purpose"
+                        type="text"
                         name="purpose"
                         value={form.purpose}
                         onChange={handleInputChange}
-                        className={`w-full appearance-none bg-gray-50 border rounded-sm pl-3 pr-8 py-2 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all cursor-pointer ${
-                          errors.purpose ? "border-red-500" : "border-gray-200"
-                        }`}
-                      >
-                        <option value="" disabled>-- Select Service --</option>
-                        <option value="SEO Services">SEO Services</option>
-                        <option value="Google Ads & PPC">Google Ads & PPC</option>
-                        <option value="UGC Video Services">UGC Video Services</option>
-                        <option value="Website Development">Website Development</option>
-                        <option value="Custom Digital Campaign">Custom Digital Campaign</option>
-                        <option value="Other / Invoice Payment">Other / Invoice Payment</option>
-                      </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
-                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                          <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                        </svg>
-                      </div>
-                    </div>
-                    {errors.purpose && <p className="text-red-500 text-xs mt-1">{errors.purpose}</p>}
-                  </div>
-
-                  {/* Amount */}
-                  <div>
-                    <label htmlFor="amount" className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Amount (INR)
-                    </label>
-                    <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs font-semibold">₹</span>
-                      <input
-                        id="amount"
-                        type="number"
-                        name="amount"
-                        value={form.amount}
-                        onChange={handleInputChange}
-                        placeholder="Enter amount"
-                        className={`w-full bg-gray-50 border rounded-sm pl-7 pr-3 py-2 text-xs text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all ${
-                          errors.amount ? "border-red-500" : "border-gray-200"
+                        placeholder="e.g. SEO Package (1-Year)"
+                        className={`w-full bg-[#F7F9FC] border rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1463B8] transition-all ${
+                          errors.purpose ? "border-red-500" : "border-[#CBD5E1]"
                         }`}
                       />
+                      {errors.purpose && (
+                        <p className="text-red-500 text-xs mt-1">{errors.purpose}</p>
+                      )}
                     </div>
-                    {errors.amount && <p className="text-red-500 text-xs mt-1">{errors.amount}</p>}
 
-                    {/* Quick Select Chips */}
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {[1000, 5000, 10000, 25000].map((val) => (
-                        <button
-                          key={val}
-                          type="button"
-                          onClick={() => handleAmountSelect(val.toString())}
-                          className={`text-[10px] font-bold px-2.5 py-1 rounded-sm border transition-all cursor-pointer ${
-                            form.amount === val.toString()
-                              ? "bg-blue-600 border-blue-600 text-white shadow-sm"
-                              : "bg-gray-50 border-gray-200 text-gray-500 hover:text-black hover:bg-gray-100"
+                    <div>
+                      <label
+                        htmlFor="baseAmount"
+                        className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      >
+                        Service Amount (INR) *
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] text-[14px] font-semibold">
+                          ₹
+                        </span>
+                        <input
+                          id="baseAmount"
+                          type="number"
+                          name="baseAmount"
+                          value={form.baseAmount}
+                          onChange={handleInputChange}
+                          placeholder="24000"
+                          className={`w-full bg-[#F7F9FC] border rounded-md pl-8 pr-3.5 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1463B8] transition-all tabular-nums ${
+                            errors.baseAmount ? "border-red-500" : "border-[#CBD5E1]"
                           }`}
-                        >
-                          ₹{val.toLocaleString("en-IN")}
-                        </button>
-                      ))}
+                        />
+                      </div>
+                      {errors.baseAmount && (
+                        <p className="text-red-500 text-xs mt-1">{errors.baseAmount}</p>
+                      )}
                     </div>
                   </div>
 
-                  {/* CTA Button */}
+                  {/* GST Calculation Summary Box */}
+                  <div className="rounded-lg bg-[#FDF8F2] border border-[#E2E8F0] p-4 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <label className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#0A2E4D] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={includeGst}
+                          onChange={(e) => setIncludeGst(e.target.checked)}
+                          className="w-4 h-4 accent-[#F16336] rounded cursor-pointer"
+                        />
+                        Add 18% GST (Standard Tax)
+                      </label>
+                      <span className="text-[12px] text-[#64748B]">
+                        {includeGst ? "GST charged extra at 18%" : "Custom GST-inclusive total"}
+                      </span>
+                    </div>
+
+                    <div className="pt-2 border-t border-[#E2E8F0] space-y-1.5 text-[13.5px]">
+                      <div className="flex justify-between text-[#475569]">
+                        <span>Base Service Price</span>
+                        <span className="font-semibold text-[#0A2E4D] tabular-nums">
+                          ₹{numericBase.toLocaleString("en-IN")}
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-[#475569]">
+                        <span>GST @ 18%</span>
+                        <span className="font-semibold text-[#0A2E4D] tabular-nums">
+                          ₹{gstAmount.toLocaleString("en-IN")}
+                        </span>
+                      </div>
+                      <div className="flex justify-between pt-2 border-t border-[#E2E8F0] text-[15px] font-extrabold text-[#0A2E4D]">
+                        <span>Total Payable via Razorpay</span>
+                        <span className="text-[#F16336] tabular-nums">
+                          ₹{totalPayable.toLocaleString("en-IN")}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-sm transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-3"
+                    className="w-full bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3.5 px-6 rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-[14.5px]"
                   >
                     {loading ? (
                       <>
-                        <FaSpinner className="animate-spin text-sm" /> Initiating Gateway...
+                        <FaSpinner className="animate-spin text-sm" /> Initiating Razorpay...
                       </>
                     ) : (
                       <>
-                        <FaCreditCard size={12} /> Pay Now
+                        <FaCreditCard size={13} />
+                        {totalPayable > 0
+                          ? `Pay ₹${totalPayable.toLocaleString("en-IN")} Now`
+                          : "Proceed to Pay"}
                       </>
                     )}
                   </button>
                 </form>
               </div>
 
-              {/* Security Badges */}
-              <div className="pt-4 mt-4 border-t border-gray-100 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] text-gray-400 sm:text-xs">
+              <div className="pt-5 mt-6 border-t border-[#E2E8F0] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] text-[#64748B]">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <FaShieldAlt className="text-emerald-500" /> SSL Encrypted
+                  <FaShieldAlt className="text-emerald-600" /> SSL Encrypted
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <FaLock className="text-emerald-500" /> PCI-DSS Compliant
+                  <FaLock className="text-emerald-600" /> PCI-DSS Compliant
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <FaCheckCircle className="text-emerald-500" /> 100% Secure
+                  <FaCheckCircle className="text-emerald-600" /> Verified Razorpay Checkout
                 </span>
               </div>
             </div>
 
-            {/* Right Column: Illustration Banner */}
-            <div className="hidden lg:flex flex-col items-center justify-center bg-white border border-gray-200 shadow-lg rounded-sm p-6 text-center h-full">
-              <img
-                src="/secure_payment_illustration.png"
-                alt="Secure Payments"
-                className="w-full max-w-sm h-auto object-contain rounded-sm mb-4"
-              />
-              <p className="text-xs font-bold text-gray-700 uppercase tracking-widest">SSL Encrypted Payment Gateway</p>
-              <p className="text-[11px] text-gray-500 mt-2.5 leading-relaxed max-w-xs">
-                Your transaction is protected using 256-bit bank-grade encryption for direct settlement of campaign milestones.
+            {/* Right Deep Navy Security Panel */}
+            <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center bg-[#0A2E4D] text-white rounded-lg p-8 text-center shadow-[0_18px_44px_rgba(6,26,44,0.2)]">
+              <div className="bg-white rounded-lg p-5 mb-6 w-full max-w-xs">
+                <img
+                  src="/secure_payment_illustration.png"
+                  alt="Secure Payments"
+                  className="w-full h-auto object-contain rounded"
+                />
+              </div>
+              <h2 className="text-xl font-bold text-white mb-2">
+                256-Bit Encrypted Razorpay Checkout
+              </h2>
+              <p className="text-[14px] text-[#CBD5E1] leading-relaxed max-w-xs mb-6">
+                Pay securely via UPI, Credit/Debit Cards, or Net Banking. Instant digital receipt with itemized 18% GST breakdown generated on completion.
               </p>
+              <div className="w-full max-w-xs border-t border-white/15 pt-5 text-left space-y-2 text-[13px] text-[#CBD5E1]">
+                <div className="flex justify-between">
+                  <span>SEO Package (1-Year)</span>
+                  <span className="font-semibold text-white tabular-nums">₹28,320 incl. GST</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>SEO + Website Package</span>
+                  <span className="font-semibold text-white tabular-nums">₹33,040 incl. GST</span>
+                </div>
+              </div>
             </div>
-
           </div>
         )}
       </div>

@@ -1,17 +1,24 @@
+import { Suspense } from "react";
 import PayOnlineClient from "./PayOnlineClient";
 
 export const metadata = {
   title: "Secure Online Payment Gateway - San Innovation",
   description:
-    "Make safe, secure online payments for SEO, PPC, Google Ads, UGC video creation, and custom website development services with San Innovation. SSL-encrypted and PCI-DSS compliant.",
+    "Make safe, secure online payments for SEO Package, SEO + Website, Google Ads, UGC Video, and Website Development services with 18% GST billing via Razorpay.",
 };
 
 export default function PayOnlinePage() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center bg-[#fafafa] text-gray-900 relative overflow-hidden py-8">
-      <div className="w-full relative z-10">
+    <div className="min-h-[82vh] bg-[#F7F9FC] text-[#0F172A] py-10 sm:py-14">
+      <Suspense
+        fallback={
+          <div className="max-w-6xl mx-auto px-4 py-12 text-center text-sm text-[#64748B]">
+            Loading secure payment checkout...
+          </div>
+        }
+      >
         <PayOnlineClient />
-      </div>
+      </Suspense>
     </div>
   );
 }

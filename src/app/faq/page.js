@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Script from "next/script";
-import { FaChevronDown, FaChevronUp, FaQuestionCircle } from "react-icons/fa";
+import { FaPlus, FaMinus, FaSearch, FaArrowRight, FaPhone } from "react-icons/fa";
 
 const faqs = [
   {
@@ -39,7 +40,7 @@ const faqs = [
   },
   {
     q: "What is UGC Video Service?",
-    a: "User-Generated Content (UGC) videos are highly engaging, authentic video reviews/ads created by real users to showcase your brand on Instagram Reels, TikTok, and YouTube.",
+    a: "User-Generated Content (UGC) videos are highly engaging, authentic video reviews and ads created by real users to showcase your brand on Instagram Reels and YouTube.",
   },
   {
     q: "Do you build responsive websites?",
@@ -98,11 +99,14 @@ const faqSchema = {
 };
 
 export default function FaqPage() {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
+  const [query, setQuery] = useState("");
 
-  const toggleFaq = (idx) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
+  const filteredFaqs = faqs.filter(
+    (item) =>
+      item.q.toLowerCase().includes(query.toLowerCase()) ||
+      item.a.toLowerCase().includes(query.toLowerCase())
+  );
 
   return (
     <>
@@ -110,72 +114,103 @@ export default function FaqPage() {
         {JSON.stringify(faqSchema)}
       </Script>
 
-      <div className="w-full bg-[#fafafa] min-h-[85vh] px-4 sm:px-6 lg:px-8 py-12">
-        <div className="max-w-4xl mx-auto space-y-6">
-
-          {/* ── Header ── */}
-          <div className="pb-4 border-b border-gray-200 text-center">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-bold">
-              FAQs <span className="text-gray-500 font-medium text-sm sm:text-base ml-1.5">(Frequently asked questions)</span>
+      <div className="w-full bg-white">
+        {/* 1. HEADER + SEARCH (#FFFFFF) */}
+        <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+          <div className="max-w-3xl mx-auto text-center space-y-5">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight">
+              Frequently Asked Questions
             </h1>
+            <p className="text-[16px] text-[#475569] leading-relaxed">
+              Everything you need to know about our SEO, Google Ads, UGC video, billing, and campaign timelines.
+            </p>
+            <div className="relative max-w-md mx-auto pt-2">
+              <FaSearch
+                size={13}
+                className="absolute left-4 top-1/2 translate-y-[-2px] text-[#64748B]"
+              />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setOpenIndex(0);
+                }}
+                placeholder="Search questions (e.g. SEO, Razorpay, lock-in)..."
+                className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md pl-10 pr-4 py-3 text-[14px] text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1463B8]"
+              />
+            </div>
           </div>
+        </section>
 
-          {/* ── FAQ Accordions (Compact closed by default) ── */}
-          <div className="space-y-2.5">
-            {faqs.map((faq, idx) => {
-              const isOpen = openIndex === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-sm border border-gray-200 bg-white overflow-hidden shadow-sm transition-all duration-200"
-                >
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full flex items-center justify-between text-left p-4 sm:p-5 hover:bg-gray-50/50 transition-colors focus:outline-none cursor-pointer"
-                  >
-                    <div className="flex gap-3.5 items-center pr-4">
-                      <div className="w-6 h-6 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 shadow-sm">
-                        <FaQuestionCircle size={11} className="text-blue-600" />
+        {/* 2. DEEP NAVY ACCORDION PANEL (#F7F9FC backdrop + #0A2E4D panel) */}
+        <section className="w-full bg-[#F7F9FC] py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+          <div className="max-w-4xl mx-auto bg-[#0A2E4D] rounded-lg p-6 sm:p-10 shadow-[0_18px_44px_rgba(6,26,44,0.18)]">
+            {filteredFaqs.length === 0 ? (
+              <div className="text-center py-10 text-[#CBD5E1] text-[15px]">
+                No questions matched &ldquo;{query}&rdquo;. Try clearing your search or contact us directly.
+              </div>
+            ) : (
+              <div className="divide-y divide-white/12">
+                {filteredFaqs.map((faq, idx) => {
+                  const isOpen = openIndex === idx;
+                  return (
+                    <div key={faq.q} className="py-4 first:pt-1 last:pb-1">
+                      <button
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer focus:outline-none"
+                      >
+                        <span className="text-[15.5px] font-semibold text-white leading-snug">
+                          {faq.q}
+                        </span>
+                        <span className="w-7 h-7 rounded bg-white/10 text-white flex items-center justify-center shrink-0">
+                          {isOpen ? <FaMinus size={11} /> : <FaPlus size={11} />}
+                        </span>
+                      </button>
+                      <div
+                        className={`overflow-hidden transition-all duration-300 ${
+                          isOpen ? "max-h-56 pt-3 opacity-100" : "max-h-0 opacity-0"
+                        }`}
+                      >
+                        <p className="text-[14px] text-[#CBD5E1] leading-relaxed pr-6">
+                          {faq.a}
+                        </p>
                       </div>
-                      <span className="text-xs sm:text-[13px] font-bold text-gray-900 leading-snug">
-                        {faq.q}
-                      </span>
                     </div>
-                    <span className="text-gray-400 shrink-0">
-                      {isOpen ? <FaChevronUp size={11} /> : <FaChevronDown size={11} />}
-                    </span>
-                  </button>
-
-                  {/* Expandable Panel */}
-                  <div
-                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "max-h-52 border-t border-gray-100" : "max-h-0"
-                    }`}
-                  >
-                    <div className="p-4 sm:p-5 bg-gray-50/50 text-[11px] sm:text-xs leading-relaxed text-gray-600">
-                      {faq.a}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            )}
           </div>
+        </section>
 
-          {/* ── Still have questions ── */}
-          <div className="rounded-sm border border-gray-200 bg-white p-6 text-center shadow-lg">
-            <h2 className="text-sm sm:text-[15px] font-bold text-gray-900 mb-1.5 font-bold">Still have questions?</h2>
-            <p className="text-xs text-gray-500 mb-4 max-w-md mx-auto">Our team is happy to answer any questions about our services and approach.</p>
-            <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <a href="mailto:info@saninnovation.in" className="inline-flex items-center justify-center gap-2 rounded-sm bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:shadow-md cursor-pointer">
-                Email Us
-              </a>
-              <a href="tel:9470352144" className="inline-flex items-center justify-center gap-2 rounded-sm border border-gray-200 bg-white hover:bg-gray-50 px-5 py-2.5 text-xs font-bold text-gray-700 shadow-sm transition cursor-pointer">
-                Call us at 9470352144
+        {/* 3. STILL HAVE QUESTIONS (#FFFFFF) */}
+        <section className="w-full bg-white py-16 px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-xl mx-auto space-y-4">
+            <h2 className="text-2xl font-extrabold text-[#0A2E4D]">
+              Still Have Questions?
+            </h2>
+            <p className="text-[14.5px] text-[#475569] leading-relaxed">
+              Our Ranchi team is happy to walk through your exact requirements over email or a quick phone call.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-6 py-3 text-[14px] font-semibold text-white transition-colors"
+              >
+                Ask Our Team <FaArrowRight size={11} />
+              </Link>
+              <a
+                href="tel:9470352144"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3 text-[14px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
+              >
+                <FaPhone size={12} className="text-[#1463B8]" /> Call 9470352144
               </a>
             </div>
           </div>
-
-        </div>
+        </section>
       </div>
     </>
   );

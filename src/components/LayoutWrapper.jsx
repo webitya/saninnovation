@@ -7,7 +7,6 @@ import StickyContact from "@/components/StickyContact";
 
 export default function LayoutWrapper({ children }) {
   const pathname = usePathname();
-  // Exclude navbar/footer on any path starting with /admin (e.g. /admin, /admin-login)
   const isAdminRoute = pathname?.startsWith("/admin") || pathname?.startsWith("/admin-login");
 
   if (isAdminRoute) {
@@ -17,7 +16,7 @@ export default function LayoutWrapper({ children }) {
   return (
     <>
       <Navbar />
-      <main className="grow pt-16">{children}</main>
+      <main className="grow pt-[72px]">{children}</main>
       <Footer />
       <StickyContact />
     </>

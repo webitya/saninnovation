@@ -1,108 +1,152 @@
 export const metadata = {
-  title: "Expert SEO Services in Ranchi: Technical, On-Page & Off-Page",
+  title: "AEO + GEO + SEO + Google Maps & Website Packages | San Innovation",
   description:
-    "Comprehensive SEO Services in Ranchi. Earn your spot at the top of Google SERPs with our Technical, On-Page, and Off-Page expertise.",
+    "Complete 1-Year SEO Package (₹24,000 + 18% GST) and SEO + Informative Website Package (₹28,000 + 18% GST) with Google Maps Ranking and AI-Powered Google Review QR.",
 };
 
 import Link from "next/link";
 import {
-  FaSearch,
   FaArrowRight,
   FaCheckCircle,
   FaLink,
   FaCode,
   FaPhone,
+  FaCreditCard,
+  FaMapMarkerAlt,
+  FaQrcode,
 } from "react-icons/fa";
 import { MdAutoGraph } from "react-icons/md";
 
-const plans = [
+const annualPackages = [
+  {
+    name: "SEO Package",
+    subtitle: "Complete 1-Year Service Package",
+    basePrice: 24000,
+    gstAmount: 4320,
+    totalPrice: 28320,
+    recommended: false,
+    purposeParam: "SEO Package (1-Year)",
+    features: [
+      "SEO Optimization",
+      "GEO Optimization",
+      "On-Page SEO",
+      "Off-Page SEO",
+      "Google Maps Ranking",
+      "Google Map Post",
+      "5–15 Keywords",
+      "AEO Optimization",
+      "Keyword Research",
+      "Technical SEO",
+      "Google Business Profile",
+      "AI Search Optimization",
+      "1000+ Backlinks",
+      "AI-Powered Google Review QR",
+    ],
+  },
+  {
+    name: "SEO + Website",
+    subtitle: "Package + Informative Website",
+    basePrice: 28000,
+    gstAmount: 5040,
+    totalPrice: 33040,
+    recommended: true,
+    purposeParam: "SEO + Website Package",
+    features: [
+      "Everything in the SEO Package",
+      "Google Maps ranking included",
+      "AI-Powered Google Review QR included",
+      "Informative business website",
+      "Mobile-friendly, fast-loading design",
+      "SEO-ready page structure",
+      "Clear service and contact pages",
+      "Built to work with your ongoing SEO",
+    ],
+  },
+];
+
+const monthlyPlans = [
   {
     name: "Starter",
-    price: "₹8,000",
-    badge: null,
-    ideal: "Ideal for startups & small businesses",
+    basePrice: 8000,
+    gstAmount: 1440,
+    totalPrice: 9440,
+    ideal: "Ideal for startups & local businesses",
     features: [
       "2 SEO-Optimised Blogs",
       "300 High-Quality Backlinks",
-      "15,000 Words of Content",
-      "Google Business Profile (GBP) Setup",
+      "Google Business Profile Setup",
       "Monthly Performance Report",
-      "Basic Keyword Research",
-      "On-Page Optimisation",
+      "Basic Keyword Research & On-Page SEO",
     ],
   },
   {
     name: "Growth",
-    price: "₹15,000",
-    badge: "Most Popular",
-    ideal: "Perfect for growing businesses",
+    basePrice: 15000,
+    gstAmount: 2700,
+    totalPrice: 17700,
+    ideal: "For growing brands scaling search",
     features: [
       "4 SEO-Optimised Blogs",
       "400 Premium Backlinks",
       "20+ Target Keywords",
-      "Google Business Profile (GBP) Optimisation",
-      "Competitor Analysis",
-      "Technical SEO Audit",
-      "Bi-Weekly Progress Reports",
-      "Local Citation Building",
+      "GBP Optimisation & Local Citations",
+      "Technical SEO Audit & Bi-Weekly Reports",
     ],
   },
   {
     name: "Pro",
-    price: "₹20,000",
-    badge: null,
+    basePrice: 20000,
+    gstAmount: 3600,
+    totalPrice: 23600,
     ideal: "For established businesses scaling fast",
     features: [
       "8 SEO-Optimised Blogs",
       "500 Authority Backlinks",
-      "30+ Target Keywords",
-      "Google Business Profile (GBP) Management",
-      "Advanced Technical SEO",
-      "Schema Markup Implementation",
-      "Weekly Reporting & Calls",
-      "Social Media Signals",
-      "Content Strategy Planning",
+      "30+ Target Keywords & Schema Markup",
+      "GBP Management & Google Map Posts",
+      "Weekly Reporting & Strategy Calls",
     ],
   },
   {
     name: "Enterprise",
-    price: "₹30,000",
-    badge: "Best Value",
-    ideal: "For large businesses & enterprises",
+    basePrice: 30000,
+    gstAmount: 5400,
+    totalPrice: 35400,
+    ideal: "For multi-location & enterprise brands",
     features: [
       "10 SEO-Optimised Blogs",
-      "700 Premium Backlinks",
-      "40+ Target Keywords",
-      "Google Business Profile (GBP) Full Management",
-      "Complete Technical SEO",
-      "Advanced Schema & Structured Data",
+      "700 Premium Backlinks & PR",
+      "40+ Target Keywords & Full AEO/GEO",
       "Dedicated Account Manager",
-      "Weekly Strategy Calls",
-      "Press Release Distribution",
-      "Competitor Tracking Dashboard",
-      "Priority Support",
+      "Competitor Tracking & Priority Support",
     ],
   },
 ];
 
 const pillars = [
   {
-    num: "1",
+    num: "01",
     icon: FaCode,
-    title: "Technical SEO Excellence",
-    desc: "We focus on Core Web Vitals, targeting an LCP under 2.5s and absolute CLS Stability. By implementing Advanced Schema and ensuring a robust Mobile-First architecture, we ensure your website's engine is flawless.",
+    title: "Technical SEO & AEO Foundation",
+    desc: "Core Web Vitals under 2.5s LCP, clean semantic structure, and Answer Engine Optimization (AEO) built for Google SERPs and featured answers.",
   },
   {
-    num: "2",
+    num: "02",
     icon: MdAutoGraph,
-    title: "Content & Entity Optimization",
-    desc: "We discuss and implement Topical Authority (not just keywords), optimizing for Conversational Search. By linking content meticulously, we build strong business Entities that Google trusts, cementing your EEAT profile.",
+    title: "GEO & AI Search Visibility",
+    desc: "Generative Engine Optimization (GEO), entity signals, and structured authority content so ChatGPT and Google AI Overviews cite your business.",
   },
   {
-    num: "3",
+    num: "03",
+    icon: FaMapMarkerAlt,
+    title: "Google Maps & AI Review QR",
+    desc: "Google Business Profile optimization, regular Map Posts, and an AI-Powered Google Review QR standee/system to earn authentic customer reviews faster.",
+  },
+  {
+    num: "04",
     icon: FaLink,
-    title: "Off-Page Authority & Trust",
-    desc: "We execute high-impact, ethical link building strategies. Our focus is squarely on generating local citations and engaging in digital PR to maximize Authority specifically within the Jharkhand region.",
+    title: "Off-Page Authority & 1000+ Backlinks",
+    desc: "High-trust local citations, clean contextual backlinks, and regional authority signals that sustain rankings across Jharkhand and India.",
   },
 ];
 
@@ -114,116 +158,312 @@ const stats = [
 
 export default function SeoServices() {
   return (
-    <div className="w-full bg-[#fafafa] min-h-[80vh] px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="w-full bg-white">
+      {/* 1. HERO (#FFFFFF) */}
+      <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.1] max-w-4xl">
+            AEO + GEO + SEO, Google Maps &amp;{" "}
+            <span className="text-[#1463B8]">AI Review QR Solutions</span>
+          </h1>
+          <p className="text-[16px] sm:text-[17px] text-[#475569] leading-[1.65] mt-5 max-w-2xl">
+            Complete search dominance across Google SERPs, Google Maps, and AI search engines—with transparent 1-Year packages and 18% GST invoicing.
+          </p>
 
-        {/* ── HERO ── */}
-        <section className="rounded-sm border border-gray-200 bg-white p-6 md:p-10 relative overflow-hidden shadow-md">
-          <div className="relative z-10 max-w-3xl">
-            <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight text-gray-900">
-              Comprehensive SEO Services in Ranchi:{" "}
-              <span className="text-blue-600">Earning Your Spot at the Top of Google SERPs</span>
-            </h1>
-            <p className="text-[13px] text-gray-600 leading-relaxed mb-8">
-              Modern SEO is a multi-faceted discipline that combines technical excellence, user experience (UX), and high-EEAT content to secure sustainable organic growth in the age of AI search engines.
-            </p>
-            <div className="flex flex-wrap gap-6">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <div className="text-xl font-black text-gray-900">{s.value}</div>
-                  <div className="text-[11px] text-gray-500 font-medium">{s.label}</div>
+          <div className="flex flex-wrap gap-10 pt-8 mt-8 border-t border-[#E2E8F0]">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tabular-nums">
+                  {s.value}
                 </div>
-              ))}
-            </div>
+                <div className="text-[13px] text-[#64748B] font-medium mt-1">{s.label}</div>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── 3 PILLARS ── */}
-        <section className="space-y-4">
-          <h2 className="text-xl md:text-2xl font-bold text-gray-900">
-            Our SEO <span className="text-blue-600">3 Pillars</span>
-          </h2>
-          <div className="grid gap-4 md:grid-cols-3">
+      {/* 2. YOUR INVESTMENT — FLAGSHIP 1-YEAR PACKAGES (#0A2E4D Deep Navy) */}
+      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Your Investment
+            </h2>
+            <p className="text-[#CBD5E1] text-[15.5px] mt-3 max-w-xl mx-auto">
+              Simple, transparent pricing. GST charged extra at 18%.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            {annualPackages.map((pkg) => (
+              <div
+                key={pkg.name}
+                className={`rounded-lg p-7 sm:p-9 flex flex-col justify-between ${
+                  pkg.recommended
+                    ? "bg-[#0E4D82] text-white border border-white/25 shadow-[0_20px_48px_rgba(6,26,44,0.35)]"
+                    : "bg-white text-[#0F172A] shadow-[0_16px_40px_rgba(6,26,44,0.28)]"
+                }`}
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-2 mb-1">
+                    <h3
+                      className={`text-2xl font-extrabold ${
+                        pkg.recommended ? "text-white" : "text-[#0A2E4D]"
+                      }`}
+                    >
+                      {pkg.name}
+                    </h3>
+                    {pkg.recommended && (
+                      <span className="text-[12.5px] font-bold text-[#F16336]">Best Value</span>
+                    )}
+                  </div>
+                  <p
+                    className={`text-[13.5px] mb-6 ${
+                      pkg.recommended ? "text-[#CBD5E1]" : "text-[#64748B]"
+                    }`}
+                  >
+                    {pkg.subtitle}
+                  </p>
+
+                  {/* Pricing with explicit 18% GST */}
+                  <div className="mb-6">
+                    <div className="flex items-baseline gap-2">
+                      <span
+                        className={`text-4xl font-extrabold tabular-nums ${
+                          pkg.recommended ? "text-white" : "text-[#0A2E4D]"
+                        }`}
+                      >
+                        ₹{pkg.basePrice.toLocaleString("en-IN")}
+                      </span>
+                      <span
+                        className={`text-[14px] font-bold ${
+                          pkg.recommended ? "text-[#F16336]" : "text-[#1463B8]"
+                        }`}
+                      >
+                        + 18% GST
+                      </span>
+                    </div>
+                    <div
+                      className={`text-[13.5px] mt-1.5 font-medium tabular-nums ${
+                        pkg.recommended ? "text-[#CBD5E1]" : "text-[#475569]"
+                      }`}
+                    >
+                      GST @18%: ₹{pkg.gstAmount.toLocaleString("en-IN")} &nbsp;|&nbsp;{" "}
+                      <strong className={pkg.recommended ? "text-white" : "text-[#0A2E4D]"}>
+                        Total: ₹{pkg.totalPrice.toLocaleString("en-IN")}
+                      </strong>
+                    </div>
+                  </div>
+
+                  <div
+                    className={`h-px mb-6 ${
+                      pkg.recommended ? "bg-white/15" : "bg-[#E2E8F0]"
+                    }`}
+                  />
+
+                  <ul
+                    className={`grid grid-cols-1 ${
+                      pkg.features.length > 10 ? "sm:grid-cols-2" : ""
+                    } gap-x-4 gap-y-3 mb-8`}
+                  >
+                    {pkg.features.map((f) => (
+                      <li
+                        key={f}
+                        className={`flex items-start gap-2.5 text-[14px] leading-snug ${
+                          pkg.recommended ? "text-[#E2E8F0]" : "text-[#334155]"
+                        }`}
+                      >
+                        <FaCheckCircle
+                          size={13}
+                          className={`mt-1 shrink-0 ${
+                            pkg.recommended ? "text-[#F16336]" : "text-[#1463B8]"
+                          }`}
+                        />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-3 pt-2">
+                  <Link
+                    href={`/pay-online?purpose=${encodeURIComponent(
+                      pkg.purposeParam
+                    )}&base=${pkg.basePrice}`}
+                    className="flex items-center justify-center gap-2 w-full bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3.5 px-6 rounded-md text-[14.5px] transition-colors"
+                  >
+                    <FaCreditCard size={13} />
+                    Pay ₹{pkg.totalPrice.toLocaleString("en-IN")} (Incl. 18% GST)
+                  </Link>
+                  <Link
+                    href="/contact-us"
+                    className={`block w-full text-center py-2.5 rounded-md text-[13.5px] font-semibold border transition-colors ${
+                      pkg.recommended
+                        ? "border-white/25 text-white hover:bg-white/10"
+                        : "border-[#CBD5E1] text-[#0A2E4D] hover:bg-[#F7F9FC]"
+                    }`}
+                  >
+                    Discuss Requirements First
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. FOUR CORE PILLARS (#FFFFFF) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              What Powers Your 1-Year Growth Engine
+            </h2>
+            <p className="text-[#475569] text-[15px] mt-3 max-w-2xl mx-auto">
+              Four connected systems working together—technical SEO, AI answer visibility, Google Maps trust, and review automation.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((p) => {
               const Icon = p.icon;
               return (
-                <div key={p.num} className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center shadow-sm">
-                      <Icon size={16} className="text-blue-600" />
+                <div
+                  key={p.num}
+                  className="bg-[#F7F9FC] border border-[#E2E8F0] rounded-lg p-7"
+                >
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-11 h-11 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center">
+                      <Icon size={18} />
                     </div>
-                    <span className="text-3xl font-black text-gray-200 leading-none">{p.num}</span>
+                    <span className="text-2xl font-extrabold text-[#CBD5E1] tabular-nums">
+                      {p.num}
+                    </span>
                   </div>
-                  <h3 className="text-[14px] font-bold text-gray-900 mb-2">Pillar {p.num}: {p.title}</h3>
-                  <p className="text-[12px] text-gray-500 leading-relaxed">{p.desc}</p>
+                  <h3 className="text-[16.5px] font-bold text-[#0A2E4D] mb-2">{p.title}</h3>
+                  <p className="text-[14px] text-[#475569] leading-relaxed">{p.desc}</p>
                 </div>
               );
             })}
           </div>
-        </section>
 
-        {/* ── PRICING ── */}
-        <section className="space-y-6">
-          <div className="text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 font-bold">SEO Pricing Plans</h2>
-            <p className="text-[13px] text-gray-500 mt-2 max-w-xl mx-auto">Transparent, performance-driven pricing. All packages include Google Business Profile (GBP) optimisation.</p>
+          {/* Review QR Callout */}
+          <div className="mt-10 rounded-lg bg-[#FDF8F2] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-lg bg-white border border-[#E2E8F0] text-[#F16336] flex items-center justify-center shrink-0">
+                <FaQrcode size={20} />
+              </div>
+              <div>
+                <h3 className="text-[17px] font-bold text-[#0A2E4D]">
+                  Included: AI-Powered Google Review QR System
+                </h3>
+                <p className="text-[14px] text-[#475569] mt-1 max-w-2xl leading-relaxed">
+                  Print-ready QR counter card/standee for your business. Customers scan, select natural feedback wording tailored to your services, and post genuine reviews directly to your Google Maps profile.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1463B8] hover:text-[#0A2E4D] shrink-0"
+            >
+              See Review QR Demo <FaArrowRight size={11} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. MONTHLY RETAINER OPTIONS (#F7F9FC) */}
+      <section className="w-full bg-[#F7F9FC] py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
+              Monthly SEO Retainer Plans
+            </h2>
+            <p className="text-[#475569] text-[15px] mt-2.5 max-w-xl mx-auto">
+              Prefer month-to-month billing? All monthly plans include 18% GST billing and direct Razorpay payment.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            {plans.map((plan) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+            {monthlyPlans.map((plan) => (
               <div
                 key={plan.name}
-                className={`relative rounded-sm bg-white p-6 shadow-sm border ${
-                  plan.badge ? "border-blue-600/50" : "border-gray-200"
-                }`}
+                className="bg-white border border-[#E2E8F0] rounded-lg p-6 flex flex-col justify-between shadow-xs"
               >
-                {plan.badge && (
-                  <div className="absolute right-4 top-4 rounded-sm bg-blue-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
-                    {plan.badge}
+                <div>
+                  <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-1">{plan.name}</h3>
+                  <p className="text-[13px] text-[#64748B] mb-4">{plan.ideal}</p>
+
+                  <div className="mb-4">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-2xl font-extrabold text-[#0A2E4D] tabular-nums">
+                        ₹{plan.basePrice.toLocaleString("en-IN")}
+                      </span>
+                      <span className="text-[12.5px] font-semibold text-[#1463B8]">
+                        + 18% GST / mo
+                      </span>
+                    </div>
+                    <div className="text-[12.5px] text-[#475569] mt-1 tabular-nums">
+                      GST: ₹{plan.gstAmount.toLocaleString("en-IN")} · Total: ₹
+                      {plan.totalPrice.toLocaleString("en-IN")}/mo
+                    </div>
                   </div>
-                )}
-                <h3 className="text-[15px] font-bold text-gray-900 mb-1">{plan.name}</h3>
-                <p className="text-[11px] text-gray-400 mb-4">{plan.ideal}</p>
-                <div className="flex items-end gap-1 mb-4">
-                  <span className="text-2xl font-extrabold text-gray-900">{plan.price}</span>
-                  <span className="text-[12px] text-gray-500 mb-0.5">/ month</span>
+
+                  <div className="h-px bg-[#E2E8F0] mb-4" />
+
+                  <ul className="space-y-2.5 mb-6">
+                    {plan.features.map((f) => (
+                      <li
+                        key={f}
+                        className="flex items-start gap-2 text-[13px] text-[#475569] leading-snug"
+                      >
+                        <FaCheckCircle size={11} className="text-[#1463B8] mt-1 shrink-0" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="h-px bg-gray-100 mb-4" />
-                <ul className="space-y-2.5 mb-6">
-                  {plan.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[12px] text-gray-600">
-                      <FaCheckCircle size={11} className="text-blue-600 mt-0.5 shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
+
                 <Link
-                  href="/contact-us"
-                  className="block w-full text-center py-2.5 rounded-sm text-[12px] font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition"
+                  href={`/pay-online?purpose=${encodeURIComponent(
+                    `SEO Monthly (${plan.name})`
+                  )}&base=${plan.basePrice}`}
+                  className="block w-full text-center py-2.5 rounded-md text-[13.5px] font-semibold bg-[#0A2E4D] hover:bg-[#1463B8] text-white transition-colors"
                 >
-                  Get Started
+                  Pay ₹{plan.totalPrice.toLocaleString("en-IN")} (Incl. GST)
                 </Link>
               </div>
             ))}
           </div>
-          <p className="text-center text-[11px] text-gray-500 mt-4">* All prices are in Indian Rupees (INR). GST extra as applicable.</p>
-        </section>
+        </div>
+      </section>
 
-        {/* ── CTA ── */}
-        <section className="rounded-sm border border-gray-200 bg-white p-8 text-center shadow-lg">
-          <h2 className="text-xl md:text-2xl font-bold mb-3 text-gray-900">Ready to Dominate Search?</h2>
-          <p className="text-[13px] text-gray-600 mb-6 leading-relaxed">Book a free SEO consultation and get a custom audit report for your website.</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link href="/contact-us" className="inline-flex items-center justify-center gap-2 rounded-sm bg-blue-600 hover:bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:shadow-md">
-              Book Free Consultation <FaArrowRight size={11} />
+      {/* 5. CTA (#FFFFFF) */}
+      <section className="w-full bg-white py-16 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-2xl mx-auto space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
+            Not Sure Which Package Suits Your Business?
+          </h2>
+          <p className="text-[#475569] text-[15px] leading-relaxed">
+            Talk with our Ranchi team for a clear audit and honest recommendation—no pressure or hidden charges.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors"
+            >
+              Book Free Consultation <FaArrowRight size={12} />
             </Link>
-            <a href="tel:9470352144" className="inline-flex items-center justify-center gap-2 rounded-sm border border-gray-200 bg-white hover:bg-gray-50 px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition">
-              Call 9470352144
+            <a
+              href="tel:9470352144"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3.5 text-[14.5px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
+            >
+              <FaPhone size={12} className="text-[#1463B8]" /> Call 9470352144
             </a>
           </div>
-        </section>
-
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

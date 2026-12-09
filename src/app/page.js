@@ -1,156 +1,250 @@
 import Link from "next/link";
 import Script from "next/script";
+import clientPromise from "@/lib/mongodb";
 import {
-  FaGoogle,
-  FaFacebook,
-  FaChartLine,
-  FaRocket,
   FaSearch,
   FaBullseye,
   FaVideo,
-  FaCheckCircle,
+  FaGlobe,
+  FaShareAlt,
+  FaBrain,
   FaArrowRight,
   FaPhone,
-  FaStar,
-  FaUsers,
-  FaTrophy,
+  FaGoogle,
+  FaFacebook,
   FaShieldAlt,
-  FaBrain,
-  FaLightbulb,
-  FaHandshake,
-  FaChartBar,
-  FaGlobe,
-  FaMobileAlt,
+  FaChartLine,
+  FaUsers,
   FaRegClock,
+  FaStar,
   FaMapMarkerAlt,
+  FaHandshake,
+  FaFileInvoiceDollar,
+  FaBolt,
+  FaLaptopCode,
+  FaCheckCircle,
+  FaStethoscope,
+  FaGraduationCap,
+  FaBuilding,
+  FaStore,
+  FaUtensils,
+  FaShoppingBag,
+  FaIndustry,
+  FaCar,
+  FaBalanceScale,
+  FaTools,
+  FaHeartbeat,
+  FaRocket,
+  FaBookOpen,
 } from "react-icons/fa";
+import { MdOutlineVerified, MdTrendingUp, MdAutoGraph } from "react-icons/md";
 import {
-  MdOutlineVerified,
-  MdAutoGraph,
-  MdTrendingUp,
-} from "react-icons/md";
-import { BiTargetLock } from "react-icons/bi";
-import { HiLightningBolt, HiSparkles } from "react-icons/hi";
+  TestimonialsSection,
+  SplitFaqSection,
+  HomeConsultationForm,
+} from "@/components/HomeInteractiveSections";
 
-const services = [
+const coreServices = [
   {
     icon: FaSearch,
-    title: "SEO Services",
-    desc: "Dominate Google SERPs with technical SEO, on-page optimization, and authoritative link building tailored for the Jharkhand market.",
+    title: "SEO, AEO & Google Maps",
+    desc: "1-Year SEO + GEO + AEO, Google Maps Ranking, 1000+ Backlinks, and AI-Powered Google Review QR from ₹24,000 + 18% GST.",
     href: "/services/seo-services",
   },
   {
     icon: FaBullseye,
     title: "Google Ads & PPC",
-    desc: "Precision-targeted paid campaigns with maximum ROI. Every rupee works harder with our data-backed bidding strategies.",
+    desc: "Precision-targeted search, display, and remarketing campaigns engineered for lower cost-per-lead from ₹10,000 + 18% GST.",
     href: "/services/google-ads-ppc",
   },
   {
     icon: FaVideo,
     title: "UGC Video Services",
-    desc: "Authentic user-generated content that converts. Viral-ready videos built around real stories and social proof.",
+    desc: "Creator-led, scroll-stopping vertical video ads built around real human stories for Meta Reels from ₹12,000 + 18% GST.",
     href: "/services/ugc-video-services",
   },
   {
-    icon: FaFacebook,
-    title: "Social Media Marketing",
-    desc: "Build loyal brand communities across Facebook, Instagram & LinkedIn with consistent, engaging content calendars.",
-    href: "/services",
-  },
-  {
     icon: FaGlobe,
-    title: "Website Development",
-    desc: "Fast, conversion-optimised websites built for performance, SEO-readiness, and stunning user experience.",
+    title: "SEO + Informative Website",
+    desc: "Complete 1-Year SEO Package paired with a fast, mobile-friendly, SEO-ready business website at ₹28,000 + 18% GST.",
+    href: "/services/seo-services",
+  },
+  {
+    icon: FaShareAlt,
+    title: "Social Media Marketing",
+    desc: "Consistent brand storytelling and community growth across Instagram, Facebook, and LinkedIn without fluff.",
     href: "/services",
   },
   {
-    icon: MdAutoGraph,
-    title: "Performance Analytics",
-    desc: "Real-time dashboards and transparent reporting so you always know exactly where your budget is going.",
-    href: "/services",
+    icon: FaBrain,
+    title: "AI Search & GEO",
+    desc: "Entity architecture and E-E-A-T authority building so your brand appears in Google AI Overviews and ChatGPT.",
+    href: "/services/seo-services",
   },
 ];
 
-const stats = [
-  { value: "150+", label: "Clients Served", icon: FaUsers },
-  { value: "5+", label: "Years in Jharkhand", icon: FaRegClock },
-  { value: "3×", label: "Avg. ROI Delivered", icon: FaChartLine },
-  { value: "98%", label: "Client Retention", icon: FaStar },
-];
-
-const trustCards = [
+const whyChooseItems = [
   {
-    icon: FaGoogle,
-    badge: "Certified",
-    title: "Google Partner",
-    desc: "Elite-level Google certifications ensuring your campaigns meet the highest industry standards for performance and compliance.",
+    icon: FaHandshake,
+    title: "Direct Coordinator Access",
+    desc: "Speak directly with the specialists running your campaigns—no account-manager runaround.",
   },
   {
-    icon: FaFacebook,
-    badge: "Certified",
-    title: "Meta Blueprint",
-    desc: "Expert strategy and execution across Facebook & Instagram to drive high-intent conversions and massive brand awareness.",
+    icon: FaCheckCircle,
+    title: "Zero Lock-In Contracts",
+    desc: "Flexible month-to-month retainers. Stay with us because the numbers work, not because of paperwork.",
   },
   {
     icon: FaMapMarkerAlt,
-    badge: "5+ Years",
-    title: "Local Jharkhand Experts",
-    desc: "Deep local expertise combined with national execution. We understand the Jharkhand consumer better than anyone.",
+    title: "Hyperlocal Jharkhand Insight",
+    desc: "We live and work in Ranchi, understanding local buying behavior, language, and seasonal demand.",
   },
   {
-    icon: FaTrophy,
-    badge: "Proven",
-    title: "Results-Driven",
-    desc: "Every campaign is anchored in data. We measure what matters and optimise relentlessly until we exceed your targets.",
-  },
-];
-
-const processSteps = [
-  {
-    num: "01",
-    icon: FaLightbulb,
-    title: "Discovery & Audit",
-    desc: "Deep-dive audit of your brand, competitors, and target audience. We map every opportunity before writing a single ad.",
+    icon: FaChartLine,
+    title: "ROI-First Reporting",
+    desc: "Monthly reports centered on calls, leads, ROAS, and organic rankings—never vanity impressions.",
   },
   {
-    num: "02",
-    icon: BiTargetLock,
-    title: "Strategy & Planning",
-    desc: "A bespoke 90-day roadmap with clear KPIs, channel mix, budget allocation, and content pillars tailored to your goals.",
+    icon: FaBrain,
+    title: "Built for AI & Search",
+    desc: "Strategies structured for both classic Google SERPs and Generative Engine Optimization (GEO).",
   },
   {
-    num: "03",
-    icon: FaRocket,
-    title: "Execution & Launch",
-    desc: "Our certified specialists execute with precision—campaigns live, content published, pixels firing, funnels converting.",
+    icon: FaFileInvoiceDollar,
+    title: "Transparent INR Pricing",
+    desc: "Clear package scopes starting from ₹8,000/month with zero hidden platform markups.",
   },
   {
-    num: "04",
-    icon: MdTrendingUp,
-    title: "Optimise & Scale",
-    desc: "Weekly reporting, continuous A/B testing, and smart budget scaling to compound your results month over month.",
+    icon: FaBolt,
+    title: "Fast Campaign Turnaround",
+    desc: "Audits delivered in 3–5 business days and full campaign launches within 7–14 days.",
+  },
+  {
+    icon: FaLaptopCode,
+    title: "Speed & UX Engineering",
+    desc: "Landing pages and custom sites built around mobile speed, accessibility, and clear conversion paths.",
+  },
+  {
+    icon: FaStar,
+    title: "98% Client Retention",
+    desc: "Long-term partnerships across 150+ businesses built on honest execution and consistent growth.",
   },
 ];
 
 const cities = [
-  { name: "Ranchi", desc: "Capital & HQ Market" },
-  { name: "Jamshedpur", desc: "Industrial Hub" },
-  { name: "Dhanbad", desc: "Mining Belt" },
-  { name: "Bokaro", desc: "Steel City" },
-  { name: "Hazaribagh", desc: "Education Hub" },
-  { name: "Deoghar", desc: "Spiritual Capital" },
+  { name: "Ranchi", focus: "Headquarters & Capital Market" },
+  { name: "Jamshedpur", focus: "Industrial & Retail Hub" },
+  { name: "Dhanbad", focus: "Commerce & Mining Belt" },
+  { name: "Bokaro", focus: "Steel City & Education" },
+  { name: "Hazaribagh", focus: "Growing Regional Hub" },
+  { name: "Deoghar", focus: "Hospitality & Services" },
 ];
 
-const aiFeatures = [
-  { icon: FaBrain, text: "AI Overview & SGE Optimisation" },
-  { icon: HiSparkles, text: "Zero-Click Answer Capture" },
-  { icon: FaShieldAlt, text: "Entity & Knowledge Graph Presence" },
-  { icon: HiLightningBolt, text: "Generative Engine Optimisation (GEO)" },
-  { icon: MdOutlineVerified, text: "E-E-A-T Authority Building" },
-  { icon: FaChartBar, text: "Predictive Analytics & Reporting" },
+const industries = [
+  { icon: FaStethoscope, label: "Healthcare & Clinics" },
+  { icon: FaGraduationCap, label: "Education & Coaching" },
+  { icon: FaBuilding, label: "Real Estate & Builders" },
+  { icon: FaStore, label: "Retail & Showrooms" },
+  { icon: FaUtensils, label: "Hospitality & Dining" },
+  { icon: FaShoppingBag, label: "E-Commerce & D2C" },
+  { icon: FaIndustry, label: "Manufacturing" },
+  { icon: FaCar, label: "Automotive Dealers" },
+  { icon: FaBalanceScale, label: "Legal & Financial" },
+  { icon: FaTools, label: "Home Services" },
+  { icon: FaHeartbeat, label: "Fitness & Wellness" },
+  { icon: FaRocket, label: "Startups & SaaS" },
 ];
 
-export default function Home() {
+const kpiMetrics = [
+  { value: "150+", label: "Clients Served", icon: FaUsers },
+  { value: "5+", label: "Years in Jharkhand", icon: FaRegClock },
+  { value: "3×", label: "Average Client ROI", icon: MdTrendingUp },
+  { value: "98%", label: "Annual Retention", icon: FaStar },
+];
+
+const teamPreview = [
+  {
+    initials: "SA",
+    name: "San Innovation Leadership",
+    role: "Technical SEO & Growth Strategy",
+    detail: "Google Partner certified lead focused on SERP dominance and E-E-A-T architecture.",
+  },
+  {
+    initials: "PP",
+    name: "Performance Media Lead",
+    role: "Google Ads & Meta Blueprint",
+    detail: "Specialist in high-intent search funnels, ROAS optimization, and conversion tracking.",
+  },
+  {
+    initials: "UG",
+    name: "Creative & UGC Studio",
+    role: "Video Storytelling & Web UX",
+    detail: "Creator sourcing, hook-driven scripting, and Core Web Vitals engineering.",
+  },
+];
+
+const fallbackBlogs = [
+  {
+    slug: null,
+    href: "/services/seo-services",
+    date: "SEO Strategy",
+    title: "How Local Businesses in Ranchi Win Page-One Google Rankings",
+    excerpt:
+      "A practical breakdown of Google Business Profile signals, local citations, and Core Web Vitals that move rankings in Jharkhand.",
+    thumbnailUrl: null,
+  },
+  {
+    slug: null,
+    href: "/services/google-ads-ppc",
+    date: "Paid Media",
+    title: "Reducing Cost-Per-Lead in Google Ads Without Cutting Volume",
+    excerpt:
+      "Why tight negative keyword hygiene, landing page alignment, and intent segmentation outperform broad automated bidding.",
+    thumbnailUrl: null,
+  },
+  {
+    slug: null,
+    href: "/services/ugc-video-services",
+    date: "Creative & Meta",
+    title: "Why Creator-Led UGC Videos Outperform Studio Ads on Instagram",
+    excerpt:
+      "Authentic storytelling builds immediate trust in the first three seconds—driving higher click-through rates and lower CPA.",
+    thumbnailUrl: null,
+  },
+];
+
+export default async function Home() {
+  let latestBlogs = [];
+  try {
+    const client = await clientPromise;
+    const db = client.db();
+    const docs = await db
+      .collection("blogs")
+      .find({})
+      .sort({ createdAt: -1 })
+      .limit(3)
+      .toArray();
+
+    latestBlogs = docs.map((b) => ({
+      slug: b.slug,
+      href: `/blog/${b.slug}`,
+      date: b.createdAt
+        ? new Date(b.createdAt).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })
+        : "Recent Article",
+      title: b.title,
+      excerpt: b.excerpt || "Read the full guide from our Ranchi digital marketing team.",
+      thumbnailUrl: b.thumbnailUrl || null,
+    }));
+  } catch {
+    latestBlogs = [];
+  }
+
+  const displayBlogs = latestBlogs.length > 0 ? latestBlogs : fallbackBlogs;
+
   const schemaMarkup = {
     "@context": "https://schema.org",
     "@graph": [
@@ -160,7 +254,7 @@ export default function Home() {
         name: "San Innovation Eservice Pvt. Ltd.",
         url: "https://saninnovation.in/",
         description:
-          "The leading Digital Marketing Agency in Ranchi and Jharkhand, specializing in performance-based SEO, PPC, and Website Development.",
+          "The leading Digital Marketing Agency in Ranchi and Jharkhand, specializing in performance-based SEO, PPC, UGC Video, and Website Development.",
         telephone: "9470352144",
       },
       {
@@ -185,202 +279,220 @@ export default function Home() {
         {JSON.stringify(schemaMarkup)}
       </Script>
 
-      {/* ══════════════════════════════
-          HERO
-      ══════════════════════════════ */}
-      <section className="w-full min-h-[85vh] flex items-center px-4 relative overflow-hidden py-12 border-b border-gray-200/60 bg-white">
-        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-[1.1fr_0.9fr] gap-12 xl:gap-20 items-center">
-          
-          {/* Left Panel */}
-          <div className="flex flex-col items-start">
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[3.6rem] font-extrabold tracking-tight leading-[1.07] mb-5 text-gray-900">
-              Digital Marketing That{" "}
-              <span className="text-blue-600">Drives Real Growth</span>{" "}
-              for Jharkhand Businesses
+      {/* 1. HERO SECTION — Clean Pure White with Subtle Architectural Orbit */}
+      <section className="w-full bg-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#0A2E4D] tracking-[-0.025em] leading-[1.08]">
+              5+ Years of{" "}
+              <span className="text-[#1463B8]">Digital Excellence</span>{" "}
+              for Jharkhand Brands
             </h1>
 
-            <p className="text-gray-600 text-[15px] leading-relaxed max-w-lg mb-8">
-              San Innovation is your performance-first partner for SEO, Google
-              Ads, social media, and AI-ready content — built specifically for
-              the Ranchi & Jharkhand market.
+            <p className="text-[#475569] text-[16px] sm:text-[17px] leading-[1.65] max-w-xl">
+              San Innovation Eservice Pvt. Ltd. is your Ranchi-based performance partner for SEO, Google Ads, UGC video, and fast web engineering—focused on measurable leads and revenue, never vanity clicks.
             </p>
 
-            <div className="flex flex-wrap gap-3 mb-10">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-sm text-sm font-bold transition-all shadow-md hover:shadow-lg"
+                className="inline-flex items-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-7 py-3.5 rounded-md text-[14.5px] font-semibold transition-colors shadow-xs"
               >
-                Get a Free Quote <FaArrowRight size={11} />
+                Get a Free Quote <FaArrowRight size={12} />
               </Link>
               <a
                 href="tel:9470352144"
-                className="inline-flex items-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-sm text-sm font-semibold transition-all shadow-sm"
+                className="inline-flex items-center gap-2 border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] px-6 py-3.5 rounded-md text-[14.5px] font-semibold transition-colors tabular-nums"
               >
-                <FaPhone size={11} className="text-blue-600" /> Call Now
+                <FaPhone size={12} className="text-[#1463B8]" /> Call 9470352144
               </a>
             </div>
-
-            {/* Stats row */}
-            <div className="flex flex-wrap gap-8 pt-6 border-t border-gray-200 w-full">
-              {stats.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <div key={s.label} className="flex flex-col">
-                    <span className="text-[22px] font-black text-gray-900 leading-none">{s.value}</span>
-                    <span className="text-[11px] text-gray-500 mt-1 flex items-center gap-1.5 font-medium">
-                      <Icon size={10} className="text-blue-600" />
-                      {s.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
           </div>
 
-          {/* Right Panel — Visual Metrics */}
-          <div className="hidden lg:flex flex-col gap-3">
-            
-            {/* Main Traffic Card */}
-            <div className="rounded-sm border border-gray-200/80 bg-white p-5 flex items-center gap-4 shadow-md">
-              <div className="w-11 h-11 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
-                <FaChartLine size={18} className="text-blue-600" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-[11px] text-gray-500 uppercase tracking-widest font-semibold mb-0.5">Organic Traffic Growth</div>
-                <div className="text-2xl font-black text-gray-900">+340%</div>
-                <div className="text-[11px] text-blue-600 font-semibold mt-0.5 flex items-center gap-1">
-                  <MdTrendingUp size={12} /> Average across clients · 6 months
-                </div>
-              </div>
-            </div>
+          {/* Right Concentric Orbit Brand Mark */}
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="relative w-72 h-72 sm:w-88 sm:h-88 flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full border border-dashed border-[#CBD5E1]" />
+              <div className="absolute inset-8 rounded-full border border-[#E2E8F0]" />
+              <div className="absolute inset-16 rounded-full border border-dashed border-[#1463B8]/30" />
 
-            {/* Sub Metrics Cards Grid */}
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { icon: FaBullseye, label: "Leads Generated", val: "+180%", sub: "Avg. increase" },
-                { icon: FaRocket, label: "Ad ROAS", val: "4.2×", sub: "Return on spend" },
-                { icon: FaUsers, label: "Clients Served", val: "150+", sub: "Active clients" },
-                { icon: FaStar, label: "Retention Rate", val: "98%", sub: "Annual retention" },
-              ].map((c) => {
-                const Icon = c.icon;
-                return (
-                  <div key={c.label} className="rounded-sm border border-gray-200/80 bg-white p-4 flex flex-col gap-1 shadow-sm">
-                    <Icon size={15} className="text-blue-600" />
-                    <div className="text-xl font-black text-gray-900 mt-1">{c.val}</div>
-                    <div className="text-[11px] text-gray-500 font-medium">{c.label}</div>
-                    <div className="text-[10px] text-gray-400">{c.sub}</div>
-                  </div>
-                );
-              })}
-            </div>
+              {/* Subtle orbit nodes */}
+              <div className="absolute top-6 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#F16336]" />
+              <div className="absolute bottom-10 right-8 w-2.5 h-2.5 rounded-full bg-[#1463B8]" />
+              <div className="absolute top-1/2 left-5 w-2.5 h-2.5 rounded-full bg-[#0A2E4D]" />
 
-            {/* Certified strip */}
-            <div className="rounded-sm border border-gray-200/80 bg-white p-4 flex items-center gap-5 flex-wrap shadow-sm">
-              <span className="text-[10px] text-gray-400 uppercase tracking-widest font-bold whitespace-nowrap">Certified by</span>
-              <div className="flex items-center gap-1.5 text-[12px] font-bold text-gray-700">
-                <FaGoogle size={13} className="text-blue-600" /> Google Partner
-              </div>
-              <div className="flex items-center gap-1.5 text-[12px] font-bold text-gray-700">
-                <FaFacebook size={13} className="text-blue-600" /> Meta Blueprint
-              </div>
-              <div className="flex items-center gap-1.5 text-[12px] font-bold text-gray-700">
-                <MdOutlineVerified size={14} className="text-blue-600" /> Verified Agency
+              <div className="relative z-10 w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white border border-[#E2E8F0] shadow-[0_14px_36px_rgba(10,46,77,0.10)] flex flex-col items-center justify-center p-5 text-center">
+                <img
+                  src="/saninnovationlogo.jpeg"
+                  alt="San Innovation Ranchi"
+                  className="h-12 w-auto object-contain mb-1.5"
+                />
+                <span className="text-[11px] font-semibold text-[#64748B] tracking-wide">
+                  Ranchi · India
+                </span>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          SERVICES
-      ══════════════════════════════ */}
-      <section className="w-full py-20 px-4 border-b border-gray-200/60 bg-[#fafafa]">
+      {/* 2. AGENCY INTRO & CREDIBILITY SPLIT (#FFFFFF) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-5 flex justify-center relative">
+            <div className="relative w-full max-w-md">
+              <div
+                aria-hidden="true"
+                className="absolute -top-5 -left-5 w-28 h-28 rounded-full bg-[#F16336]/15"
+              />
+              <div className="relative bg-white border border-[#E2E8F0] rounded-lg p-5 shadow-[0_12px_30px_rgba(10,46,77,0.06)]">
+                <img
+                  src="/about_us_illustration.png"
+                  alt="San Innovation Strategy & Analytics"
+                  className="w-full h-auto object-contain rounded"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 space-y-5">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.15]">
+              Built in Ranchi to Make Digital Growth Accountable
+            </h2>
+            <p className="text-[#475569] text-[15px] leading-[1.7] max-w-2xl">
+              Too many businesses across Jharkhand invest in online ads without knowing what actually converts into phone calls and sales. San Innovation began to close that gap—pairing local consumer understanding with disciplined technical SEO, paid search, and conversion engineering.
+            </p>
+            <p className="text-[#475569] text-[15px] leading-[1.7] max-w-2xl">
+              Whether you operate in Ranchi, Jamshedpur, Dhanbad, or pan-India, our team works directly with you on month-to-month flexibility and transparent ROI reporting.
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#E2E8F0]">
+              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
+                <FaGoogle className="text-[#1463B8] shrink-0" size={16} />
+                Google Partner
+              </div>
+              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
+                <FaFacebook className="text-[#1463B8] shrink-0" size={16} />
+                Meta Blueprint
+              </div>
+              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
+                <MdAutoGraph className="text-[#F16336] shrink-0" size={18} />
+                GEO Ready
+              </div>
+              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
+                <MdOutlineVerified className="text-[#1463B8] shrink-0" size={17} />
+                PCI-DSS Safe
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. STANDARDS & CREDENTIALS ROW (#FFFFFF subtle divider) */}
+      <section className="w-full bg-white py-12 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-lg sm:text-xl font-bold text-[#0A2E4D] mb-8">
+            Certified Standards &amp; Agency Benchmarks
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center">
+            {[
+              { icon: FaGoogle, title: "Google Partner", sub: "Search & Display" },
+              { icon: FaFacebook, title: "Meta Blueprint", sub: "Paid Social Ads" },
+              { icon: FaShieldAlt, title: "E-E-A-T Framework", sub: "Authority Signals" },
+              { icon: FaBolt, title: "Core Web Vitals", sub: "LCP Under 2.5s" },
+              { icon: MdOutlineVerified, title: "Razorpay Verified", sub: "256-Bit SSL Pay" },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex flex-col items-center text-center gap-2">
+                  <div className="w-12 h-12 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center">
+                    <Icon size={18} />
+                  </div>
+                  <div className="text-[13.5px] font-bold text-[#0A2E4D]">{item.title}</div>
+                  <div className="text-[12px] text-[#64748B]">{item.sub}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. CORE DIGITAL SOLUTIONS — Deep Authority Navy (#0A2E4D) */}
+      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900">
-              Everything Your Brand Needs to{" "}
-              <span className="text-blue-600">Win Online</span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Discover Our Digital Solutions
             </h2>
-            <p className="text-gray-600 text-sm max-w-xl mx-auto">
-              Full-stack digital marketing solutions designed to drive measurable growth for businesses across Jharkhand and beyond.
+            <p className="text-[#CBD5E1] text-[15px] mt-3 max-w-2xl mx-auto leading-relaxed">
+              Full-stack search, paid acquisition, video, and web systems tailored to scale businesses across Jharkhand and India.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {services.map((svc) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {coreServices.map((svc) => {
               const Icon = svc.icon;
               return (
                 <Link
-                  href={svc.href}
                   key={svc.title}
-                  className="group relative p-6 rounded-sm bg-white border border-gray-200/80 hover:border-blue-500/30 shadow-sm transition-all duration-300"
+                  href={svc.href}
+                  className="group bg-white rounded-lg p-7 flex flex-col justify-between text-center shadow-[0_16px_36px_rgba(6,26,44,0.28)] hover:-translate-y-1 transition-transform duration-200"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center">
-                      <Icon size={18} className="text-blue-600" />
+                  <div>
+                    <div className="w-12 h-12 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mx-auto mb-5">
+                      <Icon size={20} />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-[14px] font-bold text-gray-900 mb-1.5 group-hover:text-blue-600 transition-colors">
-                        {svc.title}
-                      </h3>
-                      <p className="text-gray-500 text-[12px] leading-relaxed">
-                        {svc.desc}
-                      </p>
-                    </div>
+                    <h3 className="text-[18px] font-bold text-[#0A2E4D] mb-2.5 group-hover:text-[#1463B8] transition-colors">
+                      {svc.title}
+                    </h3>
+                    <p className="text-[#475569] text-[14px] leading-relaxed">
+                      {svc.desc}
+                    </p>
                   </div>
-                  <div className="mt-4 flex items-center gap-1 text-[11px] font-semibold text-gray-400 group-hover:text-blue-600 transition-colors">
-                    Learn more <FaArrowRight size={9} className="group-hover:translate-x-0.5 transition-transform" />
+                  <div className="mt-6 pt-4 border-t border-[#E2E8F0] inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
+                    Read More <FaArrowRight size={10} />
                   </div>
                 </Link>
               );
             })}
           </div>
 
-          <div className="text-center mt-8">
+          <div className="text-center mt-10">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 px-6 py-2.5 rounded-sm text-sm font-semibold transition-all shadow-sm"
+              className="inline-flex items-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-7 py-3.5 rounded-md text-[14.5px] font-semibold transition-colors"
             >
-              View All Services <FaArrowRight size={11} />
+              View All Services &amp; Pricing <FaArrowRight size={12} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          TRUST / EEAT
-      ══════════════════════════════ */}
-      <section className="w-full py-20 px-4 border-b border-gray-200/60 bg-white relative">
-        <div className="max-w-7xl mx-auto relative">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900">
-              Proven Expertise.{" "}
-              <span className="text-blue-600">Local Impact.</span>
+      {/* 5. WHY CHOOSE SAN INNOVATION — Open Borderless 3x3 Grid (#FFFFFF) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              Why Businesses Choose San Innovation
             </h2>
-            <p className="text-gray-600 text-sm max-w-xl mx-auto">
-              We don't claim results — we prove them. Here's why 150+ businesses across Jharkhand trust San Innovation.
+            <p className="text-[#475569] text-[15px] mt-3 max-w-2xl mx-auto">
+              Simple workflows, transparent accountability, and direct access to the people building your growth.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {trustCards.map((card) => {
-              const Icon = card.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E2E8F0]">
+            {whyChooseItems.map((item) => {
+              const Icon = item.icon;
               return (
                 <div
-                  key={card.title}
-                  className="p-6 rounded-sm bg-white border border-gray-200/80 shadow-sm"
+                  key={item.title}
+                  className="p-7 sm:p-8 border-r border-b border-[#E2E8F0] flex flex-col items-start gap-3"
                 >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center">
-                      <Icon size={20} className="text-blue-600" />
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest bg-blue-50 rounded-sm px-2.5 py-1 text-blue-600 border border-blue-100 shadow-sm">
-                      {card.badge}
-                    </span>
+                  <div className="w-10 h-10 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center">
+                    <Icon size={17} />
                   </div>
-                  <h3 className="text-[14px] font-bold text-gray-900 mb-2">{card.title}</h3>
-                  <p className="text-gray-500 text-[12px] leading-relaxed">{card.desc}</p>
+                  <h3 className="text-[16px] font-bold text-[#0A2E4D]">{item.title}</h3>
+                  <p className="text-[14px] text-[#475569] leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -388,196 +500,342 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          HOW WE WORK
-      ══════════════════════════════ */}
-      <section className="w-full py-20 px-4 border-b border-gray-200/60 bg-[#fafafa]">
+      {/* 6. WARM SAND JHARKHAND MARKETS + SPLIT CORAL/BLUE HIGHLIGHTS */}
+      <section className="w-full bg-[#FDF8F2] pt-20 pb-14 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900">
-              From Strategy to{" "}
-              <span className="text-blue-600">Scalable Results</span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              Deep Roots Across Jharkhand
             </h2>
-            <p className="text-gray-600 text-sm max-w-xl mx-auto">
-              A transparent, battle-tested 4-step framework that takes your brand from discovery to compounding digital growth.
+            <p className="text-[#475569] text-[15px] mt-3 max-w-2xl mx-auto">
+              We are not a remote call center guessing your market. We partner closely with businesses in every major city across the state.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {processSteps.map((step, i) => {
-              const Icon = step.icon;
-              return (
-                <div key={step.num} className="relative">
-                  {i < processSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-7 left-[calc(100%-1px)] w-full h-px bg-gray-200 z-10" />
-                  )}
-                  <div className="p-6 rounded-sm bg-white border border-gray-200/80 shadow-sm h-full">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="text-3xl font-black text-gray-200 leading-none">{step.num}</span>
-                      <div className="w-8 h-8 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center">
-                        <Icon size={15} className="text-blue-600" />
-                      </div>
-                    </div>
-                    <h3 className="text-[14px] font-bold text-gray-900 mb-2">{step.title}</h3>
-                    <p className="text-gray-500 text-[12px] leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════
-          AI / GEO SECTION
-      ══════════════════════════════ */}
-      <section className="w-full py-20 px-4 border-b border-gray-200/60 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-gray-900">
-                We Don't Just Rank on Google.{" "}
-                <span className="text-blue-600">We Rank in AI Overviews Too.</span>
-              </h2>
-              <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                Search is evolving. Generative AI is reshaping how people discover brands. We build strategies that capture both traditional search AND AI-generated answers — so your business stays visible no matter how the algorithm changes.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                {aiFeatures.map((f) => {
-                  const Icon = f.icon;
-                  return (
-                    <div key={f.text} className="flex items-center gap-2.5 text-[13px] text-gray-700 font-medium">
-                      <div className="flex-shrink-0 w-6 h-6 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center">
-                        <Icon size={12} className="text-blue-600" />
-                      </div>
-                      {f.text}
-                    </div>
-                  );
-                })}
-              </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {cities.map((city) => (
               <Link
-                href="/contact-us"
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-sm text-sm font-bold transition-all shadow-md"
+                key={city.name}
+                href="/ranchi"
+                className="bg-white rounded-lg border border-[#E2E8F0] p-5 text-center hover:border-[#1463B8] transition-colors shadow-xs"
               >
-                Start Future-Proofing Now <FaArrowRight size={11} />
+                <div className="w-9 h-9 rounded-full bg-[#FFF3EE] text-[#F16336] flex items-center justify-center mx-auto mb-3">
+                  <FaMapMarkerAlt size={14} />
+                </div>
+                <div className="text-[15px] font-bold text-[#0A2E4D]">{city.name}</div>
+                <div className="text-[12px] text-[#64748B] mt-1">{city.focus}</div>
               </Link>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { icon: FaChartBar, label: "Organic Visibility", value: "+340%", sub: "Average increase" },
-                { icon: FaRocket, label: "Lead Volume", value: "+180%", sub: "Average increase" },
-                { icon: MdTrendingUp, label: "Conversion Rate", value: "+65%", sub: "Average lift" },
-                { icon: FaMobileAlt, label: "Ad Spend Efficiency", value: "4.2×", sub: "ROAS average" },
-              ].map((card) => {
-                const Icon = card.icon;
-                return (
-                  <div key={card.label} className="p-5 rounded-sm bg-white border border-gray-200/80 shadow-sm">
-                    <div className="w-8 h-8 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center mb-3">
-                      <Icon size={15} className="text-blue-600" />
-                    </div>
-                    <div className="text-2xl font-black text-gray-900">{card.value}</div>
-                    <div className="text-[12px] font-semibold text-gray-700 mt-0.5">{card.label}</div>
-                    <div className="text-[11px] text-gray-400 mt-0.5">{card.sub}</div>
-                  </div>
-                );
-              })}
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          LOCAL PRESENCE
-      ══════════════════════════════ */}
-      <section className="w-full py-20 px-4 border-b border-gray-200/60 bg-[#fafafa]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-gray-900">
-                Deep Roots Across{" "}
-                <span className="text-blue-600">All of Jharkhand</span>
-              </h2>
-              <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                We're not a remote agency guessing at your market. We live and work in Jharkhand — understanding local dialects, consumer behaviours, seasonal trends, and competitive landscapes across every major city.
-              </p>
-              {[
-                "Local campaigns that resonate with real Jharkhand audiences",
-                "On-ground understanding of regional competitor strategies",
-                "National-level execution with hyperlocal targeting precision",
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-3 mb-3">
-                  <FaCheckCircle className="text-blue-600 flex-shrink-0 mt-0.5" size={13} />
-                  <span className="text-[13px] text-gray-700">{item}</span>
+      {/* Split Dual Highlight Strip (Coral-Orange + Deep Cerulean) */}
+      <section className="w-full grid grid-cols-1 md:grid-cols-2">
+        <div className="bg-[#F16336] text-white px-6 sm:px-12 lg:px-16 py-12 flex flex-col justify-between">
+          <div>
+            <h3 className="text-xl sm:text-2xl font-extrabold mb-3">
+              Hyperlocal Advantage in Ranchi
+            </h3>
+            <p className="text-white/90 text-[14.5px] leading-relaxed max-w-lg">
+              Lower cost-per-click, stronger Google Business Profile visibility, and creative messaging crafted in the language and cultural context of real Jharkhand buyers.
+            </p>
+          </div>
+          <div className="mt-6">
+            <Link
+              href="/ranchi"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-white hover:underline"
+            >
+              Explore Our Ranchi Focus <FaArrowRight size={11} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="bg-[#0E4D82] text-white px-6 sm:px-12 lg:px-16 py-12 flex flex-col justify-between">
+          <div>
+            <h3 className="text-xl sm:text-2xl font-extrabold mb-3">
+              Engineered for AI Search &amp; Scale
+            </h3>
+            <p className="text-[#CBD5E1] text-[14.5px] leading-relaxed max-w-lg">
+              Structured schema, Core Web Vitals performance, and Generative Engine Optimization (GEO) so your brand ranks on Google SERPs and inside AI Overviews.
+            </p>
+          </div>
+          <div className="mt-6">
+            <Link
+              href="/services/seo-services"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-white hover:underline"
+            >
+              See Technical SEO Approach <FaArrowRight size={11} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Deep Navy Investment & Tailored Roadmap Banner */}
+      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Simple, Transparent Investment
+            </h2>
+            <p className="text-[#CBD5E1] text-[15px] mt-2.5 max-w-xl mx-auto leading-relaxed">
+              1-Year AEO + GEO + SEO + Google Maps + AI Review QR packages. GST charged extra at 18%.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <div className="bg-white rounded-lg p-7 flex flex-col justify-between shadow-[0_16px_36px_rgba(6,26,44,0.28)]">
+              <div>
+                <h3 className="text-xl font-bold text-[#0A2E4D]">SEO Package</h3>
+                <p className="text-[13.5px] text-[#64748B] mt-1">
+                  Complete 1-Year Service Package (5–15 Keywords · 1000+ Backlinks · AI Review QR)
+                </p>
+                <div className="mt-4">
+                  <span className="text-3xl font-extrabold text-[#0A2E4D] tabular-nums">
+                    ₹24,000
+                  </span>{" "}
+                  <span className="text-[13.5px] font-semibold text-[#1463B8]">+ 18% GST</span>
+                  <div className="text-[13px] text-[#475569] mt-1 tabular-nums">
+                    GST @18%: ₹4,320 | <strong className="text-[#0A2E4D]">Total: ₹28,320</strong>
+                  </div>
                 </div>
-              ))}
-              <div className="mt-7">
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/ranchi"
-                  className="inline-flex items-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 px-5 py-2.5 rounded-sm text-sm font-semibold transition-all shadow-sm"
+                  href="/pay-online?purpose=SEO%20Package%20(1-Year)&base=24000"
+                  className="flex-1 text-center bg-[#0A2E4D] hover:bg-[#1463B8] text-white font-semibold py-3 px-4 rounded-md text-[13.5px] transition-colors"
                 >
-                  Our Ranchi Office <FaArrowRight size={11} />
+                  Pay ₹28,320 Online
+                </Link>
+                <Link
+                  href="/services/seo-services"
+                  className="px-4 py-3 rounded-md border border-[#CBD5E1] text-[#0A2E4D] hover:bg-[#F7F9FC] text-[13.5px] font-semibold transition-colors"
+                >
+                  Details
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {cities.map((city) => (
-                <div
-                  key={city.name}
-                  className="flex items-center gap-3 p-4 rounded-sm bg-white border border-gray-200/80 shadow-sm cursor-default"
-                >
-                  <div className="w-7 h-7 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0">
-                    <FaMapMarkerAlt size={12} />
-                  </div>
-                  <div>
-                    <div className="text-[13px] font-bold text-gray-900 group-hover:text-blue-600 transition-colors">{city.name}</div>
-                    <div className="text-[10px] text-gray-400">{city.desc}</div>
+            <div className="bg-[#0E4D82] border border-white/20 rounded-lg p-7 text-white flex flex-col justify-between shadow-[0_16px_36px_rgba(6,26,44,0.32)]">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="text-xl font-bold text-white">SEO + Website</h3>
+                  <span className="text-[12px] font-bold text-[#F16336]">Best Value</span>
+                </div>
+                <p className="text-[13.5px] text-[#CBD5E1] mt-1">
+                  Everything in SEO Package + Fast, Mobile-Friendly Informative Website
+                </p>
+                <div className="mt-4">
+                  <span className="text-3xl font-extrabold text-white tabular-nums">
+                    ₹28,000
+                  </span>{" "}
+                  <span className="text-[13.5px] font-semibold text-[#F16336]">+ 18% GST</span>
+                  <div className="text-[13px] text-[#E2E8F0] mt-1 tabular-nums">
+                    GST @18%: ₹5,040 | <strong className="text-white">Total: ₹33,040</strong>
                   </div>
                 </div>
-              ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/pay-online?purpose=SEO%20%2B%20Website%20Package&base=28000"
+                  className="flex-1 text-center bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3 px-4 rounded-md text-[13.5px] transition-colors"
+                >
+                  Pay ₹33,040 Online
+                </Link>
+                <Link
+                  href="/services/seo-services"
+                  className="px-4 py-3 rounded-md border border-white/25 text-white hover:bg-white/10 text-[13.5px] font-semibold transition-colors"
+                >
+                  Details
+                </Link>
+              </div>
             </div>
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center gap-2 text-white/90 hover:text-white text-[14.5px] font-semibold transition-colors"
+            >
+              Not sure which plan fits? Book a Free Strategy Call <FaArrowRight size={11} />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          FINAL CTA
-      ══════════════════════════════ */}
-      <section className="w-full py-20 px-4 bg-white">
-        <div className="max-w-4xl mx-auto relative">
-          <div className="rounded-sm border border-gray-200 bg-gray-50/50 p-10 md:p-14 text-center shadow-lg">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-gray-900">
-              Let's Build Your Brand's{" "}
-              <span className="text-blue-600">Digital Future Together</span>
+      {/* 7. INDUSTRIES WE SERVE + KPI BAR (#FFFFFF) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              The Industries We Serve
             </h2>
-            <p className="text-gray-600 text-sm max-w-2xl mx-auto mb-8 leading-relaxed">
-              Book a free 30-minute strategy session with our team. No obligation — just clear, actionable insights on how to grow your business online in Jharkhand and beyond.
+            <p className="text-[#475569] text-[15px] mt-3 max-w-xl mx-auto">
+              Sector-tested acquisition playbooks across healthcare, education, commerce, real estate, and regional enterprises.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-              <Link
-                href="/contact-us"
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-sm text-sm font-bold transition-all shadow-md hover:shadow-lg"
-              >
-                Book a Free Consultation <FaArrowRight size={11} />
-              </Link>
-              <a
-                href="tel:9470352144"
-                className="inline-flex items-center justify-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 px-8 py-3.5 rounded-sm text-sm font-semibold transition-all shadow-sm"
-              >
-                <FaPhone size={12} className="text-blue-600" /> Call 9470352144
-              </a>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-6 pt-6 border-t border-gray-200">
-              {["No long-term lock-in", "Transparent pricing", "Dedicated account manager", "Monthly performance reports"].map((item) => (
-                <div key={item} className="flex items-center gap-2 text-[11px] text-gray-500 font-medium">
-                  <FaCheckCircle className="text-blue-600" size={11} /> {item}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8 max-w-5xl mx-auto">
+            {industries.map((ind) => {
+              const Icon = ind.icon;
+              return (
+                <div
+                  key={ind.label}
+                  className="flex items-center gap-3.5 py-2 border-b border-[#E2E8F0]"
+                >
+                  <div className="w-9 h-9 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
+                    <Icon size={15} />
+                  </div>
+                  <span className="text-[14px] font-semibold text-[#0A2E4D]">{ind.label}</span>
                 </div>
-              ))}
-            </div>
+              );
+            })}
+          </div>
+
+          {/* 4-KPI Strip */}
+          <div className="mt-16 pt-12 border-t border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+            {kpiMetrics.map((kpi) => {
+              const Icon = kpi.icon;
+              return (
+                <div key={kpi.label} className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-[#FFF3EE] text-[#F16336] flex items-center justify-center shrink-0">
+                    <Icon size={19} />
+                  </div>
+                  <div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tabular-nums leading-none">
+                      {kpi.value}
+                    </div>
+                    <div className="text-[13px] text-[#64748B] font-medium mt-1">
+                      {kpi.label}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
+
+      {/* 8. MEET OUR TEAM (#FFFFFF subtle top border) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              Meet the Certified Team Behind Your Growth
+            </h2>
+            <p className="text-[#475569] text-[15px] mt-3 max-w-2xl mx-auto">
+              Every campaign is handled by certified specialists in SEO, Google Ads, Meta Blueprint, and conversion web engineering.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {teamPreview.map((member) => (
+              <div
+                key={member.name}
+                className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-white flex flex-col justify-between shadow-xs"
+              >
+                <div className="p-8 text-center flex-1 flex flex-col items-center justify-center bg-[#F7F9FC]">
+                  <div className="w-24 h-24 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-2xl font-extrabold text-[#0A2E4D] mb-4">
+                    {member.initials}
+                  </div>
+                  <p className="text-[13.5px] text-[#475569] leading-relaxed">
+                    {member.detail}
+                  </p>
+                </div>
+                <div className="bg-[#F16336] text-white px-5 py-4 text-center">
+                  <div className="text-[15px] font-bold">{member.name}</div>
+                  <div className="text-[12.5px] text-white/90 mt-0.5">{member.role}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <Link
+              href="/about-us/our-team"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1463B8] hover:text-[#0A2E4D] transition-colors"
+            >
+              Meet Our Full Team <FaArrowRight size={11} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. TESTIMONIALS CAROUSEL (#F7F9FC) */}
+      <TestimonialsSection />
+
+      {/* 10. INTERACTIVE SPLIT FAQ ACCORDION (#FFFFFF + #0A2E4D) */}
+      <SplitFaqSection />
+
+      {/* 11. LATEST BLOG INSIGHTS (#FFFFFF) */}
+      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+                Latest Insights From Our Blog
+              </h2>
+              <p className="text-[#475569] text-[15px] mt-2 max-w-xl">
+                Practical guides on local SEO, paid search, and creator-led content written by our Ranchi practitioners.
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1463B8] hover:text-[#0A2E4D] transition-colors shrink-0"
+            >
+              View All Articles <FaArrowRight size={11} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {displayBlogs.map((post, i) => (
+              <Link
+                key={post.slug || i}
+                href={post.href}
+                className="group rounded-lg border border-[#E2E8F0] bg-white overflow-hidden hover:border-[#1463B8] transition-colors flex flex-col justify-between shadow-xs"
+              >
+                <div>
+                  <div className="aspect-video w-full bg-[#F7F9FC] border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
+                    {post.thumbnailUrl ? (
+                      <img
+                        src={post.thumbnailUrl}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center justify-center text-[#94A3B8] gap-2">
+                        <FaBookOpen size={24} className="text-[#1463B8]/50" />
+                        <span className="text-[12px] font-medium text-[#64748B]">
+                          San Innovation Insights
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-6 space-y-2.5">
+                    <div className="text-[12px] font-medium text-[#64748B]">
+                      {post.date}
+                    </div>
+                    <h3 className="text-[17px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors leading-snug line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-[14px] text-[#475569] leading-relaxed line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-6 pt-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
+                  Read More <FaArrowRight size={10} />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. PRE-FOOTER CONSULTATION FORM (#0A2E4D) */}
+      <HomeConsultationForm />
     </>
   );
 }

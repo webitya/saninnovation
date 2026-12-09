@@ -4,6 +4,10 @@ import { useState } from "react";
 import {
   FaCheckCircle,
   FaArrowRight,
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaRegClock,
 } from "react-icons/fa";
 
 export default function ContactUs() {
@@ -17,6 +21,7 @@ export default function ContactUs() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -25,6 +30,7 @@ export default function ContactUs() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -34,211 +40,321 @@ export default function ContactUs() {
       if (res.ok) {
         setSubmitted(true);
       } else {
-        alert("Failed to submit enquiry. Please try again.");
+        setErrorMsg("Failed to submit enquiry. Please try again or call 9470352144.");
       }
     } catch (err) {
       console.error(err);
-      alert("Something went wrong. Please try again.");
+      setErrorMsg("Something went wrong. Please try again or call 9470352144.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="w-full bg-[#fafafa] min-h-[85vh] px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-5xl mx-auto space-y-8">
-        
-        {/* Main Grid: Left Side Image/Info, Right Side Form */}
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] items-stretch">
-          
-          {/* Left Column: Image & Details */}
-          <div className="bg-white border border-gray-200 shadow-md rounded-sm p-6 flex flex-col justify-between">
+    <div className="w-full bg-white">
+      {/* 1. HEADER (#FFFFFF) */}
+      <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-4xl mx-auto text-center space-y-3">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight">
+            Get in Touch With Our <span className="text-[#1463B8]">Ranchi Team</span>
+          </h1>
+          <p className="text-[16px] text-[#475569] max-w-2xl mx-auto leading-relaxed">
+            Share your goals for SEO, Google Ads, UGC video, or web development. We respond within 24 hours with clear, practical next steps.
+          </p>
+        </div>
+      </section>
+
+      {/* 2. SPLIT DETAILS & FORM (#F7F9FC) */}
+      <section className="w-full bg-[#F7F9FC] py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-12 items-stretch">
+          {/* Left Info Column */}
+          <div className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-lg p-7 sm:p-8 flex flex-col justify-between shadow-xs">
             <div>
-              <img
-                src="/contact_us_illustration.png"
-                alt="Contact us support"
-                className="w-full max-w-sm h-auto object-contain mx-auto rounded-sm mb-6"
-              />
-              <h1 className="text-xl md:text-2xl font-extrabold text-gray-900 tracking-tight mb-2 font-bold">Get in Touch</h1>
-              <p className="text-xs text-gray-500 leading-relaxed mb-6">
-                Have questions about our digital marketing, SEO, or PPC campaigns? Contact our Ranchi team for a strategy session.
+              <div className="bg-[#FDF8F2] border border-[#E2E8F0] rounded-lg p-4 mb-6">
+                <img
+                  src="/contact_us_illustration.png"
+                  alt="San Innovation Ranchi Consultation"
+                  className="w-full max-w-xs h-auto object-contain mx-auto rounded"
+                />
+              </div>
+              <h2 className="text-xl font-bold text-[#0A2E4D] mb-2">
+                Direct Office Contacts
+              </h2>
+              <p className="text-[14px] text-[#475569] leading-relaxed mb-6">
+                Prefer a quick phone call or WhatsApp discussion before filling out the form? Reach our Ranchi coordinators directly.
               </p>
             </div>
-            
-            <div className="space-y-4 pt-6 border-t border-gray-150 text-xs">
-              <div>
-                <span className="block text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1">Email Address</span>
-                <a href="mailto:info@saninnovation.in" className="text-blue-600 font-bold hover:underline text-sm">
-                  info@saninnovation.in
-                </a>
+
+            <div className="space-y-4 pt-6 border-t border-[#E2E8F0] text-[14px]">
+              <div className="flex items-start gap-3">
+                <FaPhone size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <div>
+                  <div className="text-[12px] font-medium text-[#64748B]">Phone / WhatsApp</div>
+                  <a
+                    href="tel:9470352144"
+                    className="font-bold text-[#0A2E4D] hover:text-[#1463B8] transition-colors tabular-nums"
+                  >
+                    +91 9470352144
+                  </a>
+                </div>
               </div>
-              
-              <div>
-                <span className="block text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1">Office Address</span>
-                <span className="text-gray-900 font-bold leading-relaxed">
-                  San Innovation E-Services Pvt. Ltd., <br />
-                  Ranchi, Jharkhand, India
-                </span>
+
+              <div className="flex items-start gap-3">
+                <FaEnvelope size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <div>
+                  <div className="text-[12px] font-medium text-[#64748B]">Email Address</div>
+                  <a
+                    href="mailto:info@saninnovation.in"
+                    className="font-bold text-[#1463B8] hover:underline"
+                  >
+                    info@saninnovation.in
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <FaMapMarkerAlt size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <div>
+                  <div className="text-[12px] font-medium text-[#64748B]">Office Address</div>
+                  <div className="font-semibold text-[#0A2E4D] leading-snug">
+                    San Innovation Eservice Pvt. Ltd.,
+                    <br />
+                    Ranchi, Jharkhand 834001, India
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <FaRegClock size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <div>
+                  <div className="text-[12px] font-medium text-[#64748B]">Working Hours</div>
+                  <div className="font-medium text-[#475569]">
+                    Mon – Sat · 10:00 AM to 7:00 PM IST
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Compact Form */}
-          <div className="bg-white border border-gray-200 shadow-md rounded-sm p-6 flex flex-col justify-between">
+          {/* Right Form Column */}
+          <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-lg p-7 sm:p-9 flex flex-col justify-center shadow-xs">
             {submitted ? (
-              <div className="flex min-h-[350px] flex-col items-center justify-center text-center p-6">
-                <div className="w-12 h-12 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center mb-4 shadow-sm">
-                  <FaCheckCircle size={18} className="text-blue-600" />
+              <div className="flex min-h-[360px] flex-col items-center justify-center text-center p-6">
+                <div className="w-14 h-14 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-4">
+                  <FaCheckCircle size={24} />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 font-bold">Message Sent</h3>
-                <p className="text-xs text-gray-500 leading-relaxed max-w-xs">
-                  Thank you for reaching out. We will contact you within 24 hours to discuss your digital strategy.
+                <h2 className="text-2xl font-bold text-[#0A2E4D] mb-2">Enquiry Submitted</h2>
+                <p className="text-[14.5px] text-[#475569] leading-relaxed max-w-md mb-6">
+                  Thank you for contacting San Innovation. A dedicated strategist from our Ranchi team will reach out within 24 hours.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setFormData({
+                      name: "",
+                      email: "",
+                      phone: "",
+                      service: "",
+                      budget: "",
+                      message: "",
+                    });
+                  }}
+                  className="text-[13.5px] font-semibold text-[#1463B8] hover:underline cursor-pointer"
+                >
+                  Send another enquiry
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-3.5">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900 font-bold">Start a new campaign</h2>
-                  <p className="text-xs text-gray-400 mt-0.5">Fill out your details to receive a customized proposal.</p>
+                  <h2 className="text-2xl font-bold text-[#0A2E4D]">
+                    Request a Customized Proposal
+                  </h2>
+                  <p className="text-[14px] text-[#64748B] mt-1">
+                    Fill in your details below and we will prepare a clear roadmap for your business.
+                  </p>
                 </div>
 
-                <div className="grid gap-3.5 sm:grid-cols-2">
+                {errorMsg && (
+                  <div className="rounded-md bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-[13.5px]">
+                    {errorMsg}
+                  </div>
+                )}
+
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Full name *</label>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                    >
+                      Full Name *
+                    </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
                       required
                       placeholder="Rahul Verma"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full bg-gray-50 border border-gray-200 rounded-sm px-3 py-2 text-xs text-gray-900 outline-none focus:bg-white focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all placeholder:text-gray-400"
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Phone number *</label>
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                    >
+                      Phone Number *
+                    </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       name="phone"
                       required
                       placeholder="9876543210"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full bg-gray-50 border border-gray-200 rounded-sm px-3 py-2 text-xs text-gray-900 outline-none focus:bg-white focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all placeholder:text-gray-400"
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Email address *</label>
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                  >
+                    Email Address *
+                  </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     required
                     placeholder="rahul.verma@gmail.com"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-sm px-3 py-2 text-xs text-gray-900 outline-none focus:bg-white focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all placeholder:text-gray-400"
+                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
                   />
                 </div>
 
-                <div className="grid gap-3.5 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Service needed</label>
-                    <div className="relative">
-                      <select
-                        name="service"
-                        value={formData.service}
-                        onChange={handleChange}
-                        className="w-full appearance-none bg-gray-50 border border-gray-200 rounded-sm pl-3 pr-8 py-2 text-xs text-gray-900 outline-none focus:bg-white focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all cursor-pointer"
-                      >
-                        <option value="">Select a service</option>
-                        <option>SEO Services</option>
-                        <option>Google Ads / PPC</option>
-                        <option>Social Media Marketing</option>
-                        <option>Website Development</option>
-                        <option>UGC Video Services</option>
-                        <option>Content Marketing</option>
-                        <option>Custom Package</option>
-                      </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
-                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                          <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                        </svg>
-                      </div>
-                    </div>
+                    <label
+                      htmlFor="contact-service"
+                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                    >
+                      Service Needed
+                    </label>
+                    <select
+                      id="contact-service"
+                      name="service"
+                      value={formData.service}
+                      onChange={handleChange}
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
+                    >
+                      <option value="">Select a service</option>
+                      <option>SEO Services</option>
+                      <option>Google Ads / PPC</option>
+                      <option>Social Media Marketing</option>
+                      <option>Website Development</option>
+                      <option>UGC Video Services</option>
+                      <option>Content Marketing</option>
+                      <option>Custom Package</option>
+                    </select>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Monthly budget</label>
-                    <div className="relative">
-                      <select
-                        name="budget"
-                        value={formData.budget}
-                        onChange={handleChange}
-                        className="w-full appearance-none bg-gray-50 border border-gray-200 rounded-sm pl-3 pr-8 py-2 text-xs text-gray-900 outline-none focus:bg-white focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all cursor-pointer"
-                      >
-                        <option value="">Select budget</option>
-                        <option>₹8,000 – Starter</option>
-                        <option>₹15,000 – Growth</option>
-                        <option>₹20,000 – Pro</option>
-                        <option>₹30,000 – Enterprise</option>
-                        <option>Custom Budget</option>
-                      </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
-                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                          <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                        </svg>
-                      </div>
-                    </div>
+                    <label
+                      htmlFor="contact-budget"
+                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                    >
+                      Monthly Budget
+                    </label>
+                    <select
+                      id="contact-budget"
+                      name="budget"
+                      value={formData.budget}
+                      onChange={handleChange}
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
+                    >
+                      <option value="">Select budget</option>
+                      <option>₹8,000 – Starter</option>
+                      <option>₹15,000 – Growth</option>
+                      <option>₹20,000 – Pro</option>
+                      <option>₹30,000 – Enterprise</option>
+                      <option>Custom Budget</option>
+                    </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Tell us about your project</label>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                  >
+                    Tell Us About Your Project
+                  </label>
                   <textarea
+                    id="contact-message"
                     name="message"
-                    rows={3}
-                    placeholder="Describe your goals, current challenges, and ideal outcome..."
+                    rows={4}
+                    placeholder="Describe your business, current marketing challenges, and target outcomes..."
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-sm px-3 py-2 text-xs text-gray-900 outline-none focus:bg-white focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all resize-none placeholder:text-gray-400 animate-none"
+                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all resize-none placeholder:text-[#94A3B8]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-sm transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-3 text-xs"
+                  className="w-full bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3.5 px-6 rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 text-[14.5px]"
                 >
                   {loading ? (
                     <>
-                      <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/50 border-t-white" /> Sending...
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/50 border-t-white" />
+                      Sending Enquiry...
                     </>
                   ) : (
-                    <>Send Message <FaArrowRight size={10} /></>
+                    <>
+                      Send Message <FaArrowRight size={12} />
+                    </>
                   )}
                 </button>
               </form>
             )}
           </div>
         </div>
+      </section>
 
-        {/* ── EMBEDDED GOOGLE MAP ── */}
-        <section className="w-full bg-white border border-gray-200 rounded-sm p-4 shadow-md">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3161.599392042484!2d85.33054227455118!3d23.37717460300381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4e16cc23002f7%3A0xba452fb3a66e3e3!2sSan%20Innovation%20E-Services%20Pvt.%20Ltd.!5e1!3m2!1sen!2sin!4v1784607803474!5m2!1sen!2sin"
-            width="100%"
-            height="320"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="rounded-sm shadow-sm"
-          ></iframe>
-        </section>
-
-      </div>
+      {/* 3. EMBEDDED MAP (#FFFFFF) */}
+      <section className="w-full bg-white py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0A2E4D]">
+              Visit Our Ranchi Office
+            </h2>
+            <p className="text-[14px] text-[#64748B] mt-1">
+              San Innovation E-Services Pvt. Ltd., Ranchi, Jharkhand
+            </p>
+          </div>
+          <div className="border border-[#E2E8F0] rounded-lg overflow-hidden shadow-xs">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3161.599392042484!2d85.33054227455118!3d23.37717460300381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4e16cc23002f7%3A0xba452fb3a66e3e3!2sSan%20Innovation%20E-Services%20Pvt.%20Ltd.!5e1!3m2!1sen!2sin!4v1784607803474!5m2!1sen!2sin"
+              width="100%"
+              height="360"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="San Innovation Ranchi Office Map"
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

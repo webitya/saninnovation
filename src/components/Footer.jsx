@@ -1,12 +1,8 @@
 import Link from "next/link";
-import {
-  FaPhone,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaArrowRight,
-} from "react-icons/fa";
+import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";
 
 const serviceLinks = [
+  { href: "/services", label: "All Services" },
   { href: "/services/seo-services", label: "SEO Services" },
   { href: "/services/google-ads-ppc", label: "Google Ads & PPC" },
   { href: "/services/ugc-video-services", label: "UGC Video Services" },
@@ -14,72 +10,80 @@ const serviceLinks = [
 
 const companyLinks = [
   { href: "/about-us", label: "About Us" },
+  { href: "/about-us/our-team", label: "Our Team" },
   { href: "/ranchi", label: "Local Agency in Ranchi" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Blog & Insights" },
   { href: "/pay-online", label: "Pay Online" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact-us", label: "Contact Us" },
 ];
 
 const policyLinks = [
-  { href: "/shipping-policy", label: "Shipping Policy" },
-  { href: "/refund-policy", label: "Refund Policy" },
-  { href: "/cancellation-returns", label: "Cancellation & Returns" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-of-service", label: "Terms of Service" },
+  { href: "/refund-policy", label: "Refund Policy" },
+  { href: "/shipping-policy", label: "Shipping Policy" },
+  { href: "/cancellation-returns", label: "Cancellation & Returns" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#080808] border-t border-white/8 text-white">
-      {/* ── Links Grid ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1fr]">
+    <footer className="bg-[#061A2C] text-white border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
           {/* Brand Column */}
           <div className="space-y-5">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-block bg-white rounded-md p-1.5">
               <img
                 src="/saninnovationlogo.jpeg"
                 alt="San Innovation Logo"
-                className="h-10 w-auto object-contain"
+                className="h-9 w-auto object-contain"
               />
             </Link>
-            <p className="text-gray-500 text-[13px] leading-relaxed max-w-sm">
-              Performance-driven digital marketing for businesses in Ranchi and Jharkhand, built around measurable growth and local expertise.
+            <p className="text-[#CBD5E1] text-[14px] leading-relaxed max-w-sm">
+              A Ranchi-born, performance-driven digital agency helping businesses across Jharkhand and India turn search, paid ads, and content into measurable revenue.
             </p>
-            <div className="space-y-2.5 text-[13px]">
+            <div className="space-y-3 text-[13.5px] pt-1">
               <a
                 href="tel:9470352144"
-                className="flex items-center gap-2.5 text-gray-400 hover:text-white transition-colors group"
+                className="flex items-center gap-3 text-[#CBD5E1] hover:text-white transition-colors tabular-nums"
               >
-                <FaPhone size={12} className="text-blue-500 shrink-0" />
-                9470352144
+                <FaPhone size={12} className="text-[#F16336] shrink-0" />
+                +91 9470352144
               </a>
               <a
                 href="mailto:info@saninnovation.in"
-                className="flex items-center gap-2.5 text-gray-400 hover:text-white transition-colors"
+                className="flex items-center gap-3 text-[#CBD5E1] hover:text-white transition-colors"
               >
-                <FaEnvelope size={12} className="text-blue-500 shrink-0" />
+                <FaEnvelope size={12} className="text-[#F16336] shrink-0" />
                 info@saninnovation.in
               </a>
-              <div className="flex items-center gap-2.5 text-gray-400">
-                <FaMapMarkerAlt size={12} className="text-blue-500 shrink-0" />
-                Ranchi, Jharkhand, India
+              <div className="flex items-center gap-3 text-[#CBD5E1]">
+                <FaMapMarkerAlt size={12} className="text-[#F16336] shrink-0" />
+                Ranchi, Jharkhand 834001, India
               </div>
+            </div>
+            <div className="pt-2">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#F16336] hover:text-white transition-colors"
+              >
+                Schedule a Strategy Call <FaArrowRight size={11} />
+              </Link>
             </div>
           </div>
 
           {/* Services */}
           <div>
-            <h3 className="text-[11px] font-bold mb-4 uppercase tracking-[0.2em] text-gray-500">
+            <h3 className="text-[13px] font-semibold mb-4 text-white tracking-wide">
               Services
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {serviceLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-[13px] text-gray-400 hover:text-white hover:pl-1 transition-all duration-150 block font-medium"
+                    className="text-[13.5px] text-[#CBD5E1] hover:text-white transition-colors block"
                   >
                     {l.label}
                   </Link>
@@ -90,15 +94,15 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h3 className="text-[11px] font-bold mb-4 uppercase tracking-[0.2em] text-gray-500">
+            <h3 className="text-[13px] font-semibold mb-4 text-white tracking-wide">
               Company
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-[13px] text-gray-400 hover:text-white hover:pl-1 transition-all duration-150 block font-medium"
+                    className="text-[13.5px] text-[#CBD5E1] hover:text-white transition-colors block"
                   >
                     {l.label}
                   </Link>
@@ -107,17 +111,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Policies */}
+          {/* Legal */}
           <div>
-            <h3 className="text-[11px] font-bold mb-4 uppercase tracking-[0.2em] text-gray-500">
-              Legal
+            <h3 className="text-[13px] font-semibold mb-4 text-white tracking-wide">
+              Legal & Policies
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {policyLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-[13px] text-gray-400 hover:text-white hover:pl-1 transition-all duration-150 block font-medium"
+                    className="text-[13.5px] text-[#CBD5E1] hover:text-white transition-colors block"
                   >
                     {l.label}
                   </Link>
@@ -128,9 +132,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-10 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-3 text-gray-600 text-xs">
+        <div className="mt-12 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[#94A3B8] text-[13px]">
           <p>© {new Date().getFullYear()} San Innovation Eservice Pvt. Ltd. All rights reserved.</p>
-          <p className="text-gray-700">Made in Ranchi, Jharkhand</p>
+          <p>Ranchi, Jharkhand · India</p>
         </div>
       </div>
     </footer>

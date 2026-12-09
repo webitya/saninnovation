@@ -14,9 +14,10 @@ export async function POST(request) {
       phone,
       purpose,
       amount,
+      baseAmount,
+      gstAmount,
     } = body;
 
-    // Validate that all required properties are present
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
       return NextResponse.json(
         { error: "Missing required payment details (order_id, payment_id, signature)." },
@@ -32,8 +33,7 @@ export async function POST(request) {
       );
     }
 
-    // Verify signature using crypto HMAC SHA256
-    const dataToSign = razorpay_order_id + "|" + razorpay_payment_id;
+    const dataToSign = `${razorpay_order_id}|${razorpay_payment_id}`;
     const expectedSignature = crypto
       .createHmac("sha256", secret)
       .update(dataToSign)
@@ -42,9 +42,6 @@ export async function POST(request) {
     const isVerified = expectedSignature === razorpay_signature;
 
     if (isVerified) {
-      // Payment verified successfully
-      console.log(`[RAZORPAY SUCCESS] Verified payment for Order ID: ${razorpay_order_id}, Payment ID: ${razorpay_payment_id}`);
-      
       try {
         const client = await clientPromise;
         const db = client.db();
@@ -54,12 +51,13 @@ export async function POST(request) {
           phone: phone || "9876543210",
           purpose: purpose || "Invoice Payment",
           amount: amount ? Number(amount) : 0,
+          baseAmount: baseAmount ? Number(baseAmount) : amount ? Number(amount) : 0,
+          gstAmount: gstAmount !== undefined ? Number(gstAmount) : 0,
           orderId: razorpay_order_id,
           paymentId: razorpay_payment_id,
           status: "success",
           createdAt: new Date(),
         });
-        console.log("[MONGODB PAYMENT SAVED] logged Razorpay transaction successfully.");
       } catch (dbErr) {
         console.error("Failed to save transaction logs to MongoDB:", dbErr);
       }
@@ -70,15 +68,12 @@ export async function POST(request) {
         paymentId: razorpay_payment_id,
         orderId: razorpay_order_id,
       });
-    } else {
-      // Verification failed
-      console.warn(`[RAZORPAY WARNING] Signature mismatch for Order ID: ${razorpay_order_id}`);
-      
-      return NextResponse.json(
-        { success: false, error: "Payment verification failed. Invalid signature." },
-        { status: 400 }
-      );
     }
+
+    return NextResponse.json(
+      { success: false, error: "Payment verification failed. Invalid signature." },
+      { status: 400 }
+    );
   } catch (error) {
     console.error("Error verifying Razorpay payment:", error);
     return NextResponse.json(

@@ -1,54 +1,72 @@
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 
-// Initialize Razorpay SDK with environment variables
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET,
-});
-
 export async function POST(request) {
   try {
-    const body = await request.json();
-    const { amount, purpose, customerName, customerEmail, customerPhone } = body;
+    const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
 
-    // Validate the amount is a valid positive number
-    if (!amount || isNaN(amount) || Number(amount) <= 0) {
+    if (!keyId || !keySecret) {
       return NextResponse.json(
-        { error: "Invalid amount. Amount must be a positive number." },
+        { error: "Razorpay gateway credentials are not configured on the server." },
+        { status: 500 }
+      );
+    }
+
+    const razorpay = new Razorpay({
+      key_id: keyId,
+      key_secret: keySecret,
+    });
+
+    const body = await request.json();
+    const {
+      amount,
+      baseAmount,
+      gstAmount,
+      purpose,
+      customerName,
+      customerEmail,
+      customerPhone,
+    } = body;
+
+    const numericAmount = Number(amount);
+    if (!amount || Number.isNaN(numericAmount) || numericAmount < 1) {
+      return NextResponse.json(
+        { error: "Invalid amount. Minimum payable amount is ₹1." },
         { status: 400 }
       );
     }
 
-    // Convert amount to paise (Razorpay processes amounts in the smallest currency unit)
-    const amountInPaise = Math.round(Number(amount) * 100);
+    const amountInPaise = Math.round(numericAmount * 100);
 
     const options = {
       amount: amountInPaise,
       currency: "INR",
       receipt: `rcpt_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       notes: {
-        purpose: purpose || "General payment",
-        customerName: customerName || "N/A",
-        customerEmail: customerEmail || "N/A",
-        customerPhone: customerPhone || "N/A",
+        purpose: String(purpose || "General payment").slice(0, 200),
+        baseAmount: baseAmount ? String(baseAmount) : String(numericAmount),
+        gstAmount: gstAmount !== undefined ? String(gstAmount) : "0",
+        customerName: String(customerName || "N/A").slice(0, 120),
+        customerEmail: String(customerEmail || "N/A").slice(0, 120),
+        customerPhone: String(customerPhone || "N/A").slice(0, 30),
       },
     };
 
-    // Create the order on Razorpay
     const order = await razorpay.orders.create(options);
 
     return NextResponse.json({
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
-      keyId: process.env.RAZORPAY_KEY_ID,
+      keyId,
     });
   } catch (error) {
     console.error("Error creating Razorpay order:", error);
-    return NextResponse.json(
-      { error: error.message || "Failed to create Razorpay order" },
-      { status: 500 }
-    );
+    const errorMessage =
+      error?.error?.description ||
+      error?.message ||
+      "Failed to create Razorpay order";
+    return NextResponse.json({ error: errorMessage }, { status: 500 });
   }
 }
