@@ -4,7 +4,10 @@ export const metadata = {
     "Meet the Google Partner and Meta Blueprint certified specialists behind San Innovation in Ranchi.",
 };
 
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
+import { getSiteContentFromMongo } from "@/lib/catalog";
 import {
   FaArrowRight,
   FaGoogle,
@@ -16,42 +19,23 @@ import {
   FaBullseye,
 } from "react-icons/fa";
 
-const teamMembers = [
-  {
-    avatarIcon: FaUserTie,
-    name: "San Innovation Leadership",
-    role: "Technical SEO & Growth Strategy",
-    credential: "Google Partner Certified",
-    icon: FaGoogle,
-    bio: "Specializes in Technical SEO, Core Web Vitals architecture, E-E-A-T authority building, and multi-city search expansion across Jharkhand.",
-  },
-  {
-    avatarIcon: FaBullseye,
-    name: "PPC & Paid Media Lead",
-    role: "Performance Acquisition",
-    credential: "Meta Blueprint & Search Certified",
-    icon: FaFacebook,
-    bio: "Manages high-intent Google Search, Display, and Meta ad funnels engineered to maximize ROAS and lower cost-per-lead.",
-  },
-  {
-    avatarIcon: FaVideo,
-    name: "UGC & Creative Strategist",
-    role: "Creator Storytelling & Reels",
-    credential: "Short-Form Conversion Specialist",
-    icon: FaVideo,
-    bio: "Leads creator vetting, scroll-stopping hook scripts, and iterative A/B creative testing for authentic brand trust.",
-  },
-  {
-    avatarIcon: FaCode,
-    name: "Web & Analytics Engineering",
-    role: "Conversion Web Development",
-    credential: "Core Web Vitals & Schema Specialist",
-    icon: FaCode,
-    bio: "Builds fast, mobile-first Next.js and responsive websites wired with clean conversion tracking and structured JSON-LD.",
-  },
-];
+const AVATAR_ICONS = {
+  user: FaUserTie,
+  bullseye: FaBullseye,
+  video: FaVideo,
+  code: FaCode,
+};
 
-export default function OurTeam() {
+const BADGE_ICONS = {
+  google: FaGoogle,
+  facebook: FaFacebook,
+  video: FaVideo,
+  code: FaCode,
+};
+
+export default async function OurTeam() {
+  const { teamMembers } = await getSiteContentFromMongo({ includeInactive: false });
+
   return (
     <div className="w-full bg-white">
       {/* Editorial Header */}
@@ -66,15 +50,15 @@ export default function OurTeam() {
         </div>
       </section>
 
-      {/* Team Grid */}
+      {/* Team Grid (MongoDB) */}
       <section className="w-full bg-grid-slate py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {teamMembers.map((member) => {
-            const Icon = member.icon;
-            const AvatarIcon = member.avatarIcon;
+            const Icon = BADGE_ICONS[member.badgeIconKey] || FaGoogle;
+            const AvatarIcon = AVATAR_ICONS[member.iconKey] || FaUserTie;
             return (
               <div
-                key={member.name}
+                key={member._id || member.name}
                 className="bg-white rounded-lg border border-[#E2E8F0] overflow-hidden flex flex-col justify-between shadow-xs"
               >
                 <div className="p-6 text-center flex-1 flex flex-col items-center">

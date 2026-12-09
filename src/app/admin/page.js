@@ -27,8 +27,10 @@ import {
   FaBars,
   FaPhone,
   FaWhatsapp,
+  FaLayerGroup,
 } from "react-icons/fa";
 import AdminCatalogManager from "@/components/admin/AdminCatalogManager";
+import AdminSiteContentManager from "@/components/admin/AdminSiteContentManager";
 
 const LEAD_STATUS_OPTIONS = ["New", "Contacted", "Converted", "Archived"];
 
@@ -42,6 +44,9 @@ export default function AdminDashboard() {
   const [payments, setPayments] = useState([]);
   const [services, setServices] = useState([]);
   const [pricingPlans, setPricingPlans] = useState([]);
+  const [faqs, setFaqs] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
+  const [teamMembers, setTeamMembers] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [loadingData, setLoadingData] = useState(false);
   const [fetchError, setFetchError] = useState("");
@@ -80,11 +85,12 @@ export default function AdminDashboard() {
     setLoadingData(true);
     setFetchError("");
     try {
-      const [leadsRes, paymentsRes, servicesRes, pricingRes, blogsRes] = await Promise.all([
+      const [leadsRes, paymentsRes, servicesRes, pricingRes, contentRes, blogsRes] = await Promise.all([
         fetch("/api/admin/leads"),
         fetch("/api/admin/payments"),
         fetch("/api/admin/services"),
         fetch("/api/admin/pricing"),
+        fetch("/api/admin/content"),
         fetch("/api/admin/blogs"),
       ]);
 
@@ -92,24 +98,32 @@ export default function AdminDashboard() {
         leadsRes.status === 401 ||
         paymentsRes.status === 401 ||
         servicesRes.status === 401 ||
-        pricingRes.status === 401
+        pricingRes.status === 401 ||
+        contentRes.status === 401
       ) {
         window.location.href = "/admin-login";
         return;
       }
 
-      const [leadsData, paymentsData, servicesData, pricingData, blogsData] = await Promise.all([
-        leadsRes.json(),
-        paymentsRes.json(),
-        servicesRes.json(),
-        pricingRes.json(),
-        blogsRes.json(),
-      ]);
+      const [leadsData, paymentsData, servicesData, pricingData, contentData, blogsData] =
+        await Promise.all([
+          leadsRes.json(),
+          paymentsRes.json(),
+          servicesRes.json(),
+          pricingRes.json(),
+          contentRes.json(),
+          blogsRes.json(),
+        ]);
 
       if (leadsRes.ok) setLeads(leadsData.leads || []);
       if (paymentsRes.ok) setPayments(paymentsData.payments || []);
       if (servicesRes.ok) setServices(servicesData.services || []);
       if (pricingRes.ok) setPricingPlans(pricingData.pricingPlans || []);
+      if (contentRes.ok) {
+        setFaqs(contentData.faqs || []);
+        setTestimonials(contentData.testimonials || []);
+        setTeamMembers(contentData.teamMembers || []);
+      }
       if (blogsRes.ok) setBlogs(blogsData.blogs || []);
     } catch (err) {
       console.error("Admin fetch error:", err);
@@ -415,6 +429,12 @@ export default function AdminDashboard() {
       icon: FaTags,
       count: services.length + pricingPlans.length,
     },
+    {
+      id: "content",
+      label: "FAQs, Team & Reviews",
+      icon: FaLayerGroup,
+      count: faqs.length + testimonials.length + teamMembers.length,
+    },
     { id: "blogs", label: "Blogs", icon: FaBlog, count: blogs.length },
   ];
 
@@ -547,6 +567,7 @@ export default function AdminDashboard() {
               {activeTab === "leads" && "Enquiry Leads Management"}
               {activeTab === "payments" && "Razorpay Payments & GST Ledger"}
               {activeTab === "catalog" && "Services & 18% GST Pricing (MongoDB)"}
+              {activeTab === "content" && "FAQs, Team & Testimonials (MongoDB)"}
               {activeTab === "blogs" &&
                 (showBlogForm
                   ? editingBlogId
@@ -561,6 +582,8 @@ export default function AdminDashboard() {
                 "All verified Razorpay transactions with itemized Base + 18% GST breakdown."}
               {activeTab === "catalog" &&
                 "Edit services and pricing packages stored in MongoDB—changes reflect live across all pages."}
+              {activeTab === "content" &&
+                "Edit FAQs, client testimonials, and team specialists stored in MongoDB."}
               {activeTab === "blogs" &&
                 "Publish SEO articles and rich media posts directly to MongoDB."}
             </p>
@@ -1085,6 +1108,18 @@ export default function AdminDashboard() {
             pricingPlans={pricingPlans}
             setPricingPlans={setPricingPlans}
             onReloadCatalog={fetchAllData}
+          />
+        )}
+
+        {/* TAB 3B: SITE CONTENT (FAQS, TESTIMONIALS, TEAM) */}
+        {activeTab === "content" && (
+          <AdminSiteContentManager
+            faqs={faqs}
+            setFaqs={setFaqs}
+            testimonials={testimonials}
+            setTestimonials={setTestimonials}
+            teamMembers={teamMembers}
+            setTeamMembers={setTeamMembers}
           />
         )}
 

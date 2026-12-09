@@ -13,75 +13,30 @@ import {
   FaUserTie,
 } from "react-icons/fa";
 
-const testimonials = [
-  {
-    quote:
-      "San Innovation transformed our online enquiries in Ranchi. Within four months of technical SEO and Google Business Profile optimization, our clinic calls tripled without increasing ad spend.",
-    name: "Dr. Anurag Sinha",
-    role: "Director, MedCare Diagnostics · Ranchi",
-  },
-  {
-    quote:
-      "Unlike outside agencies that send confusing PDF reports, their team sits with us, tracks real cost-per-lead, and continuously improves our Google Ads ROAS. Truly transparent partners.",
-    name: "Vikramaditya Mehta",
-    role: "Founder, Horizon Coaching Institute · Bokaro",
-  },
-  {
-    quote:
-      "Their UGC video scripts and Meta campaigns helped our retail brand reach younger buyers across Jamshedpur and Dhanbad. Our cost per acquisition dropped by 38% in sixty days.",
-    name: "Priya Kumari",
-    role: "Co-Founder, Veda Home Living · Jamshedpur",
-  },
-  {
-    quote:
-      "From rebuilding our slow website to ranking on page one for regional industrial keywords, San Innovation delivered every milestone on time with zero lock-in pressure.",
-    name: "Rajeshwar Prasad",
-    role: "Managing Partner, Chotanagpur BuildTech · Ranchi",
-  },
-];
-
-const homeFaqs = [
-  {
-    q: "What digital marketing services does San Innovation provide?",
-    a: "We deliver full-stack performance marketing including Technical & Local SEO, Google Ads & PPC management, UGC Video production for Meta, high-speed Website Development, Social Media Marketing, and Generative Engine Optimization (GEO).",
-  },
-  {
-    q: "Is there any long-term contract lock-in period?",
-    a: "No. We operate on flexible month-to-month retainers for recurring campaigns. You stay with us because of measurable results—never because of restrictive paperwork.",
-  },
-  {
-    q: "How long does it take to see measurable results from SEO?",
-    a: "Technical fixes and Google Business Profile improvements typically show early movement within 45–60 days, while competitive page-one rankings compound strongly between 90 and 120 days.",
-  },
-  {
-    q: "Do you work with startups and local businesses in Jharkhand?",
-    a: "Yes. Our starter SEO packages begin at ₹8,000/month and PPC management starts at ₹10,000/month—specifically structured for growing businesses in Ranchi, Jamshedpur, Dhanbad, Bokaro, and across India.",
-  },
-  {
-    q: "What is GEO (Generative Engine Optimization)?",
-    a: "GEO structures your brand entities, schema, and authoritative content so Google AI Overviews, ChatGPT, and modern answer engines cite your business accurately alongside traditional search results.",
-  },
-  {
-    q: "How do I track campaign performance and ROI?",
-    a: "Every client gets direct access to a dedicated account coordinator, clear monthly ROI reports covering impressions, clicks, cost-per-lead, and conversion tracking, plus regular sync calls.",
-  },
-];
-
-export function TestimonialsSection() {
+export function TestimonialsSection({ testimonials = [] }) {
   const [startIdx, setStartIdx] = useState(0);
 
+  if (!testimonials || testimonials.length === 0) {
+    return null;
+  }
+
   const handlePrev = () => {
-    setStartIdx((prev) => (prev === 0 ? testimonials.length - 2 : prev - 1));
+    setStartIdx((prev) =>
+      prev === 0 ? Math.max(0, testimonials.length - 2) : prev - 1
+    );
   };
 
   const handleNext = () => {
     setStartIdx((prev) => (prev >= testimonials.length - 2 ? 0 : prev + 1));
   };
 
-  const visiblePair = [
-    testimonials[startIdx % testimonials.length],
-    testimonials[(startIdx + 1) % testimonials.length],
-  ];
+  const visiblePair =
+    testimonials.length === 1
+      ? [testimonials[0]]
+      : [
+          testimonials[startIdx % testimonials.length],
+          testimonials[(startIdx + 1) % testimonials.length],
+        ];
 
   return (
     <section className="w-full bg-grid-slate py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-b border-[#E2E8F0]">
@@ -95,30 +50,32 @@ export function TestimonialsSection() {
               Real feedback from business owners across Ranchi and Jharkhand who trust us with their growth.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous testimonials"
-              className="w-9 h-9 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <FaChevronLeft size={12} />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next testimonials"
-              className="w-9 h-9 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <FaChevronRight size={12} />
-            </button>
-          </div>
+          {testimonials.length > 2 && (
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous testimonials"
+                className="w-9 h-9 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <FaChevronLeft size={12} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next testimonials"
+                className="w-9 h-9 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <FaChevronRight size={12} />
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {visiblePair.map((item) => (
             <div
-              key={item.name}
+              key={item._id || item.name}
               className="bg-white rounded-lg border border-[#E2E8F0] p-6 flex flex-col justify-between shadow-xs"
             >
               <div>
@@ -144,8 +101,12 @@ export function TestimonialsSection() {
   );
 }
 
-export function SplitFaqSection() {
+export function SplitFaqSection({ faqs = [] }) {
   const [openIndex, setOpenIndex] = useState(0);
+
+  if (!faqs || faqs.length === 0) {
+    return null;
+  }
 
   return (
     <section className="w-full bg-grid-light py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
@@ -163,7 +124,7 @@ export function SplitFaqSection() {
               href="/faq"
               className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1463B8] hover:text-[#0A2E4D] transition-colors"
             >
-              Explore all 20 FAQs <FaArrowRight size={11} />
+              Explore all FAQs <FaArrowRight size={11} />
             </Link>
           </div>
         </div>
@@ -171,10 +132,10 @@ export function SplitFaqSection() {
         {/* Right Deep Navy Accordion Panel */}
         <div className="lg:col-span-7 bg-[#0A2E4D] rounded-lg p-5 sm:p-7 shadow-[0_14px_34px_rgba(6,26,44,0.16)]">
           <div className="divide-y divide-white/12">
-            {homeFaqs.map((faq, idx) => {
+            {faqs.map((faq, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={faq.q} className="py-3 first:pt-0.5 last:pb-0.5">
+                <div key={faq._id || faq.q} className="py-3 first:pt-0.5 last:pb-0.5">
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
@@ -248,7 +209,6 @@ export function HomeConsultationForm({ serviceOptions = [] }) {
 
   return (
     <section className="w-full bg-grid-navy relative overflow-hidden py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
-      {/* Subtle architectural corner shapes matching reference layout */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-16 -left-16 w-48 h-48 rounded-full bg-[#F16336]/15"

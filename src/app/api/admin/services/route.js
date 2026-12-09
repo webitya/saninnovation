@@ -2,11 +2,7 @@ import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 import { verifyAdminRequest } from "@/lib/adminAuth";
-import {
-  computeGstBreakdown,
-  getCatalogFromMongo,
-  seedCatalogToMongo,
-} from "@/lib/catalog";
+import { computeGstBreakdown, getCatalogFromMongo } from "@/lib/catalog";
 
 export async function GET(request) {
   try {
@@ -28,12 +24,6 @@ export async function POST(request) {
     }
 
     const body = await request.json();
-
-    if (body.action === "seed") {
-      const result = await seedCatalogToMongo({ resetExisting: Boolean(body.resetExisting) });
-      const { services, pricingPlans } = await getCatalogFromMongo({ includeInactive: true });
-      return NextResponse.json({ success: true, ...result, services, pricingPlans });
-    }
 
     const {
       title,

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import clientPromise from "@/lib/mongodb";
-import { getCatalogFromMongo } from "@/lib/catalog";
+import { getCatalogFromMongo, getSiteContentFromMongo } from "@/lib/catalog";
 import {
   FaSearch,
   FaBullseye,
@@ -49,7 +49,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const SERVICE_ICONS = {
+const ICON_MAP = {
   search: FaSearch,
   desktop: FaDesktop,
   bullseye: FaBullseye,
@@ -57,6 +57,8 @@ const SERVICE_ICONS = {
   share: FaShareAlt,
   brain: FaBrain,
   globe: FaGlobe,
+  user: FaUserTie,
+  code: FaLaptopCode,
 };
 
 const whyChooseItems = [
@@ -138,61 +140,16 @@ const kpiMetrics = [
   { value: "98%", label: "Annual Retention", icon: FaStar },
 ];
 
-const teamPreview = [
-  {
-    icon: FaUserTie,
-    name: "San Innovation Leadership",
-    role: "Technical SEO & Growth Strategy",
-    detail: "Google Partner certified lead focused on SERP dominance and E-E-A-T architecture.",
-  },
-  {
-    icon: FaBullseye,
-    name: "Performance Media Lead",
-    role: "Google Ads & Meta Blueprint",
-    detail: "Specialist in high-intent search funnels, ROAS optimization, and conversion tracking.",
-  },
-  {
-    icon: FaVideo,
-    name: "Creative & UGC Studio",
-    role: "Video Storytelling & Web UX",
-    detail: "Creator sourcing, hook-driven scripting, and Core Web Vitals engineering.",
-  },
-];
-
-const fallbackBlogs = [
-  {
-    slug: null,
-    href: "/services/seo-services",
-    date: "SEO Strategy",
-    title: "How Local Businesses in Ranchi Win Page-One Google Rankings",
-    excerpt:
-      "A practical breakdown of Google Business Profile signals, local citations, and Core Web Vitals that move rankings in Jharkhand.",
-    thumbnailUrl: null,
-  },
-  {
-    slug: null,
-    href: "/services/google-ads-ppc",
-    date: "Paid Media",
-    title: "Reducing Cost-Per-Lead in Google Ads Without Cutting Volume",
-    excerpt:
-      "Why tight negative keyword hygiene, landing page alignment, and intent segmentation outperform broad automated bidding.",
-    thumbnailUrl: null,
-  },
-  {
-    slug: null,
-    href: "/services/ugc-video-services",
-    date: "Creative & Meta",
-    title: "Why Creator-Led UGC Videos Outperform Studio Ads on Instagram",
-    excerpt:
-      "Authentic storytelling builds immediate trust in the first three seconds—driving higher click-through rates and lower CPA.",
-    thumbnailUrl: null,
-  },
-];
-
 export default async function Home() {
-  const { services, pricingPlans } = await getCatalogFromMongo({ includeInactive: false });
+  const [{ services, pricingPlans }, { faqs, testimonials, teamMembers }] = await Promise.all([
+    getCatalogFromMongo({ includeInactive: false }),
+    getSiteContentFromMongo({ includeInactive: false }),
+  ]);
+
   const coreServices = services.filter((s) => s.showOnHome !== false);
   const flagshipPlans = pricingPlans.filter((p) => p.category === "seo-annual").slice(0, 2);
+  const teamPreview = teamMembers.filter((m) => m.showOnHome !== false);
+  const homeFaqs = faqs.filter((f) => f.showOnHome);
 
   let latestBlogs = [];
   try {
@@ -222,8 +179,6 @@ export default async function Home() {
   } catch {
     latestBlogs = [];
   }
-
-  const displayBlogs = latestBlogs.length > 0 ? latestBlogs : fallbackBlogs;
 
   const schemaMarkup = {
     "@context": "https://schema.org",
@@ -417,7 +372,7 @@ export default async function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {coreServices.map((svc) => {
-              const Icon = SERVICE_ICONS[svc.iconKey] || FaSearch;
+              const Icon = ICON_MAP[svc.iconKey] || FaSearch;
               return (
                 <Link
                   key={svc._id || svc.title}
@@ -737,10 +692,10 @@ export default async function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {teamPreview.map((member) => {
-              const Icon = member.icon;
+              const Icon = ICON_MAP[member.iconKey] || FaUserTie;
               return (
                 <div
-                  key={member.name}
+                  key={member._id || member.name}
                   className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-white flex flex-col justify-between shadow-xs"
                 >
                   <div className="p-6 text-center flex-1 flex flex-col items-center justify-center bg-grid-slate">
@@ -748,7 +703,7 @@ export default async function Home() {
                       <Icon size={22} />
                     </div>
                     <p className="text-[13px] text-[#475569] leading-relaxed">
-                      {member.detail}
+                      {member.bio}
                     </p>
                   </div>
                   <div className="bg-[#F16336] text-white px-4 py-3.5 text-center">
@@ -771,13 +726,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 9. TESTIMONIALS CAROUSEL */}
-      <TestimonialsSection />
+      {/* 9. TESTIMONIALS CAROUSEL (FROM MONGODB) */}
+      <TestimonialsSection testimonials={testimonials} />
 
-      {/* 10. INTERACTIVE SPLIT FAQ ACCORDION */}
-      <SplitFaqSection />
+      {/* 10. INTERACTIVE SPLIT FAQ ACCORDION (FROM MONGODB) */}
+      <SplitFaqSection faqs={homeFaqs} />
 
-      {/* 11. LATEST BLOG INSIGHTS */}
+      {/* 11. LATEST BLOG INSIGHTS (FROM MONGODB) */}
       <section className="w-full bg-grid-slate py-12 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -797,50 +752,59 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {displayBlogs.map((post, i) => (
-              <Link
-                key={post.slug || i}
-                href={post.href}
-                className="group rounded-lg border border-[#E2E8F0] bg-white overflow-hidden hover:border-[#1463B8] transition-colors flex flex-col justify-between shadow-xs"
-              >
-                <div>
-                  <div className="aspect-video w-full bg-[#EEF5FC] border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
-                    {post.thumbnailUrl ? (
-                      <img
-                        src={post.thumbnailUrl}
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center text-[#94A3B8] gap-2">
-                        <FaBookOpen size={22} className="text-[#1463B8]/50" />
-                        <span className="text-[12px] font-medium text-[#64748B]">
-                          San Innovation Insights
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="p-5 space-y-2">
-                    <div className="text-[12px] font-medium text-[#64748B]">
-                      {post.date}
+          {latestBlogs.length === 0 ? (
+            <div className="bg-white border border-[#E2E8F0] rounded-lg p-8 text-center">
+              <FaBookOpen size={22} className="text-[#1463B8]/60 mx-auto mb-2.5" />
+              <p className="text-[14px] text-[#475569]">
+                New articles are being published from our editorial desk. Visit our blog page for updates.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {latestBlogs.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={post.href}
+                  className="group rounded-lg border border-[#E2E8F0] bg-white overflow-hidden hover:border-[#1463B8] transition-colors flex flex-col justify-between shadow-xs"
+                >
+                  <div>
+                    <div className="aspect-video w-full bg-[#EEF5FC] border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
+                      {post.thumbnailUrl ? (
+                        <img
+                          src={post.thumbnailUrl}
+                          alt={post.title}
+                          className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center text-[#94A3B8] gap-2">
+                          <FaBookOpen size={22} className="text-[#1463B8]/50" />
+                          <span className="text-[12px] font-medium text-[#64748B]">
+                            San Innovation Insights
+                          </span>
+                        </div>
+                      )}
                     </div>
-                    <h3 className="text-[16px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors leading-snug line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-[13.5px] text-[#475569] leading-relaxed line-clamp-3">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                </div>
 
-                <div className="px-5 pb-5 pt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
-                  Read More <FaArrowRight size={10} />
-                </div>
-              </Link>
-            ))}
-          </div>
+                    <div className="p-5 space-y-2">
+                      <div className="text-[12px] font-medium text-[#64748B]">
+                        {post.date}
+                      </div>
+                      <h3 className="text-[16px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors leading-snug line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-[13.5px] text-[#475569] leading-relaxed line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5 pt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
+                    Read More <FaArrowRight size={10} />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

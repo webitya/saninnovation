@@ -37,7 +37,6 @@ export default function AdminCatalogManager({
   const [subTab, setSubTab] = useState("plans"); // plans | services
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [saving, setSaving] = useState(false);
-  const [syncing, setSyncing] = useState(false);
   const [feedback, setFeedback] = useState("");
 
   // Plan Modal State
@@ -294,38 +293,6 @@ export default function AdminCatalogManager({
     }
   };
 
-  const handleResetDefaults = async () => {
-    if (
-      !confirm(
-        "Re-sync all default Services & 18% GST Pricing Plans into MongoDB? This replaces existing catalog items with the default set."
-      )
-    ) {
-      return;
-    }
-    setSyncing(true);
-    try {
-      const res = await fetch("/api/admin/services", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "seed", resetExisting: true }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setServices(data.services || []);
-        setPricingPlans(data.pricingPlans || []);
-        setFeedback(
-          `Synced ${data.servicesSeeded} services and ${data.plansSeeded} pricing plans into MongoDB.`
-        );
-      } else {
-        alert(data.error || "Failed to sync defaults.");
-      }
-    } catch {
-      alert("Network error syncing catalog.");
-    } finally {
-      setSyncing(false);
-    }
-  };
-
   const filteredPlans = pricingPlans.filter(
     (p) => categoryFilter === "all" || p.category === categoryFilter
   );
@@ -377,14 +344,6 @@ export default function AdminCatalogManager({
             className="inline-flex items-center gap-1.5 border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] px-3 py-1.5 rounded-md text-[12px] font-semibold cursor-pointer"
           >
             <FaSync size={10} /> Refresh
-          </button>
-          <button
-            type="button"
-            onClick={handleResetDefaults}
-            disabled={syncing}
-            className="inline-flex items-center gap-1.5 border border-[#CBD5E1] bg-[#FDF8F2] hover:bg-[#FFF3EE] text-[#0A2E4D] px-3 py-1.5 rounded-md text-[12px] font-semibold cursor-pointer disabled:opacity-60"
-          >
-            {syncing ? "Syncing..." : "Reset Defaults to MongoDB"}
           </button>
           <button
             type="button"

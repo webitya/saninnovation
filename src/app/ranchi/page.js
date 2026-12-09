@@ -4,19 +4,34 @@ export const metadata = {
     "San Innovation is the premier Digital Marketing Agency in Ranchi. We combine Jharkhand market insight with high-ROI SEO, PPC, and UGC campaigns.",
 };
 
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
+import { getCatalogFromMongo } from "@/lib/catalog";
 import {
   FaArrowRight,
   FaMapMarkerAlt,
   FaSearch,
   FaBullseye,
   FaVideo,
+  FaDesktop,
+  FaShareAlt,
+  FaBrain,
   FaUsers,
   FaChartLine,
   FaLightbulb,
   FaShieldAlt,
   FaPhone,
 } from "react-icons/fa";
+
+const SERVICE_ICONS = {
+  search: FaSearch,
+  desktop: FaDesktop,
+  bullseye: FaBullseye,
+  video: FaVideo,
+  share: FaShareAlt,
+  brain: FaBrain,
+};
 
 const advantages = [
   {
@@ -45,27 +60,6 @@ const advantages = [
   },
 ];
 
-const localServices = [
-  {
-    href: "/services/seo-services",
-    icon: FaSearch,
-    title: "SEO Services in Ranchi",
-    desc: "Local SEO, Google Business Profile optimization, regional citations, and high-E-E-A-T content.",
-  },
-  {
-    href: "/services/google-ads-ppc",
-    icon: FaBullseye,
-    title: "PPC Management in Ranchi",
-    desc: "High-intent search and call-focused campaigns engineered for rapid local customer acquisition.",
-  },
-  {
-    href: "/services/ugc-video-services",
-    icon: FaVideo,
-    title: "UGC Video for Local Brands",
-    desc: "Creator-sourced vertical video stories and Meta ads tailored for Ranchi and Jharkhand audiences.",
-  },
-];
-
 const stats = [
   { value: "5+", label: "Years in Ranchi" },
   { value: "150+", label: "Local Clients" },
@@ -82,7 +76,10 @@ const jharkhandCities = [
   { name: "Deoghar", role: "Hospitality & Tourism" },
 ];
 
-export default function Ranchi() {
+export default async function Ranchi() {
+  const { services } = await getCatalogFromMongo({ includeInactive: false });
+  const localServices = services.filter((s) => s.showOnServicesHub !== false).slice(0, 4);
+
   return (
     <div className="w-full bg-white">
       {/* 1. HERO */}
@@ -123,7 +120,7 @@ export default function Ranchi() {
         </div>
       </section>
 
-      {/* 2. HYPERLOCAL ADVANTAGE + LOCAL SERVICES */}
+      {/* 2. HYPERLOCAL ADVANTAGE + LOCAL SERVICES (MONGODB) */}
       <section className="w-full bg-grid-navy py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid gap-8 lg:grid-cols-12 items-start">
           <div className="lg:col-span-7 space-y-5">
@@ -159,13 +156,13 @@ export default function Ranchi() {
             <h2 className="text-[18px] font-bold text-[#0A2E4D] mb-4">
               Core Ranchi Growth Services
             </h2>
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               {localServices.map((s) => {
-                const Icon = s.icon;
+                const Icon = SERVICE_ICONS[s.iconKey] || FaSearch;
                 return (
                   <Link
-                    key={s.href}
-                    href={s.href}
+                    key={s._id || s.title}
+                    href={s.href || "/services"}
                     className="group flex gap-3.5 rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] hover:bg-white hover:border-[#1463B8] p-4 transition-colors"
                   >
                     <div className="w-9 h-9 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
@@ -175,7 +172,9 @@ export default function Ranchi() {
                       <div className="text-[14.5px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors">
                         {s.title}
                       </div>
-                      <p className="text-[13px] text-[#475569] mt-0.5 leading-relaxed">{s.desc}</p>
+                      <p className="text-[13px] text-[#475569] mt-0.5 leading-relaxed">
+                        {s.shortDesc || s.description}
+                      </p>
                     </div>
                   </Link>
                 );
