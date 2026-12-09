@@ -246,19 +246,33 @@ export default async function Home() {
 
           {/* Right Concentric Orbit Brand Mark */}
           <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="relative w-56 h-56 sm:w-72 sm:h-72 flex items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-dashed border-[#CBD5E1] border-t-[#1463B8]/45 animate-orbit-slow"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-6 sm:inset-7 rounded-full border border-dashed border-[#CBD5E1]/90 border-r-[#F16336]/45 animate-orbit-reverse"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-12 sm:inset-14 rounded-full border border-dashed border-[#1463B8]/35 border-b-[#0A2E4D]/35 animate-orbit-inner"
-              />
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+              {/* Outer Orbit Ring + Search Icon */}
+              <div className="absolute inset-0 rounded-full border border-dashed border-[#CBD5E1] border-t-[#1463B8]/50 animate-orbit-slow">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#F16336]">
+                  <span className="inline-flex animate-orbit-slow-counter">
+                    <FaSearch size={12} />
+                  </span>
+                </div>
+              </div>
+
+              {/* Middle Orbit Ring + Target / PPC Icon */}
+              <div className="absolute inset-6 rounded-full border border-dashed border-[#CBD5E1] border-r-[#F16336]/50 animate-orbit-reverse">
+                <div className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#1463B8]">
+                  <span className="inline-flex animate-orbit-reverse-counter">
+                    <FaBullseye size={12} />
+                  </span>
+                </div>
+              </div>
+
+              {/* Inner Orbit Ring + Analytics / Growth Icon */}
+              <div className="absolute inset-12 rounded-full border border-dashed border-[#1463B8]/40 border-b-[#0A2E4D]/40 animate-orbit-inner">
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#0A2E4D]">
+                  <span className="inline-flex animate-orbit-inner-counter">
+                    <FaChartLine size={12} />
+                  </span>
+                </div>
+              </div>
 
               <div className="relative z-10 w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white border border-[#E2E8F0] shadow-[0_12px_30px_rgba(10,46,77,0.10)] flex flex-col items-center justify-center p-4 text-center">
                 <img
