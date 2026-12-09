@@ -123,8 +123,9 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
-          menuOpen ? "visible opacity-100" : "invisible opacity-0"
+        aria-hidden={!menuOpen}
+        className={`fixed inset-0 z-[70] lg:hidden transition-all duration-300 ${
+          menuOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"
         }`}
       >
         <div
@@ -133,7 +134,10 @@ export default function Navbar() {
         />
 
         <aside
-          className={`absolute top-0 right-0 h-full w-[min(300px,85vw)] bg-white border-l border-[#E2E8F0] flex flex-col transition-transform duration-300 ease-out ${
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className={`relative z-10 ml-auto h-[100dvh] w-[min(300px,85vw)] bg-white border-l border-[#E2E8F0] shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >

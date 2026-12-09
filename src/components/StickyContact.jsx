@@ -3,7 +3,7 @@ import { FaPhone, FaWhatsapp } from "react-icons/fa";
 
 export default function StickyContact() {
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
       <a
         href="tel:9470352144"
         aria-label="Call San Innovation"
