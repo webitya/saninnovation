@@ -61,12 +61,10 @@ export async function POST(request) {
       currency: order.currency,
       keyId,
     });
-  } catch (error) {
-    console.error("Error creating Razorpay order:", error);
-    const errorMessage =
-      error?.error?.description ||
-      error?.message ||
-      "Failed to create Razorpay order";
-    return NextResponse.json({ error: errorMessage }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to create Razorpay order" },
+      { status: 500 }
+    );
   }
 }

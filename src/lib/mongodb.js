@@ -1,13 +1,17 @@
 import { MongoClient } from "mongodb";
 
+if (typeof window !== "undefined") {
+  throw new Error("Server-only mongodb module cannot run in the browser.");
+}
+
 const uri = process.env.MONGODB_URI;
 const options = {};
 
 let client;
 let clientPromise;
 
-if (!process.env.MONGODB_URI) {
-  throw new Error("Please add your MONGODB_URI to .env.local");
+if (!uri) {
+  throw new Error("MONGODB_URI environment variable is not configured.");
 }
 
 if (process.env.NODE_ENV === "development") {

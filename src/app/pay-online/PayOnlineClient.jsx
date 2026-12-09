@@ -125,12 +125,12 @@ export default function PayOnlineClient({ presets = [] }) {
 
       const orderData = await orderRes.json();
 
-      if (!orderRes.ok || orderData.error) {
+      if (!orderRes.ok || orderData.error || !orderData.keyId) {
         throw new Error(orderData.error || "Failed to initiate payment transaction.");
       }
 
       const options = {
-        key: orderData.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency || "INR",
         name: "San Innovation Eservice Pvt. Ltd.",

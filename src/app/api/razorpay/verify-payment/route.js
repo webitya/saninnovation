@@ -18,7 +18,14 @@ export async function POST(request) {
       gstAmount,
     } = body;
 
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    if (
+      typeof razorpay_order_id !== "string" ||
+      typeof razorpay_payment_id !== "string" ||
+      typeof razorpay_signature !== "string" ||
+      !razorpay_order_id ||
+      !razorpay_payment_id ||
+      !razorpay_signature
+    ) {
       return NextResponse.json(
         { error: "Missing required payment details (order_id, payment_id, signature)." },
         { status: 400 }
@@ -39,7 +46,11 @@ export async function POST(request) {
       .update(dataToSign)
       .digest("hex");
 
-    const isVerified = expectedSignature === razorpay_signature;
+    const expectedBuf = Buffer.from(expectedSignature, "utf8");
+    const receivedBuf = Buffer.from(razorpay_signature, "utf8");
+    const isVerified =
+      expectedBuf.length === receivedBuf.length &&
+      crypto.timingSafeEqual(expectedBuf, receivedBuf);
 
     if (isVerified) {
       try {

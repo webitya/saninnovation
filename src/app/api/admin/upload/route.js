@@ -1,21 +1,14 @@
 import { NextResponse } from "next/server";
-import cloudinary from "@/lib/cloudinary";
-import { decryptSession } from "@/lib/auth";
-
-async function verifyAuth(request) {
-  const sessionCookie = request.cookies.get("admin_session");
-  if (!sessionCookie) return false;
-  const payload = decryptSession(sessionCookie.value);
-  if (!payload || !payload.username || Date.now() > payload.exp) return false;
-  return true;
-}
+import { ensureCloudinaryConfigured } from "@/lib/cloudinary";
+import { verifyAdminRequest } from "@/lib/adminAuth";
 
 export async function POST(request) {
   try {
-    if (!(await verifyAuth(request))) {
+    if (!verifyAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 
+    const cloudinary = ensureCloudinaryConfigured();
     const formData = await request.formData();
     const file = formData.get("file");
 
@@ -43,8 +36,7 @@ export async function POST(request) {
       url: uploadResult.secure_url,
       publicId: uploadResult.public_id,
     });
-  } catch (error) {
-    console.error("Cloudinary upload API error:", error);
+  } catch {
     return NextResponse.json({ error: "Failed to upload image to Cloudinary" }, { status: 500 });
   }
 }
