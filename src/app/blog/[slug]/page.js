@@ -53,8 +53,8 @@ export default async function BlogDetailsPage({ params }) {
     : "Recent";
 
   return (
-    <div className="w-full bg-[#F7F9FC] min-h-[85vh] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <article className="max-w-3xl mx-auto bg-white border border-[#E2E8F0] rounded-lg p-6 sm:p-10 shadow-xs space-y-8">
+    <div className="w-full bg-grid-slate min-h-[82vh] py-8 sm:py-11 px-4 sm:px-6 lg:px-8">
+      <article className="max-w-3xl mx-auto bg-white border border-[#E2E8F0] rounded-lg p-5 sm:p-8 shadow-xs space-y-6">
         {/* Top Navigation Row */}
         <div className="flex flex-wrap justify-between items-center gap-3 border-b border-[#E2E8F0] pb-4">
           <Link

@@ -279,30 +279,30 @@ export default async function Home() {
         {JSON.stringify(schemaMarkup)}
       </Script>
 
-      {/* 1. HERO SECTION — Clean Pure White with Subtle Architectural Orbit */}
-      <section className="w-full bg-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#0A2E4D] tracking-[-0.025em] leading-[1.08]">
+      {/* 1. HERO SECTION — Grid Texture + Subtle Architectural Orbit */}
+      <section className="w-full bg-grid-light py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold text-[#0A2E4D] tracking-[-0.025em] leading-[1.08]">
               5+ Years of{" "}
               <span className="text-[#1463B8]">Digital Excellence</span>{" "}
               for Jharkhand Brands
             </h1>
 
-            <p className="text-[#475569] text-[16px] sm:text-[17px] leading-[1.65] max-w-xl">
+            <p className="text-[#475569] text-[15.5px] sm:text-[16.5px] leading-[1.6] max-w-xl">
               San Innovation Eservice Pvt. Ltd. is your Ranchi-based performance partner for SEO, Google Ads, UGC video, and fast web engineering—focused on measurable leads and revenue, never vanity clicks.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-7 py-3.5 rounded-md text-[14.5px] font-semibold transition-colors shadow-xs"
+                className="inline-flex items-center justify-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-6 py-3 rounded-md text-[14px] font-semibold transition-colors shadow-xs"
               >
-                Get a Free Quote <FaArrowRight size={12} />
+                Get a Free Quote <FaArrowRight size={11} />
               </Link>
               <a
                 href="tel:9470352144"
-                className="inline-flex items-center gap-2 border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] px-6 py-3.5 rounded-md text-[14.5px] font-semibold transition-colors tabular-nums"
+                className="inline-flex items-center justify-center gap-2 border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] px-5 py-3 rounded-md text-[14px] font-semibold transition-colors tabular-nums"
               >
                 <FaPhone size={12} className="text-[#1463B8]" /> Call 9470352144
               </a>
@@ -311,23 +311,23 @@ export default async function Home() {
 
           {/* Right Concentric Orbit Brand Mark */}
           <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="relative w-72 h-72 sm:w-88 sm:h-88 flex items-center justify-center">
+            <div className="relative w-56 h-56 sm:w-72 sm:h-72 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border border-dashed border-[#CBD5E1]" />
-              <div className="absolute inset-8 rounded-full border border-[#E2E8F0]" />
-              <div className="absolute inset-16 rounded-full border border-dashed border-[#1463B8]/30" />
+              <div className="absolute inset-6 sm:inset-7 rounded-full border border-[#E2E8F0]" />
+              <div className="absolute inset-12 sm:inset-14 rounded-full border border-dashed border-[#1463B8]/30" />
 
               {/* Subtle orbit nodes */}
-              <div className="absolute top-6 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#F16336]" />
-              <div className="absolute bottom-10 right-8 w-2.5 h-2.5 rounded-full bg-[#1463B8]" />
-              <div className="absolute top-1/2 left-5 w-2.5 h-2.5 rounded-full bg-[#0A2E4D]" />
+              <div className="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#F16336]" />
+              <div className="absolute bottom-8 right-6 w-2.5 h-2.5 rounded-full bg-[#1463B8]" />
+              <div className="absolute top-1/2 left-4 w-2 h-2 rounded-full bg-[#0A2E4D]" />
 
-              <div className="relative z-10 w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white border border-[#E2E8F0] shadow-[0_14px_36px_rgba(10,46,77,0.10)] flex flex-col items-center justify-center p-5 text-center">
+              <div className="relative z-10 w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white border border-[#E2E8F0] shadow-[0_12px_30px_rgba(10,46,77,0.10)] flex flex-col items-center justify-center p-4 text-center">
                 <img
                   src="/saninnovationlogo.jpeg"
                   alt="San Innovation Ranchi"
-                  className="h-12 w-auto object-contain mb-1.5"
+                  className="h-10 sm:h-11 w-auto object-contain mb-1"
                 />
-                <span className="text-[11px] font-semibold text-[#64748B] tracking-wide">
+                <span className="text-[10.5px] font-semibold text-[#64748B] tracking-wide">
                   Ranchi · India
                 </span>
               </div>
@@ -336,51 +336,51 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 2. AGENCY INTRO & CREDIBILITY SPLIT (#FFFFFF) */}
-      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* 2. AGENCY INTRO & CREDIBILITY SPLIT */}
+      <section className="w-full bg-grid-slate py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-5 flex justify-center relative">
-            <div className="relative w-full max-w-md">
+            <div className="relative w-full max-w-sm">
               <div
                 aria-hidden="true"
-                className="absolute -top-5 -left-5 w-28 h-28 rounded-full bg-[#F16336]/15"
+                className="absolute -top-4 -left-4 w-24 h-24 rounded-full bg-[#F16336]/15"
               />
-              <div className="relative bg-white border border-[#E2E8F0] rounded-lg p-5 shadow-[0_12px_30px_rgba(10,46,77,0.06)]">
+              <div className="relative bg-white border border-[#E2E8F0] rounded-lg p-4 shadow-[0_10px_26px_rgba(10,46,77,0.06)]">
                 <img
                   src="/about_us_illustration.png"
                   alt="San Innovation Strategy & Analytics"
-                  className="w-full h-auto object-contain rounded"
+                  className="w-full h-44 sm:h-52 object-contain rounded"
                 />
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-5">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.15]">
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.15]">
               Built in Ranchi to Make Digital Growth Accountable
             </h2>
-            <p className="text-[#475569] text-[15px] leading-[1.7] max-w-2xl">
+            <p className="text-[#475569] text-[14.5px] leading-[1.65] max-w-2xl">
               Too many businesses across Jharkhand invest in online ads without knowing what actually converts into phone calls and sales. San Innovation began to close that gap—pairing local consumer understanding with disciplined technical SEO, paid search, and conversion engineering.
             </p>
-            <p className="text-[#475569] text-[15px] leading-[1.7] max-w-2xl">
+            <p className="text-[#475569] text-[14.5px] leading-[1.65] max-w-2xl">
               Whether you operate in Ranchi, Jamshedpur, Dhanbad, or pan-India, our team works directly with you on month-to-month flexibility and transparent ROI reporting.
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#E2E8F0]">
-              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
-                <FaGoogle className="text-[#1463B8] shrink-0" size={16} />
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[#E2E8F0]">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0A2E4D]">
+                <FaGoogle className="text-[#1463B8] shrink-0" size={15} />
                 Google Partner
               </div>
-              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
-                <FaFacebook className="text-[#1463B8] shrink-0" size={16} />
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0A2E4D]">
+                <FaFacebook className="text-[#1463B8] shrink-0" size={15} />
                 Meta Blueprint
               </div>
-              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
-                <MdAutoGraph className="text-[#F16336] shrink-0" size={18} />
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0A2E4D]">
+                <MdAutoGraph className="text-[#F16336] shrink-0" size={17} />
                 GEO Ready
               </div>
-              <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0A2E4D]">
-                <MdOutlineVerified className="text-[#1463B8] shrink-0" size={17} />
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0A2E4D]">
+                <MdOutlineVerified className="text-[#1463B8] shrink-0" size={16} />
                 PCI-DSS Safe
               </div>
             </div>
@@ -388,13 +388,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 3. STANDARDS & CREDENTIALS ROW (#FFFFFF subtle divider) */}
-      <section className="w-full bg-white py-12 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
+      {/* 3. STANDARDS & CREDENTIALS ROW */}
+      <section className="w-full bg-white py-9 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
         <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-lg sm:text-xl font-bold text-[#0A2E4D] mb-8">
+          <h2 className="text-base sm:text-lg font-bold text-[#0A2E4D] mb-6">
             Certified Standards &amp; Agency Benchmarks
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 items-center">
             {[
               { icon: FaGoogle, title: "Google Partner", sub: "Search & Display" },
               { icon: FaFacebook, title: "Meta Blueprint", sub: "Paid Social Ads" },
@@ -404,12 +404,12 @@ export default async function Home() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="flex flex-col items-center text-center gap-2">
-                  <div className="w-12 h-12 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center">
-                    <Icon size={18} />
+                <div key={item.title} className="flex flex-col items-center text-center gap-1.5">
+                  <div className="w-10 h-10 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center">
+                    <Icon size={16} />
                   </div>
-                  <div className="text-[13.5px] font-bold text-[#0A2E4D]">{item.title}</div>
-                  <div className="text-[12px] text-[#64748B]">{item.sub}</div>
+                  <div className="text-[13px] font-bold text-[#0A2E4D]">{item.title}</div>
+                  <div className="text-[11.5px] text-[#64748B]">{item.sub}</div>
                 </div>
               );
             })}
@@ -417,39 +417,39 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. CORE DIGITAL SOLUTIONS — Deep Authority Navy (#0A2E4D) */}
-      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
+      {/* 4. CORE DIGITAL SOLUTIONS — Deep Navy Grid */}
+      <section className="w-full bg-grid-navy py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Discover Our Digital Solutions
             </h2>
-            <p className="text-[#CBD5E1] text-[15px] mt-3 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[#CBD5E1] text-[14.5px] mt-2 max-w-2xl mx-auto leading-relaxed">
               Full-stack search, paid acquisition, video, and web systems tailored to scale businesses across Jharkhand and India.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {coreServices.map((svc) => {
               const Icon = svc.icon;
               return (
                 <Link
                   key={svc.title}
                   href={svc.href}
-                  className="group bg-white rounded-lg p-7 flex flex-col justify-between text-center shadow-[0_16px_36px_rgba(6,26,44,0.28)] hover:-translate-y-1 transition-transform duration-200"
+                  className="group bg-white rounded-lg p-6 flex flex-col justify-between text-center shadow-[0_14px_30px_rgba(6,26,44,0.25)] hover:-translate-y-0.5 transition-transform duration-200"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mx-auto mb-5">
-                      <Icon size={20} />
+                    <div className="w-11 h-11 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mx-auto mb-4">
+                      <Icon size={18} />
                     </div>
-                    <h3 className="text-[18px] font-bold text-[#0A2E4D] mb-2.5 group-hover:text-[#1463B8] transition-colors">
+                    <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-2 group-hover:text-[#1463B8] transition-colors">
                       {svc.title}
                     </h3>
-                    <p className="text-[#475569] text-[14px] leading-relaxed">
+                    <p className="text-[#475569] text-[13.5px] leading-relaxed">
                       {svc.desc}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-[#E2E8F0] inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
+                  <div className="mt-5 pt-3.5 border-t border-[#E2E8F0] inline-flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
                     Read More <FaArrowRight size={10} />
                   </div>
                 </Link>
@@ -457,42 +457,42 @@ export default async function Home() {
             })}
           </div>
 
-          <div className="text-center mt-10">
+          <div className="text-center mt-8">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-7 py-3.5 rounded-md text-[14.5px] font-semibold transition-colors"
+              className="inline-flex items-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-6 py-3 rounded-md text-[14px] font-semibold transition-colors"
             >
-              View All Services &amp; Pricing <FaArrowRight size={12} />
+              View All Services &amp; Pricing <FaArrowRight size={11} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE SAN INNOVATION — Open Borderless 3x3 Grid (#FFFFFF) */}
-      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
+      {/* 5. WHY CHOOSE SAN INNOVATION — Open Architectural 3x3 Grid */}
+      <section className="w-full bg-grid-light py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+          <div className="text-center mb-9">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
               Why Businesses Choose San Innovation
             </h2>
-            <p className="text-[#475569] text-[15px] mt-3 max-w-2xl mx-auto">
+            <p className="text-[#475569] text-[14.5px] mt-2 max-w-2xl mx-auto">
               Simple workflows, transparent accountability, and direct access to the people building your growth.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E2E8F0]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E2E8F0] bg-white/90">
             {whyChooseItems.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="p-7 sm:p-8 border-r border-b border-[#E2E8F0] flex flex-col items-start gap-3"
+                  className="p-6 border-r border-b border-[#E2E8F0] flex flex-col items-start gap-2.5"
                 >
-                  <div className="w-10 h-10 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center">
-                    <Icon size={17} />
+                  <div className="w-9 h-9 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center">
+                    <Icon size={16} />
                   </div>
-                  <h3 className="text-[16px] font-bold text-[#0A2E4D]">{item.title}</h3>
-                  <p className="text-[14px] text-[#475569] leading-relaxed">{item.desc}</p>
+                  <h3 className="text-[15.5px] font-bold text-[#0A2E4D]">{item.title}</h3>
+                  <p className="text-[13.5px] text-[#475569] leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -501,29 +501,29 @@ export default async function Home() {
       </section>
 
       {/* 6. WARM SAND JHARKHAND MARKETS + SPLIT CORAL/BLUE HIGHLIGHTS */}
-      <section className="w-full bg-[#FDF8F2] pt-20 pb-14 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
+      <section className="w-full bg-dots-sand py-11 sm:py-13 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
               Deep Roots Across Jharkhand
             </h2>
-            <p className="text-[#475569] text-[15px] mt-3 max-w-2xl mx-auto">
-              We are not a remote call center guessing your market. We partner closely with businesses in every major city across the state.
+            <p className="text-[#475569] text-[14.5px] mt-2 max-w-2xl mx-auto">
+              We partner closely with businesses in every major city across the state.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             {cities.map((city) => (
               <Link
                 key={city.name}
                 href="/ranchi"
-                className="bg-white rounded-lg border border-[#E2E8F0] p-5 text-center hover:border-[#1463B8] transition-colors shadow-xs"
+                className="bg-white rounded-lg border border-[#E2E8F0] p-4 text-center hover:border-[#1463B8] transition-colors shadow-xs"
               >
-                <div className="w-9 h-9 rounded-full bg-[#FFF3EE] text-[#F16336] flex items-center justify-center mx-auto mb-3">
-                  <FaMapMarkerAlt size={14} />
+                <div className="w-8 h-8 rounded-full bg-[#FFF3EE] text-[#F16336] flex items-center justify-center mx-auto mb-2.5">
+                  <FaMapMarkerAlt size={13} />
                 </div>
-                <div className="text-[15px] font-bold text-[#0A2E4D]">{city.name}</div>
-                <div className="text-[12px] text-[#64748B] mt-1">{city.focus}</div>
+                <div className="text-[14.5px] font-bold text-[#0A2E4D]">{city.name}</div>
+                <div className="text-[11.5px] text-[#64748B] mt-0.5">{city.focus}</div>
               </Link>
             ))}
           </div>
@@ -532,38 +532,38 @@ export default async function Home() {
 
       {/* Split Dual Highlight Strip (Coral-Orange + Deep Cerulean) */}
       <section className="w-full grid grid-cols-1 md:grid-cols-2">
-        <div className="bg-[#F16336] text-white px-6 sm:px-12 lg:px-16 py-12 flex flex-col justify-between">
+        <div className="bg-[#F16336] bg-texture-diagonal text-white px-6 sm:px-10 lg:px-14 py-9 flex flex-col justify-between">
           <div>
-            <h3 className="text-xl sm:text-2xl font-extrabold mb-3">
+            <h3 className="text-xl sm:text-2xl font-extrabold mb-2">
               Hyperlocal Advantage in Ranchi
             </h3>
-            <p className="text-white/90 text-[14.5px] leading-relaxed max-w-lg">
-              Lower cost-per-click, stronger Google Business Profile visibility, and creative messaging crafted in the language and cultural context of real Jharkhand buyers.
+            <p className="text-white/95 text-[14px] leading-relaxed max-w-lg">
+              Lower cost-per-click, stronger Google Business Profile visibility, and creative messaging crafted in the cultural context of real Jharkhand buyers.
             </p>
           </div>
-          <div className="mt-6">
+          <div className="mt-4">
             <Link
               href="/ranchi"
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-white hover:underline"
+              className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-white hover:underline"
             >
               Explore Our Ranchi Focus <FaArrowRight size={11} />
             </Link>
           </div>
         </div>
 
-        <div className="bg-[#0E4D82] text-white px-6 sm:px-12 lg:px-16 py-12 flex flex-col justify-between">
+        <div className="bg-[#0E4D82] bg-texture-diagonal text-white px-6 sm:px-10 lg:px-14 py-9 flex flex-col justify-between">
           <div>
-            <h3 className="text-xl sm:text-2xl font-extrabold mb-3">
+            <h3 className="text-xl sm:text-2xl font-extrabold mb-2">
               Engineered for AI Search &amp; Scale
             </h3>
-            <p className="text-[#CBD5E1] text-[14.5px] leading-relaxed max-w-lg">
+            <p className="text-[#CBD5E1] text-[14px] leading-relaxed max-w-lg">
               Structured schema, Core Web Vitals performance, and Generative Engine Optimization (GEO) so your brand ranks on Google SERPs and inside AI Overviews.
             </p>
           </div>
-          <div className="mt-6">
+          <div className="mt-4">
             <Link
               href="/services/seo-services"
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-white hover:underline"
+              className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-white hover:underline"
             >
               See Technical SEO Approach <FaArrowRight size={11} />
             </Link>
@@ -572,79 +572,79 @@ export default async function Home() {
       </section>
 
       {/* Deep Navy Investment & Tailored Roadmap Banner */}
-      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
+      <section className="w-full bg-grid-navy py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Simple, Transparent Investment
             </h2>
-            <p className="text-[#CBD5E1] text-[15px] mt-2.5 max-w-xl mx-auto leading-relaxed">
+            <p className="text-[#CBD5E1] text-[14.5px] mt-2 max-w-xl mx-auto leading-relaxed">
               1-Year AEO + GEO + SEO + Google Maps + AI Review QR packages. GST charged extra at 18%.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            <div className="bg-white rounded-lg p-7 flex flex-col justify-between shadow-[0_16px_36px_rgba(6,26,44,0.28)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+            <div className="bg-white rounded-lg p-6 flex flex-col justify-between shadow-[0_14px_30px_rgba(6,26,44,0.25)]">
               <div>
-                <h3 className="text-xl font-bold text-[#0A2E4D]">SEO Package</h3>
-                <p className="text-[13.5px] text-[#64748B] mt-1">
+                <h3 className="text-lg font-bold text-[#0A2E4D]">SEO Package</h3>
+                <p className="text-[13px] text-[#64748B] mt-1">
                   Complete 1-Year Service Package (5–15 Keywords · 1000+ Backlinks · AI Review QR)
                 </p>
-                <div className="mt-4">
+                <div className="mt-3.5">
                   <span className="text-3xl font-extrabold text-[#0A2E4D] tabular-nums">
                     ₹24,000
                   </span>{" "}
-                  <span className="text-[13.5px] font-semibold text-[#1463B8]">+ 18% GST</span>
-                  <div className="text-[13px] text-[#475569] mt-1 tabular-nums">
+                  <span className="text-[13px] font-semibold text-[#1463B8]">+ 18% GST</span>
+                  <div className="text-[12.5px] text-[#475569] mt-1 tabular-nums">
                     GST @18%: ₹4,320 | <strong className="text-[#0A2E4D]">Total: ₹28,320</strong>
                   </div>
                 </div>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
                 <Link
                   href="/pay-online?purpose=SEO%20Package%20(1-Year)&base=24000"
-                  className="flex-1 text-center bg-[#0A2E4D] hover:bg-[#1463B8] text-white font-semibold py-3 px-4 rounded-md text-[13.5px] transition-colors"
+                  className="flex-1 text-center bg-[#0A2E4D] hover:bg-[#1463B8] text-white font-semibold py-2.5 px-4 rounded-md text-[13.5px] transition-colors"
                 >
                   Pay ₹28,320 Online
                 </Link>
                 <Link
                   href="/services/seo-services"
-                  className="px-4 py-3 rounded-md border border-[#CBD5E1] text-[#0A2E4D] hover:bg-[#F7F9FC] text-[13.5px] font-semibold transition-colors"
+                  className="text-center px-4 py-2.5 rounded-md border border-[#CBD5E1] text-[#0A2E4D] hover:bg-[#F7F9FC] text-[13.5px] font-semibold transition-colors"
                 >
                   Details
                 </Link>
               </div>
             </div>
 
-            <div className="bg-[#0E4D82] border border-white/20 rounded-lg p-7 text-white flex flex-col justify-between shadow-[0_16px_36px_rgba(6,26,44,0.32)]">
+            <div className="bg-[#0E4D82] border border-white/20 rounded-lg p-6 text-white flex flex-col justify-between shadow-[0_14px_30px_rgba(6,26,44,0.3)]">
               <div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-bold text-white">SEO + Website</h3>
+                  <h3 className="text-lg font-bold text-white">SEO + Website</h3>
                   <span className="text-[12px] font-bold text-[#F16336]">Best Value</span>
                 </div>
-                <p className="text-[13.5px] text-[#CBD5E1] mt-1">
+                <p className="text-[13px] text-[#CBD5E1] mt-1">
                   Everything in SEO Package + Fast, Mobile-Friendly Informative Website
                 </p>
-                <div className="mt-4">
+                <div className="mt-3.5">
                   <span className="text-3xl font-extrabold text-white tabular-nums">
                     ₹28,000
                   </span>{" "}
-                  <span className="text-[13.5px] font-semibold text-[#F16336]">+ 18% GST</span>
-                  <div className="text-[13px] text-[#E2E8F0] mt-1 tabular-nums">
+                  <span className="text-[13px] font-semibold text-[#F16336]">+ 18% GST</span>
+                  <div className="text-[12.5px] text-[#E2E8F0] mt-1 tabular-nums">
                     GST @18%: ₹5,040 | <strong className="text-white">Total: ₹33,040</strong>
                   </div>
                 </div>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
                 <Link
                   href="/pay-online?purpose=SEO%20%2B%20Website%20Package&base=28000"
-                  className="flex-1 text-center bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3 px-4 rounded-md text-[13.5px] transition-colors"
+                  className="flex-1 text-center bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-2.5 px-4 rounded-md text-[13.5px] transition-colors"
                 >
                   Pay ₹33,040 Online
                 </Link>
                 <Link
                   href="/services/seo-services"
-                  className="px-4 py-3 rounded-md border border-white/25 text-white hover:bg-white/10 text-[13.5px] font-semibold transition-colors"
+                  className="text-center px-4 py-2.5 rounded-md border border-white/25 text-white hover:bg-white/10 text-[13.5px] font-semibold transition-colors"
                 >
                   Details
                 </Link>
@@ -655,7 +655,7 @@ export default async function Home() {
           <div className="text-center">
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 text-white/90 hover:text-white text-[14.5px] font-semibold transition-colors"
+              className="inline-flex items-center gap-2 text-white/90 hover:text-white text-[14px] font-semibold transition-colors"
             >
               Not sure which plan fits? Book a Free Strategy Call <FaArrowRight size={11} />
             </Link>
@@ -663,49 +663,51 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 7. INDUSTRIES WE SERVE + KPI BAR (#FFFFFF) */}
-      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
+      {/* 7. INDUSTRIES WE SERVE + KPI BAR */}
+      <section className="w-full bg-grid-light py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
               The Industries We Serve
             </h2>
-            <p className="text-[#475569] text-[15px] mt-3 max-w-xl mx-auto">
+            <p className="text-[#475569] text-[14.5px] mt-2 max-w-xl mx-auto">
               Sector-tested acquisition playbooks across healthcare, education, commerce, real estate, and regional enterprises.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 border-t border-l border-[#E2E8F0] bg-white/90 max-w-5xl mx-auto">
             {industries.map((ind) => {
               const Icon = ind.icon;
               return (
                 <div
                   key={ind.label}
-                  className="flex items-center gap-3.5 py-2 border-b border-[#E2E8F0]"
+                  className="flex items-center gap-3 p-3.5 sm:p-4 border-r border-b border-[#E2E8F0]"
                 >
-                  <div className="w-9 h-9 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
-                    <Icon size={15} />
+                  <div className="w-8 h-8 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
+                    <Icon size={14} />
                   </div>
-                  <span className="text-[14px] font-semibold text-[#0A2E4D]">{ind.label}</span>
+                  <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#0A2E4D] leading-tight">
+                    {ind.label}
+                  </span>
                 </div>
               );
             })}
           </div>
 
           {/* 4-KPI Strip */}
-          <div className="mt-16 pt-12 border-t border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+          <div className="mt-10 pt-8 border-t border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
             {kpiMetrics.map((kpi) => {
               const Icon = kpi.icon;
               return (
-                <div key={kpi.label} className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#FFF3EE] text-[#F16336] flex items-center justify-center shrink-0">
-                    <Icon size={19} />
+                <div key={kpi.label} className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-lg bg-[#FFF3EE] text-[#F16336] flex items-center justify-center shrink-0">
+                    <Icon size={17} />
                   </div>
                   <div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tabular-nums leading-none">
+                    <div className="text-xl sm:text-2xl font-extrabold text-[#0A2E4D] tabular-nums leading-none">
                       {kpi.value}
                     </div>
-                    <div className="text-[13px] text-[#64748B] font-medium mt-1">
+                    <div className="text-[12.5px] text-[#64748B] font-medium mt-1">
                       {kpi.label}
                     </div>
                   </div>
@@ -716,41 +718,41 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 8. MEET OUR TEAM (#FFFFFF subtle top border) */}
-      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
+      {/* 8. MEET OUR TEAM */}
+      <section className="w-full bg-white py-12 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
               Meet the Certified Team Behind Your Growth
             </h2>
-            <p className="text-[#475569] text-[15px] mt-3 max-w-2xl mx-auto">
+            <p className="text-[#475569] text-[14.5px] mt-2 max-w-2xl mx-auto">
               Every campaign is handled by certified specialists in SEO, Google Ads, Meta Blueprint, and conversion web engineering.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {teamPreview.map((member) => (
               <div
                 key={member.name}
                 className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-white flex flex-col justify-between shadow-xs"
               >
-                <div className="p-8 text-center flex-1 flex flex-col items-center justify-center bg-[#F7F9FC]">
-                  <div className="w-24 h-24 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-2xl font-extrabold text-[#0A2E4D] mb-4">
+                <div className="p-6 text-center flex-1 flex flex-col items-center justify-center bg-grid-slate">
+                  <div className="w-20 h-20 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-xl font-extrabold text-[#0A2E4D] mb-3">
                     {member.initials}
                   </div>
-                  <p className="text-[13.5px] text-[#475569] leading-relaxed">
+                  <p className="text-[13px] text-[#475569] leading-relaxed">
                     {member.detail}
                   </p>
                 </div>
-                <div className="bg-[#F16336] text-white px-5 py-4 text-center">
-                  <div className="text-[15px] font-bold">{member.name}</div>
-                  <div className="text-[12.5px] text-white/90 mt-0.5">{member.role}</div>
+                <div className="bg-[#F16336] text-white px-4 py-3.5 text-center">
+                  <div className="text-[14.5px] font-bold">{member.name}</div>
+                  <div className="text-[12px] text-white/90 mt-0.5">{member.role}</div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="text-center mt-8">
+          <div className="text-center mt-6">
             <Link
               href="/about-us/our-team"
               className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1463B8] hover:text-[#0A2E4D] transition-colors"
@@ -761,21 +763,21 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 9. TESTIMONIALS CAROUSEL (#F7F9FC) */}
+      {/* 9. TESTIMONIALS CAROUSEL */}
       <TestimonialsSection />
 
-      {/* 10. INTERACTIVE SPLIT FAQ ACCORDION (#FFFFFF + #0A2E4D) */}
+      {/* 10. INTERACTIVE SPLIT FAQ ACCORDION */}
       <SplitFaqSection />
 
-      {/* 11. LATEST BLOG INSIGHTS (#FFFFFF) */}
-      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
+      {/* 11. LATEST BLOG INSIGHTS */}
+      <section className="w-full bg-grid-slate py-12 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
                 Latest Insights From Our Blog
               </h2>
-              <p className="text-[#475569] text-[15px] mt-2 max-w-xl">
+              <p className="text-[#475569] text-[14.5px] mt-1.5 max-w-xl">
                 Practical guides on local SEO, paid search, and creator-led content written by our Ranchi practitioners.
               </p>
             </div>
@@ -787,7 +789,7 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {displayBlogs.map((post, i) => (
               <Link
                 key={post.slug || i}
@@ -795,7 +797,7 @@ export default async function Home() {
                 className="group rounded-lg border border-[#E2E8F0] bg-white overflow-hidden hover:border-[#1463B8] transition-colors flex flex-col justify-between shadow-xs"
               >
                 <div>
-                  <div className="aspect-video w-full bg-[#F7F9FC] border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
+                  <div className="aspect-video w-full bg-[#EEF5FC] border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
                     {post.thumbnailUrl ? (
                       <img
                         src={post.thumbnailUrl}
@@ -804,7 +806,7 @@ export default async function Home() {
                       />
                     ) : (
                       <div className="flex flex-col items-center justify-center text-[#94A3B8] gap-2">
-                        <FaBookOpen size={24} className="text-[#1463B8]/50" />
+                        <FaBookOpen size={22} className="text-[#1463B8]/50" />
                         <span className="text-[12px] font-medium text-[#64748B]">
                           San Innovation Insights
                         </span>
@@ -812,20 +814,20 @@ export default async function Home() {
                     )}
                   </div>
 
-                  <div className="p-6 space-y-2.5">
+                  <div className="p-5 space-y-2">
                     <div className="text-[12px] font-medium text-[#64748B]">
                       {post.date}
                     </div>
-                    <h3 className="text-[17px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors leading-snug line-clamp-2">
+                    <h3 className="text-[16px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors leading-snug line-clamp-2">
                       {post.title}
                     </h3>
-                    <p className="text-[14px] text-[#475569] leading-relaxed line-clamp-3">
+                    <p className="text-[13.5px] text-[#475569] leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
+                <div className="px-5 pb-5 pt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
                   Read More <FaArrowRight size={10} />
                 </div>
               </Link>

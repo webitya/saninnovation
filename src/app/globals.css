@@ -37,3 +37,59 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Architectural Grid & Surface Textures (Brand System) */
+.bg-grid-light {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(20, 99, 184, 0.045), transparent 42%),
+    linear-gradient(to right, rgba(10, 46, 77, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 46, 77, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.bg-grid-slate {
+  background-color: #F7F9FC;
+  background-image:
+    radial-gradient(circle at 12% 88%, rgba(241, 99, 54, 0.04), transparent 38%),
+    linear-gradient(to right, rgba(10, 46, 77, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 46, 77, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.bg-dots-sand {
+  background-color: #FDF8F2;
+  background-image:
+    radial-gradient(rgba(241, 99, 54, 0.14) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(10, 46, 77, 0.06) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+.bg-grid-navy {
+  background-color: #0A2E4D;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(20, 99, 184, 0.34), transparent 45%),
+    radial-gradient(circle at 8% 88%, rgba(241, 99, 54, 0.12), transparent 38%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+.bg-grid-midnight {
+  background-color: #061A2C;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-texture-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}

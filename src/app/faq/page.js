@@ -115,19 +115,19 @@ export default function FaqPage() {
       </Script>
 
       <div className="w-full bg-white">
-        {/* 1. HEADER + SEARCH (#FFFFFF) */}
-        <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-          <div className="max-w-3xl mx-auto text-center space-y-5">
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight">
+        {/* 1. COMPACT HEADER + SEARCH */}
+        <section className="w-full bg-grid-light py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+          <div className="max-w-3xl mx-auto text-center space-y-3.5">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
               Frequently Asked Questions
             </h1>
-            <p className="text-[16px] text-[#475569] leading-relaxed">
-              Everything you need to know about our SEO, Google Ads, UGC video, billing, and campaign timelines.
+            <p className="text-[15px] text-[#475569] leading-relaxed">
+              Everything you need to know about our SEO, Google Ads, UGC video, 18% GST billing, and campaign timelines.
             </p>
-            <div className="relative max-w-md mx-auto pt-2">
+            <div className="relative max-w-md mx-auto pt-1">
               <FaSearch
                 size={13}
-                className="absolute left-4 top-1/2 translate-y-[-2px] text-[#64748B]"
+                className="absolute left-4 top-1/2 translate-y-[-4px] text-[#64748B]"
               />
               <input
                 type="text"
@@ -137,17 +137,17 @@ export default function FaqPage() {
                   setOpenIndex(0);
                 }}
                 placeholder="Search questions (e.g. SEO, Razorpay, lock-in)..."
-                className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md pl-10 pr-4 py-3 text-[14px] text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1463B8]"
+                className="w-full bg-white border border-[#CBD5E1] rounded-md pl-10 pr-4 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#1463B8]"
               />
             </div>
           </div>
         </section>
 
-        {/* 2. DEEP NAVY ACCORDION PANEL (#F7F9FC backdrop + #0A2E4D panel) */}
-        <section className="w-full bg-[#F7F9FC] py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-          <div className="max-w-4xl mx-auto bg-[#0A2E4D] rounded-lg p-6 sm:p-10 shadow-[0_18px_44px_rgba(6,26,44,0.18)]">
+        {/* 2. DEEP NAVY ACCORDION PANEL */}
+        <section className="w-full bg-grid-slate py-10 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+          <div className="max-w-4xl mx-auto bg-grid-navy rounded-lg p-5 sm:p-8 shadow-[0_16px_38px_rgba(6,26,44,0.18)]">
             {filteredFaqs.length === 0 ? (
-              <div className="text-center py-10 text-[#CBD5E1] text-[15px]">
+              <div className="text-center py-8 text-[#CBD5E1] text-[14.5px]">
                 No questions matched &ldquo;{query}&rdquo;. Try clearing your search or contact us directly.
               </div>
             ) : (
@@ -155,26 +155,26 @@ export default function FaqPage() {
                 {filteredFaqs.map((faq, idx) => {
                   const isOpen = openIndex === idx;
                   return (
-                    <div key={faq.q} className="py-4 first:pt-1 last:pb-1">
+                    <div key={faq.q} className="py-3.5 first:pt-0.5 last:pb-0.5">
                       <button
                         type="button"
                         onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                         aria-expanded={isOpen}
-                        className="w-full flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer focus:outline-none"
+                        className="w-full flex items-center justify-between gap-4 text-left py-1 cursor-pointer focus:outline-none"
                       >
-                        <span className="text-[15.5px] font-semibold text-white leading-snug">
+                        <span className="text-[14.5px] sm:text-[15.5px] font-semibold text-white leading-snug">
                           {faq.q}
                         </span>
                         <span className="w-7 h-7 rounded bg-white/10 text-white flex items-center justify-center shrink-0">
-                          {isOpen ? <FaMinus size={11} /> : <FaPlus size={11} />}
+                          {isOpen ? <FaMinus size={10} /> : <FaPlus size={10} />}
                         </span>
                       </button>
                       <div
                         className={`overflow-hidden transition-all duration-300 ${
-                          isOpen ? "max-h-56 pt-3 opacity-100" : "max-h-0 opacity-0"
+                          isOpen ? "max-h-56 pt-2.5 opacity-100" : "max-h-0 opacity-0"
                         }`}
                       >
-                        <p className="text-[14px] text-[#CBD5E1] leading-relaxed pr-6">
+                        <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed pr-4">
                           {faq.a}
                         </p>
                       </div>
@@ -186,25 +186,25 @@ export default function FaqPage() {
           </div>
         </section>
 
-        {/* 3. STILL HAVE QUESTIONS (#FFFFFF) */}
-        <section className="w-full bg-white py-16 px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-xl mx-auto space-y-4">
-            <h2 className="text-2xl font-extrabold text-[#0A2E4D]">
+        {/* 3. STILL HAVE QUESTIONS */}
+        <section className="w-full bg-grid-light py-10 sm:py-12 px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-xl mx-auto space-y-3.5">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0A2E4D]">
               Still Have Questions?
             </h2>
-            <p className="text-[14.5px] text-[#475569] leading-relaxed">
+            <p className="text-[14px] text-[#475569] leading-relaxed">
               Our Ranchi team is happy to walk through your exact requirements over email or a quick phone call.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-1">
               <Link
                 href="/contact-us"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-6 py-3 text-[14px] font-semibold text-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors"
               >
                 Ask Our Team <FaArrowRight size={11} />
               </Link>
               <a
                 href="tel:9470352144"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3 text-[14px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-2.5 text-[14px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
               >
                 <FaPhone size={12} className="text-[#1463B8]" /> Call 9470352144
               </a>

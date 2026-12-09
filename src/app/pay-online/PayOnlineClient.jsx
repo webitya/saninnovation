@@ -417,18 +417,18 @@ export default function PayOnlineClient() {
         {paymentStatus === "idle" && (
           <div className="w-full grid lg:grid-cols-12 gap-8 items-stretch">
             {/* Left Payment Form */}
-            <div className="lg:col-span-7 bg-white border border-[#E2E8F0] shadow-xs rounded-lg p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-white border border-[#E2E8F0] shadow-xs rounded-lg p-5 sm:p-6 flex flex-col justify-between">
               <div>
-                <div className="pb-5 mb-6 border-b border-[#E2E8F0]">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
+                <div className="pb-4 mb-4 border-b border-[#E2E8F0]">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#0A2E4D]">
                     Pay Online Securely
                   </h1>
-                  <p className="text-[#475569] mt-1.5 text-[14px]">
+                  <p className="text-[#475569] mt-1 text-[13.5px]">
                     Select a service package or enter your invoice amount. 18% GST is calculated transparently below.
                   </p>
                 </div>
 
-                <form onSubmit={handlePayment} className="space-y-4">
+                <form onSubmit={handlePayment} className="space-y-3.5">
                   {sdkError && (
                     <div className="bg-amber-50 border border-amber-200 rounded-md p-3.5 flex gap-3 text-[13px] text-amber-800">
                       <FaInfoCircle className="text-amber-600 text-base shrink-0 mt-0.5" />
@@ -665,28 +665,28 @@ export default function PayOnlineClient() {
             </div>
 
             {/* Right Deep Navy Security Panel */}
-            <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center bg-[#0A2E4D] text-white rounded-lg p-8 text-center shadow-[0_18px_44px_rgba(6,26,44,0.2)]">
-              <div className="bg-white rounded-lg p-5 mb-6 w-full max-w-xs">
+            <div className="flex lg:col-span-5 flex-col items-center justify-center bg-grid-navy text-white rounded-lg p-6 sm:p-7 text-center shadow-[0_14px_36px_rgba(6,26,44,0.2)]">
+              <div className="bg-white rounded-lg p-4 mb-5 w-full max-w-xs">
                 <img
                   src="/secure_payment_illustration.png"
                   alt="Secure Payments"
-                  className="w-full h-auto object-contain rounded"
+                  className="w-full h-36 sm:h-40 object-contain rounded"
                 />
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">
+              <h2 className="text-lg sm:text-xl font-bold text-white mb-1.5">
                 256-Bit Encrypted Razorpay Checkout
               </h2>
-              <p className="text-[14px] text-[#CBD5E1] leading-relaxed max-w-xs mb-6">
+              <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed max-w-xs mb-5">
                 Pay securely via UPI, Credit/Debit Cards, or Net Banking. Instant digital receipt with itemized 18% GST breakdown generated on completion.
               </p>
-              <div className="w-full max-w-xs border-t border-white/15 pt-5 text-left space-y-2 text-[13px] text-[#CBD5E1]">
-                <div className="flex justify-between">
+              <div className="w-full max-w-xs border-t border-white/15 pt-4 text-left space-y-2 text-[13px] text-[#CBD5E1]">
+                <div className="flex justify-between gap-2">
                   <span>SEO Package (1-Year)</span>
-                  <span className="font-semibold text-white tabular-nums">₹28,320 incl. GST</span>
+                  <span className="font-semibold text-white tabular-nums shrink-0">₹28,320 incl. GST</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span>SEO + Website Package</span>
-                  <span className="font-semibold text-white tabular-nums">₹33,040 incl. GST</span>
+                  <span className="font-semibold text-white tabular-nums shrink-0">₹33,040 incl. GST</span>
                 </div>
               </div>
             </div>

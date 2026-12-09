@@ -52,44 +52,44 @@ export default function ContactUs() {
 
   return (
     <div className="w-full bg-white">
-      {/* 1. HEADER (#FFFFFF) */}
-      <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-4xl mx-auto text-center space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight">
+      {/* 1. COMPACT HEADER */}
+      <section className="w-full bg-grid-light py-7 sm:py-9 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-4xl mx-auto text-center space-y-2">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
             Get in Touch With Our <span className="text-[#1463B8]">Ranchi Team</span>
           </h1>
-          <p className="text-[16px] text-[#475569] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[14.5px] sm:text-[15.5px] text-[#475569] max-w-2xl mx-auto leading-relaxed">
             Share your goals for SEO, Google Ads, UGC video, or web development. We respond within 24 hours with clear, practical next steps.
           </p>
         </div>
       </section>
 
-      {/* 2. SPLIT DETAILS & FORM (#F7F9FC) */}
-      <section className="w-full bg-[#F7F9FC] py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-12 items-stretch">
+      {/* 2. SPLIT DETAILS & FORM */}
+      <section className="w-full bg-grid-slate py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-6xl mx-auto grid gap-6 lg:grid-cols-12 items-stretch">
           {/* Left Info Column */}
-          <div className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-lg p-7 sm:p-8 flex flex-col justify-between shadow-xs">
+          <div className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-lg p-6 flex flex-col justify-between shadow-xs">
             <div>
-              <div className="bg-[#FDF8F2] border border-[#E2E8F0] rounded-lg p-4 mb-6">
+              <div className="bg-dots-sand border border-[#E2E8F0] rounded-lg p-3 mb-5 flex items-center justify-center">
                 <img
                   src="/contact_us_illustration.png"
                   alt="San Innovation Ranchi Consultation"
-                  className="w-full max-w-xs h-auto object-contain mx-auto rounded"
+                  className="w-full h-36 sm:h-40 object-contain mx-auto rounded"
                 />
               </div>
-              <h2 className="text-xl font-bold text-[#0A2E4D] mb-2">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0A2E4D] mb-1.5">
                 Direct Office Contacts
               </h2>
-              <p className="text-[14px] text-[#475569] leading-relaxed mb-6">
+              <p className="text-[13.5px] text-[#475569] leading-relaxed mb-5">
                 Prefer a quick phone call or WhatsApp discussion before filling out the form? Reach our Ranchi coordinators directly.
               </p>
             </div>
 
-            <div className="space-y-4 pt-6 border-t border-[#E2E8F0] text-[14px]">
+            <div className="space-y-3.5 pt-4 border-t border-[#E2E8F0] text-[13.5px]">
               <div className="flex items-start gap-3">
-                <FaPhone size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <FaPhone size={12} className="text-[#F16336] mt-1 shrink-0" />
                 <div>
-                  <div className="text-[12px] font-medium text-[#64748B]">Phone / WhatsApp</div>
+                  <div className="text-[11.5px] font-medium text-[#64748B]">Phone / WhatsApp</div>
                   <a
                     href="tel:9470352144"
                     className="font-bold text-[#0A2E4D] hover:text-[#1463B8] transition-colors tabular-nums"
@@ -100,12 +100,12 @@ export default function ContactUs() {
               </div>
 
               <div className="flex items-start gap-3">
-                <FaEnvelope size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <FaEnvelope size={12} className="text-[#F16336] mt-1 shrink-0" />
                 <div>
-                  <div className="text-[12px] font-medium text-[#64748B]">Email Address</div>
+                  <div className="text-[11.5px] font-medium text-[#64748B]">Email Address</div>
                   <a
                     href="mailto:info@saninnovation.in"
-                    className="font-bold text-[#1463B8] hover:underline"
+                    className="font-bold text-[#1463B8] hover:underline break-all"
                   >
                     info@saninnovation.in
                   </a>
@@ -113,21 +113,19 @@ export default function ContactUs() {
               </div>
 
               <div className="flex items-start gap-3">
-                <FaMapMarkerAlt size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <FaMapMarkerAlt size={12} className="text-[#F16336] mt-1 shrink-0" />
                 <div>
-                  <div className="text-[12px] font-medium text-[#64748B]">Office Address</div>
+                  <div className="text-[11.5px] font-medium text-[#64748B]">Office Address</div>
                   <div className="font-semibold text-[#0A2E4D] leading-snug">
-                    San Innovation Eservice Pvt. Ltd.,
-                    <br />
-                    Ranchi, Jharkhand 834001, India
+                    San Innovation Eservice Pvt. Ltd., Ranchi, Jharkhand 834001, India
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <FaRegClock size={13} className="text-[#F16336] mt-1 shrink-0" />
+                <FaRegClock size={12} className="text-[#F16336] mt-1 shrink-0" />
                 <div>
-                  <div className="text-[12px] font-medium text-[#64748B]">Working Hours</div>
+                  <div className="text-[11.5px] font-medium text-[#64748B]">Working Hours</div>
                   <div className="font-medium text-[#475569]">
                     Mon – Sat · 10:00 AM to 7:00 PM IST
                   </div>
@@ -137,14 +135,14 @@ export default function ContactUs() {
           </div>
 
           {/* Right Form Column */}
-          <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-lg p-7 sm:p-9 flex flex-col justify-center shadow-xs">
+          <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-lg p-6 sm:p-7 flex flex-col justify-center shadow-xs">
             {submitted ? (
-              <div className="flex min-h-[360px] flex-col items-center justify-center text-center p-6">
-                <div className="w-14 h-14 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-4">
-                  <FaCheckCircle size={24} />
+              <div className="flex min-h-[320px] flex-col items-center justify-center text-center p-6">
+                <div className="w-12 h-12 rounded-full bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-4">
+                  <FaCheckCircle size={22} />
                 </div>
-                <h2 className="text-2xl font-bold text-[#0A2E4D] mb-2">Enquiry Submitted</h2>
-                <p className="text-[14.5px] text-[#475569] leading-relaxed max-w-md mb-6">
+                <h2 className="text-xl font-bold text-[#0A2E4D] mb-2">Enquiry Submitted</h2>
+                <p className="text-[14px] text-[#475569] leading-relaxed max-w-md mb-5">
                   Thank you for contacting San Innovation. A dedicated strategist from our Ranchi team will reach out within 24 hours.
                 </p>
                 <button
@@ -166,27 +164,27 @@ export default function ContactUs() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <h2 className="text-2xl font-bold text-[#0A2E4D]">
+                  <h2 className="text-xl font-bold text-[#0A2E4D]">
                     Request a Customized Proposal
                   </h2>
-                  <p className="text-[14px] text-[#64748B] mt-1">
+                  <p className="text-[13.5px] text-[#64748B] mt-0.5">
                     Fill in your details below and we will prepare a clear roadmap for your business.
                   </p>
                 </div>
 
                 {errorMsg && (
-                  <div className="rounded-md bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-[13.5px]">
+                  <div className="rounded-md bg-red-50 border border-red-200 text-red-700 px-4 py-2.5 text-[13px]">
                     {errorMsg}
                   </div>
                 )}
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      className="block text-[12.5px] font-semibold text-[#0A2E4D] mb-1"
                     >
                       Full Name *
                     </label>
@@ -198,13 +196,13 @@ export default function ContactUs() {
                       placeholder="Rahul Verma"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      className="block text-[12.5px] font-semibold text-[#0A2E4D] mb-1"
                     >
                       Phone Number *
                     </label>
@@ -216,7 +214,7 @@ export default function ContactUs() {
                       placeholder="9876543210"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
@@ -224,7 +222,7 @@ export default function ContactUs() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                    className="block text-[12.5px] font-semibold text-[#0A2E4D] mb-1"
                   >
                     Email Address *
                   </label>
@@ -236,15 +234,15 @@ export default function ContactUs() {
                     placeholder="rahul.verma@gmail.com"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
+                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all placeholder:text-[#94A3B8]"
                   />
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      className="block text-[12.5px] font-semibold text-[#0A2E4D] mb-1"
                     >
                       Service Needed
                     </label>
@@ -253,15 +251,16 @@ export default function ContactUs() {
                       name="service"
                       value={formData.service}
                       onChange={handleChange}
-                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
                     >
                       <option value="">Select a service</option>
-                      <option>SEO Services</option>
+                      <option>SEO Package (1-Year · ₹24,000 + GST)</option>
+                      <option>SEO + Website (₹28,000 + GST)</option>
+                      <option>SEO Services (Monthly)</option>
                       <option>Google Ads / PPC</option>
                       <option>Social Media Marketing</option>
                       <option>Website Development</option>
                       <option>UGC Video Services</option>
-                      <option>Content Marketing</option>
                       <option>Custom Package</option>
                     </select>
                   </div>
@@ -269,22 +268,22 @@ export default function ContactUs() {
                   <div>
                     <label
                       htmlFor="contact-budget"
-                      className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                      className="block text-[12.5px] font-semibold text-[#0A2E4D] mb-1"
                     >
-                      Monthly Budget
+                      Monthly / Project Budget
                     </label>
                     <select
                       id="contact-budget"
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
-                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
+                      className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all cursor-pointer"
                     >
                       <option value="">Select budget</option>
-                      <option>₹8,000 – Starter</option>
-                      <option>₹15,000 – Growth</option>
-                      <option>₹20,000 – Pro</option>
-                      <option>₹30,000 – Enterprise</option>
+                      <option>₹24,000 + GST (1-Year SEO)</option>
+                      <option>₹28,000 + GST (1-Year SEO + Website)</option>
+                      <option>₹8,000 – ₹15,000 / mo</option>
+                      <option>₹20,000 – ₹30,000 / mo</option>
                       <option>Custom Budget</option>
                     </select>
                   </div>
@@ -293,25 +292,25 @@ export default function ContactUs() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-[13px] font-semibold text-[#0A2E4D] mb-1.5"
+                    className="block text-[12.5px] font-semibold text-[#0A2E4D] mb-1"
                   >
                     Tell Us About Your Project
                   </label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={4}
+                    rows={3}
                     placeholder="Describe your business, current marketing challenges, and target outcomes..."
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2.5 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all resize-none placeholder:text-[#94A3B8]"
+                    className="w-full bg-[#F7F9FC] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[14px] text-[#0F172A] outline-none focus:bg-white focus:ring-2 focus:ring-[#1463B8] focus:border-[#1463B8] transition-all resize-none placeholder:text-[#94A3B8]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3.5 px-6 rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 text-[14.5px]"
+                  className="w-full bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3 px-6 rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 text-[14px]"
                 >
                   {loading ? (
                     <>
@@ -320,7 +319,7 @@ export default function ContactUs() {
                     </>
                   ) : (
                     <>
-                      Send Message <FaArrowRight size={12} />
+                      Send Message <FaArrowRight size={11} />
                     </>
                   )}
                 </button>
@@ -330,22 +329,22 @@ export default function ContactUs() {
         </div>
       </section>
 
-      {/* 3. EMBEDDED MAP (#FFFFFF) */}
-      <section className="w-full bg-white py-14 px-4 sm:px-6 lg:px-8">
+      {/* 3. EMBEDDED MAP */}
+      <section className="w-full bg-grid-light py-9 sm:py-11 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0A2E4D]">
+          <div className="mb-4">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0A2E4D]">
               Visit Our Ranchi Office
             </h2>
-            <p className="text-[14px] text-[#64748B] mt-1">
+            <p className="text-[13.5px] text-[#64748B] mt-0.5">
               San Innovation E-Services Pvt. Ltd., Ranchi, Jharkhand
             </p>
           </div>
-          <div className="border border-[#E2E8F0] rounded-lg overflow-hidden shadow-xs">
+          <div className="border border-[#E2E8F0] rounded-lg overflow-hidden shadow-xs bg-white">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3161.599392042484!2d85.33054227455118!3d23.37717460300381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4e16cc23002f7%3A0xba452fb3a66e3e3!2sSan%20Innovation%20E-Services%20Pvt.%20Ltd.!5e1!3m2!1sen!2sin!4v1784607803474!5m2!1sen!2sin"
               width="100%"
-              height="360"
+              height="300"
               style={{ border: 0 }}
               allowFullScreen=""
               loading="lazy"

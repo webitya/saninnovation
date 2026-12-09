@@ -29,41 +29,41 @@ export default async function BlogListPage() {
 
   return (
     <div className="w-full bg-white">
-      {/* 1. HEADER (#FFFFFF) */}
-      <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-4xl mx-auto text-center space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight">
+      {/* 1. COMPACT HEADER */}
+      <section className="w-full bg-grid-light py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-4xl mx-auto text-center space-y-2.5">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
             San Innovation <span className="text-[#1463B8]">Blog &amp; Insights</span>
           </h1>
-          <p className="text-[16px] text-[#475569] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[15px] text-[#475569] max-w-2xl mx-auto leading-relaxed">
             Practical guides on Technical SEO, Google Ads, UGC creative strategy, and AI search visibility written by our Ranchi team.
           </p>
         </div>
       </section>
 
-      {/* 2. ARTICLES GRID (#F7F9FC) */}
-      <section className="w-full bg-[#F7F9FC] py-16 px-4 sm:px-6 lg:px-8 min-h-[55vh]">
+      {/* 2. ARTICLES GRID */}
+      <section className="w-full bg-grid-slate py-10 sm:py-12 px-4 sm:px-6 lg:px-8 min-h-[50vh]">
         <div className="max-w-7xl mx-auto">
           {blogs.length === 0 ? (
-            <div className="text-center py-16 bg-white border border-[#E2E8F0] rounded-lg max-w-xl mx-auto px-6 shadow-xs">
-              <div className="w-12 h-12 bg-[#EEF5FC] text-[#1463B8] rounded-full flex items-center justify-center mx-auto mb-4">
-                <FaBookOpen size={18} />
+            <div className="text-center py-12 bg-white border border-[#E2E8F0] rounded-lg max-w-xl mx-auto px-6 shadow-xs">
+              <div className="w-11 h-11 bg-[#EEF5FC] text-[#1463B8] rounded-full flex items-center justify-center mx-auto mb-3.5">
+                <FaBookOpen size={17} />
               </div>
-              <h2 className="text-lg font-bold text-[#0A2E4D] mb-2">
+              <h2 className="text-lg font-bold text-[#0A2E4D] mb-1.5">
                 No articles published yet
               </h2>
-              <p className="text-[14px] text-[#64748B] mb-6">
+              <p className="text-[13.5px] text-[#64748B] mb-5">
                 New marketing guides from our team are on the way. Meanwhile, explore our service roadmaps.
               </p>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-6 py-2.5 rounded-md text-[14px] font-semibold transition-colors"
+                className="inline-flex items-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white px-5 py-2.5 rounded-md text-[13.5px] font-semibold transition-colors"
               >
                 Explore Services <FaArrowRight size={11} />
               </Link>
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {blogs.map((blog) => {
                 const formattedDate = blog.createdAt
                   ? new Date(blog.createdAt).toLocaleDateString("en-US", {
@@ -88,27 +88,27 @@ export default async function BlogListPage() {
                             className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
                           />
                         ) : (
-                          <FaBookOpen size={24} className="text-[#1463B8]/50" />
+                          <FaBookOpen size={22} className="text-[#1463B8]/50" />
                         )}
                       </div>
 
-                      <div className="p-6 space-y-2.5">
-                        <div className="flex items-center gap-1.5 text-[12.5px] font-medium text-[#64748B]">
-                          <FaCalendarAlt size={11} className="text-[#1463B8]" />
+                      <div className="p-5 space-y-2">
+                        <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
+                          <FaCalendarAlt size={10} className="text-[#1463B8]" />
                           {formattedDate}
                         </div>
 
-                        <h2 className="text-[17px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors leading-snug line-clamp-2">
+                        <h2 className="text-[16px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors leading-snug line-clamp-2">
                           {blog.title}
                         </h2>
 
-                        <p className="text-[14px] leading-relaxed text-[#475569] line-clamp-3">
+                        <p className="text-[13.5px] leading-relaxed text-[#475569] line-clamp-3">
                           {blog.excerpt || "Read the complete article from San Innovation."}
                         </p>
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6 pt-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
+                    <div className="px-5 pb-5 pt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
                       Read Article <FaArrowRight size={10} />
                     </div>
                   </Link>

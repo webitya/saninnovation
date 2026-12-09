@@ -74,53 +74,53 @@ const services = [
 export default function ServicesHub() {
   return (
     <div className="w-full bg-white">
-      {/* 1. HEADER (#FFFFFF) */}
-      <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.1]">
+      {/* 1. HEADER */}
+      <section className="w-full bg-grid-light py-9 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-4xl mx-auto text-center space-y-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0A2E4D] tracking-tight leading-[1.1]">
             Performance-Driven{" "}
             <span className="text-[#1463B8]">Digital Services</span>
           </h1>
-          <p className="text-[#475569] text-[16px] sm:text-[17px] leading-[1.65] max-w-2xl mx-auto">
+          <p className="text-[#475569] text-[15.5px] leading-[1.6] max-w-2xl mx-auto">
             Simple, transparent INR pricing. GST charged extra at 18% with instant Razorpay checkout and GST-ready receipts.
           </p>
         </div>
       </section>
 
-      {/* 2. SERVICES SHOWCASE — Deep Navy Band (#0A2E4D) */}
-      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 2. SERVICES SHOWCASE — Deep Navy Band */}
+      <section className="w-full bg-grid-navy py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => {
             const Icon = s.icon;
             return (
               <Link
                 key={s.title}
                 href={s.href}
-                className="group bg-white rounded-lg p-7 flex flex-col justify-between shadow-[0_16px_36px_rgba(6,26,44,0.28)] hover:-translate-y-1 transition-transform duration-200"
+                className="group bg-white rounded-lg p-6 flex flex-col justify-between shadow-[0_14px_30px_rgba(6,26,44,0.25)] hover:-translate-y-0.5 transition-transform duration-200"
               >
                 <div>
-                  <div className="w-11 h-11 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-5">
-                    <Icon size={18} />
+                  <div className="w-10 h-10 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-4">
+                    <Icon size={17} />
                   </div>
-                  <h2 className="text-[18px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors mb-2.5">
+                  <h2 className="text-[17px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors mb-2">
                     {s.title}
                   </h2>
-                  <p className="text-[14px] leading-relaxed text-[#475569] mb-5">{s.desc}</p>
-                  <ul className="space-y-2 text-[13px] text-[#334155] mb-6">
+                  <p className="text-[13.5px] leading-relaxed text-[#475569] mb-4">{s.desc}</p>
+                  <ul className="space-y-1.5 text-[12.5px] text-[#334155] mb-5">
                     {s.points.map((point) => (
                       <li key={point} className="flex items-start gap-2">
-                        <FaCheckCircle size={12} className="text-[#1463B8] mt-1 shrink-0" />
+                        <FaCheckCircle size={11} className="text-[#1463B8] mt-1 shrink-0" />
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-[#E2E8F0] space-y-2">
+                <div className="pt-3.5 border-t border-[#E2E8F0] space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[11px] font-medium text-[#64748B]">Base price</span>
-                    <span className="text-[17px] font-extrabold text-[#0A2E4D] tabular-nums">
-                      {s.startingBase} <span className="text-[12px] font-semibold text-[#1463B8]">+ GST</span>
+                    <span className="text-[16px] font-extrabold text-[#0A2E4D] tabular-nums">
+                      {s.startingBase} <span className="text-[11.5px] font-semibold text-[#1463B8]">+ GST</span>
                     </span>
                   </div>
                   <div className="text-[11.5px] text-[#475569] tabular-nums">{s.gstNote}</div>
@@ -134,93 +134,93 @@ export default function ServicesHub() {
         </div>
       </section>
 
-      {/* 3. DIRECT 1-YEAR PROPOSAL CHECKOUT STRIP (#F7F9FC) */}
-      <section className="w-full bg-[#F7F9FC] py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-5xl mx-auto bg-white border border-[#E2E8F0] rounded-lg p-7 sm:p-10 shadow-xs">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
+      {/* 3. DIRECT 1-YEAR PROPOSAL CHECKOUT STRIP */}
+      <section className="w-full bg-grid-slate py-11 sm:py-13 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-5xl mx-auto bg-white border border-[#E2E8F0] rounded-lg p-6 sm:p-8 shadow-xs">
+          <div className="text-center mb-6">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0A2E4D]">
               Popular 1-Year Growth Packages (18% GST Included at Checkout)
             </h2>
-            <p className="text-[14.5px] text-[#475569] mt-2">
+            <p className="text-[14px] text-[#475569] mt-1.5">
               Choose a package to pay securely online via Razorpay UPI, Cards, or Net Banking.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-lg border border-[#E2E8F0] bg-[#FDF8F2] p-6 flex flex-col justify-between gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#FDF8F2] p-5 flex flex-col justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold text-[#0A2E4D]">
+                <h3 className="text-[17px] font-bold text-[#0A2E4D]">
                   SEO Package (Complete 1-Year Service)
                 </h3>
-                <p className="text-[13.5px] text-[#475569] mt-1">
+                <p className="text-[13px] text-[#475569] mt-1">
                   SEO + GEO + AEO + Google Maps Ranking + 1000+ Backlinks + AI Review QR
                 </p>
-                <div className="mt-4 text-[14px] text-[#0A2E4D] tabular-nums">
+                <div className="mt-3 text-[13.5px] text-[#0A2E4D] tabular-nums">
                   <span className="text-2xl font-extrabold">₹24,000</span> + 18% GST (₹4,320) ={" "}
                   <strong className="text-[#F16336]">₹28,320 Total</strong>
                 </div>
               </div>
               <Link
                 href="/pay-online?purpose=SEO%20Package%20(1-Year)&base=24000"
-                className="inline-flex items-center justify-center gap-2 bg-[#0A2E4D] hover:bg-[#1463B8] text-white font-semibold py-3 px-5 rounded-md text-[14px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-[#0A2E4D] hover:bg-[#1463B8] text-white font-semibold py-2.5 px-4 rounded-md text-[13.5px] transition-colors"
               >
-                <FaCreditCard size={13} /> Pay ₹28,320 via Razorpay
+                <FaCreditCard size={12} /> Pay ₹28,320 via Razorpay
               </Link>
             </div>
 
-            <div className="rounded-lg bg-[#0A2E4D] text-white p-6 flex flex-col justify-between gap-4">
+            <div className="rounded-lg bg-[#0A2E4D] text-white p-5 flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-bold text-white">
+                  <h3 className="text-[17px] font-bold text-white">
                     SEO + Website (Package + Informative Website)
                   </h3>
                   <span className="text-[12px] font-bold text-[#F16336] shrink-0">Best Value</span>
                 </div>
-                <p className="text-[13.5px] text-[#CBD5E1] mt-1">
+                <p className="text-[13px] text-[#CBD5E1] mt-1">
                   Everything in SEO Package + Mobile-friendly, SEO-ready informative business website
                 </p>
-                <div className="mt-4 text-[14px] text-[#E2E8F0] tabular-nums">
+                <div className="mt-3 text-[13.5px] text-[#E2E8F0] tabular-nums">
                   <span className="text-2xl font-extrabold text-white">₹28,000</span> + 18% GST (₹5,040) ={" "}
                   <strong className="text-[#F16336]">₹33,040 Total</strong>
                 </div>
               </div>
               <Link
                 href="/pay-online?purpose=SEO%20%2B%20Website%20Package&base=28000"
-                className="inline-flex items-center justify-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-3 px-5 rounded-md text-[14px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold py-2.5 px-4 rounded-md text-[13.5px] transition-colors"
               >
-                <FaCreditCard size={13} /> Pay ₹33,040 via Razorpay
+                <FaCreditCard size={12} /> Pay ₹33,040 via Razorpay
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. WHY PARTNER WITH US — Open Editorial Grid (#FFFFFF) */}
-      <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+      {/* 4. WHY PARTNER WITH US — Open Editorial Grid */}
+      <section className="w-full bg-grid-light py-11 sm:py-13 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] mb-10 text-center">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] mb-7 text-center">
             Why Partner With San Innovation
           </h2>
-          <div className="grid gap-8 md:grid-cols-3 border-t border-l border-[#E2E8F0]">
-            <div className="p-8 border-r border-b border-[#E2E8F0]">
-              <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-2">
+          <div className="grid md:grid-cols-3 border-t border-l border-[#E2E8F0] bg-white/95">
+            <div className="p-6 border-r border-b border-[#E2E8F0]">
+              <h3 className="text-[16px] font-bold text-[#0A2E4D] mb-1.5">
                 Local Expertise, National Systems
               </h3>
-              <p className="text-[14px] text-[#475569] leading-relaxed">
+              <p className="text-[13.5px] text-[#475569] leading-relaxed">
                 We combine deep Jharkhand market insights with national-standard search optimization and paid acquisition workflows so campaigns launch fast and cleanly.
               </p>
             </div>
-            <div className="p-8 border-r border-b border-[#E2E8F0]">
-              <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-2">Clear ROI Focus</h3>
-              <p className="text-[14px] text-[#475569] leading-relaxed">
+            <div className="p-6 border-r border-b border-[#E2E8F0]">
+              <h3 className="text-[16px] font-bold text-[#0A2E4D] mb-1.5">Clear ROI Focus</h3>
+              <p className="text-[13.5px] text-[#475569] leading-relaxed">
                 Every campaign milestone is anchored directly to customer enquiries, phone calls, and conversion actions—never vanity metrics.
               </p>
             </div>
-            <div className="p-8 border-r border-b border-[#E2E8F0]">
-              <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-2">
+            <div className="p-6 border-r border-b border-[#E2E8F0]">
+              <h3 className="text-[16px] font-bold text-[#0A2E4D] mb-1.5">
                 Direct Specialist Access
               </h3>
-              <p className="text-[14px] text-[#475569] leading-relaxed">
+              <p className="text-[13.5px] text-[#475569] leading-relaxed">
                 Collaborate directly with the SEO strategists, media buyers, and engineers executing your campaigns for rapid turnarounds.
               </p>
             </div>
@@ -228,25 +228,25 @@ export default function ServicesHub() {
         </div>
       </section>
 
-      {/* 5. CTA (#FDF8F2 Warm Sand) */}
-      <section className="w-full bg-[#FDF8F2] py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <div className="max-w-2xl mx-auto space-y-5">
+      {/* 5. CTA */}
+      <section className="w-full bg-dots-sand py-11 sm:py-12 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-2xl mx-auto space-y-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
             Need a Custom Digital Growth Roadmap?
           </h2>
-          <p className="text-[#475569] text-[15px] leading-relaxed">
+          <p className="text-[#475569] text-[14.5px] leading-relaxed">
             Share your monthly marketing budget and target goals—we will craft a transparent plan built around measurable returns.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+          <div className="flex flex-col sm:flex-row justify-center gap-3 pt-1">
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-6 py-3 text-[14px] font-semibold text-white transition-colors"
             >
-              Book a Consultation <FaArrowRight size={12} />
+              Book a Consultation <FaArrowRight size={11} />
             </Link>
             <a
               href="tel:9470352144"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3.5 text-[14.5px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3 text-[14px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
             >
               <FaPhone size={12} className="text-[#1463B8]" /> Call 9470352144
             </a>

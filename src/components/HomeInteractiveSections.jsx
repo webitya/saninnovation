@@ -83,14 +83,14 @@ export function TestimonialsSection() {
   ];
 
   return (
-    <section className="w-full bg-[#F7F9FC] py-20 px-4 sm:px-6 lg:px-8 border-t border-b border-[#E2E8F0]">
+    <section className="w-full bg-grid-slate py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-b border-[#E2E8F0]">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight">
               What Our Clients Say
             </h2>
-            <p className="text-[#475569] text-[15px] mt-2 max-w-xl">
+            <p className="text-[#475569] text-[14.5px] mt-1.5 max-w-xl">
               Real feedback from business owners across Ranchi and Jharkhand who trust us with their growth.
             </p>
           </div>
@@ -99,40 +99,40 @@ export function TestimonialsSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonials"
-              className="w-10 h-10 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
             >
-              <FaChevronLeft size={13} />
+              <FaChevronLeft size={12} />
             </button>
             <button
               type="button"
               onClick={handleNext}
               aria-label="Next testimonials"
-              className="w-10 h-10 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white flex items-center justify-center transition-colors cursor-pointer"
             >
-              <FaChevronRight size={13} />
+              <FaChevronRight size={12} />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {visiblePair.map((item) => (
             <div
               key={item.name}
-              className="bg-white rounded-lg border border-[#E2E8F0] p-7 sm:p-8 flex flex-col justify-between shadow-[0_6px_24px_rgba(10,46,77,0.04)]"
+              className="bg-white rounded-lg border border-[#E2E8F0] p-6 flex flex-col justify-between shadow-xs"
             >
               <div>
-                <FaQuoteLeft size={18} className="text-[#F16336]/75 mb-4" />
-                <p className="text-[#334155] text-[15px] leading-relaxed mb-6">
+                <FaQuoteLeft size={16} className="text-[#F16336]/75 mb-3" />
+                <p className="text-[#334155] text-[14.5px] leading-relaxed mb-5">
                   {item.quote}
                 </p>
               </div>
-              <div className="flex items-center gap-3.5 pt-4 border-t border-[#E2E8F0]">
-                <div className="w-10 h-10 rounded-full bg-[#EEF5FC] text-[#0A2E4D] font-bold text-sm flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 pt-4 border-t border-[#E2E8F0]">
+                <div className="w-9 h-9 rounded-full bg-[#EEF5FC] text-[#0A2E4D] font-bold text-sm flex items-center justify-center shrink-0">
                   {item.name.charAt(0)}
                 </div>
-                <div>
-                  <div className="text-[14.5px] font-bold text-[#0A2E4D]">{item.name}</div>
-                  <div className="text-[12.5px] text-[#64748B]">{item.role}</div>
+                <div className="min-w-0">
+                  <div className="text-[14px] font-bold text-[#0A2E4D] truncate">{item.name}</div>
+                  <div className="text-[12px] text-[#64748B] truncate">{item.role}</div>
                 </div>
               </div>
             </div>
@@ -147,17 +147,17 @@ export function SplitFaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <section className="w-full bg-grid-light py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Left White Intro */}
-        <div className="lg:col-span-5 lg:pt-4 space-y-5">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.15]">
+        <div className="lg:col-span-5 lg:pt-2 space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.15]">
             Frequently Asked Questions
           </h2>
-          <p className="text-[#475569] text-[15px] leading-relaxed max-w-md">
+          <p className="text-[#475569] text-[14.5px] leading-relaxed max-w-md">
             Clear, direct answers on how we structure SEO, paid media, reporting, and month-to-month partnerships at San Innovation.
           </p>
-          <div className="pt-2">
+          <div className="pt-1">
             <Link
               href="/faq"
               className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1463B8] hover:text-[#0A2E4D] transition-colors"
@@ -168,31 +168,31 @@ export function SplitFaqSection() {
         </div>
 
         {/* Right Deep Navy Accordion Panel */}
-        <div className="lg:col-span-7 bg-[#0A2E4D] rounded-lg p-6 sm:p-8 shadow-[0_16px_40px_rgba(6,26,44,0.16)]">
+        <div className="lg:col-span-7 bg-[#0A2E4D] rounded-lg p-5 sm:p-7 shadow-[0_14px_34px_rgba(6,26,44,0.16)]">
           <div className="divide-y divide-white/12">
             {homeFaqs.map((faq, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={faq.q} className="py-4 first:pt-1 last:pb-1">
+                <div key={faq.q} className="py-3 first:pt-0.5 last:pb-0.5">
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
                     className="w-full flex items-center justify-between gap-4 text-left py-1 cursor-pointer focus:outline-none"
                   >
-                    <span className="text-[15px] sm:text-[15.5px] font-semibold text-white leading-snug">
+                    <span className="text-[14.5px] sm:text-[15px] font-semibold text-white leading-snug">
                       {faq.q}
                     </span>
                     <span className="w-7 h-7 rounded bg-white/10 text-white flex items-center justify-center shrink-0">
-                      {isOpen ? <FaMinus size={11} /> : <FaPlus size={11} />}
+                      {isOpen ? <FaMinus size={10} /> : <FaPlus size={10} />}
                     </span>
                   </button>
                   <div
                     className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-56 pt-3 opacity-100" : "max-h-0 opacity-0"
+                      isOpen ? "max-h-56 pt-2.5 opacity-100" : "max-h-0 opacity-0"
                     }`}
                   >
-                    <p className="text-[14px] text-[#CBD5E1] leading-relaxed pr-6">
+                    <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed pr-4">
                       {faq.a}
                     </p>
                   </div>
@@ -246,24 +246,24 @@ export function HomeConsultationForm() {
   };
 
   return (
-    <section className="w-full bg-[#0A2E4D] relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+    <section className="w-full bg-grid-navy relative overflow-hidden py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
       {/* Subtle architectural corner shapes matching reference layout */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-[#F16336]/15"
+        className="pointer-events-none absolute -top-16 -left-16 w-48 h-48 rounded-full bg-[#F16336]/15"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 -right-14 w-64 h-64 rounded-full bg-[#1463B8]/25"
+        className="pointer-events-none absolute -bottom-20 -right-14 w-56 h-56 rounded-full bg-[#1463B8]/25"
       />
 
       <div className="max-w-3xl mx-auto relative z-10">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <div className="text-center mb-6">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Get in Touch With Our Ranchi Team
           </h2>
-          <p className="text-[#CBD5E1] text-[15px] mt-2.5 max-w-xl mx-auto leading-relaxed">
-            Book a free 30-minute strategy session. Share your goals below and we will reply within 24 hours with a tailored growth roadmap.
+          <p className="text-[#CBD5E1] text-[14.5px] mt-2 max-w-xl mx-auto leading-relaxed">
+            Book a free 30-minute strategy session. Share your goals below and we will reply within 24 hours.
           </p>
         </div>
 

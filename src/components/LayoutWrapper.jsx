@@ -16,7 +16,7 @@ export default function LayoutWrapper({ children }) {
   return (
     <>
       <Navbar />
-      <main className="grow pt-[72px]">{children}</main>
+      <main className="grow pt-16">{children}</main>
       <Footer />
       <StickyContact />
     </>

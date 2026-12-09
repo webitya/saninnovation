@@ -85,53 +85,53 @@ const jharkhandCities = [
 export default function Ranchi() {
   return (
     <div className="w-full bg-white">
-      {/* 1. HERO (#FFFFFF) */}
-      <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
-        <div className="max-w-5xl mx-auto text-center space-y-6">
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0A2E4D] tracking-tight leading-[1.1]">
+      {/* 1. HERO */}
+      <section className="w-full bg-grid-light py-9 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+        <div className="max-w-5xl mx-auto text-center space-y-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0A2E4D] tracking-tight leading-[1.1]">
             Local Marketing for Ranchi Brands That Need{" "}
             <span className="text-[#1463B8]">Fast, Measurable Growth</span>
           </h1>
-          <p className="mx-auto max-w-2xl text-[16px] sm:text-[17px] text-[#475569] leading-[1.65]">
+          <p className="mx-auto max-w-2xl text-[15.5px] text-[#475569] leading-[1.6]">
             San Innovation pairs on-ground Jharkhand market insight with disciplined SEO, Google Ads, and UGC video campaigns to help Ranchi businesses win high-intent customers online.
           </p>
-          <div className="pt-2 flex flex-wrap justify-center gap-3.5">
+          <div className="pt-1 flex flex-col sm:flex-row justify-center gap-3">
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-6 py-3 text-[14px] font-semibold text-white transition-colors"
             >
-              Book a Ranchi Strategy Call <FaArrowRight size={12} />
+              Book a Ranchi Strategy Call <FaArrowRight size={11} />
             </Link>
             <a
               href="tel:9470352144"
-              className="inline-flex items-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3.5 text-[14.5px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-5 py-3 text-[14px] font-semibold text-[#0A2E4D] transition-colors tabular-nums"
             >
               <FaPhone size={12} className="text-[#1463B8]" /> 9470352144
             </a>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-10 mt-6 border-t border-[#E2E8F0] max-w-3xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 mt-4 border-t border-[#E2E8F0] max-w-3xl mx-auto">
             {stats.map((s) => (
               <div key={s.label}>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D] tabular-nums">
+                <div className="text-xl sm:text-2xl font-extrabold text-[#0A2E4D] tabular-nums">
                   {s.value}
                 </div>
-                <div className="text-[13px] text-[#64748B] font-medium mt-1">{s.label}</div>
+                <div className="text-[12.5px] text-[#64748B] font-medium mt-0.5">{s.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2. HYPERLOCAL ADVANTAGE + LOCAL SERVICES (#0A2E4D Deep Navy) */}
-      <section className="w-full bg-[#0A2E4D] py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid gap-10 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-7 space-y-6">
+      {/* 2. HYPERLOCAL ADVANTAGE + LOCAL SERVICES */}
+      <section className="w-full bg-grid-navy py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-7 space-y-5">
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
                 A Hyperlocal Advantage That Moves Faster
               </h2>
-              <p className="text-[#CBD5E1] text-[15px] mt-2 leading-relaxed">
+              <p className="text-[#CBD5E1] text-[14.5px] mt-1.5 leading-relaxed">
                 Understanding how Ranchi customers search on Maps, evaluate reviews, and make enquiry calls saves months of wasted ad spend.
               </p>
             </div>
@@ -142,12 +142,12 @@ export default function Ranchi() {
                 return (
                   <div
                     key={item.title}
-                    className="bg-white rounded-lg p-6 shadow-[0_12px_30px_rgba(6,26,44,0.22)]"
+                    className="bg-white rounded-lg p-5 shadow-[0_12px_28px_rgba(6,26,44,0.22)]"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-4">
-                      <Icon size={16} />
+                    <div className="w-9 h-9 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-3">
+                      <Icon size={15} />
                     </div>
-                    <h3 className="text-[16px] font-bold text-[#0A2E4D] mb-1.5">{item.title}</h3>
+                    <h3 className="text-[15.5px] font-bold text-[#0A2E4D] mb-1">{item.title}</h3>
                     <p className="text-[13.5px] leading-relaxed text-[#475569]">{item.content}</p>
                   </div>
                 );
@@ -155,27 +155,27 @@ export default function Ranchi() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-lg p-7 shadow-[0_16px_36px_rgba(6,26,44,0.28)]">
-            <h2 className="text-[19px] font-bold text-[#0A2E4D] mb-5">
+          <div className="lg:col-span-5 bg-white rounded-lg p-6 shadow-[0_14px_34px_rgba(6,26,44,0.26)]">
+            <h2 className="text-[18px] font-bold text-[#0A2E4D] mb-4">
               Core Ranchi Growth Services
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {localServices.map((s) => {
                 const Icon = s.icon;
                 return (
                   <Link
                     key={s.href}
                     href={s.href}
-                    className="group flex gap-4 rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] hover:bg-white hover:border-[#1463B8] p-4 transition-colors"
+                    className="group flex gap-3.5 rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] hover:bg-white hover:border-[#1463B8] p-4 transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
-                      <Icon size={15} />
+                    <div className="w-9 h-9 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
+                      <Icon size={14} />
                     </div>
-                    <div>
-                      <div className="text-[15px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors">
+                    <div className="min-w-0">
+                      <div className="text-[14.5px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors">
                         {s.title}
                       </div>
-                      <p className="text-[13.5px] text-[#475569] mt-1 leading-relaxed">{s.desc}</p>
+                      <p className="text-[13px] text-[#475569] mt-0.5 leading-relaxed">{s.desc}</p>
                     </div>
                   </Link>
                 );
@@ -185,53 +185,53 @@ export default function Ranchi() {
         </div>
       </section>
 
-      {/* 3. JHARKHAND CITIES WE SERVE (#FDF8F2 Warm Sand) */}
-      <section className="w-full bg-[#FDF8F2] py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
+      {/* 3. JHARKHAND CITIES WE SERVE */}
+      <section className="w-full bg-dots-sand py-11 sm:py-13 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
               Serving Businesses Across Jharkhand
             </h2>
-            <p className="text-[#475569] text-[15px] mt-2.5 max-w-xl mx-auto">
+            <p className="text-[#475569] text-[14.5px] mt-2 max-w-xl mx-auto">
               Headquartered in Ranchi with active regional campaigns across all major commercial hubs.
             </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             {jharkhandCities.map((city) => (
               <div
                 key={city.name}
-                className="bg-white rounded-lg border border-[#E2E8F0] p-5 text-center shadow-xs"
+                className="bg-white rounded-lg border border-[#E2E8F0] p-4 text-center shadow-xs"
               >
-                <div className="w-9 h-9 rounded-full bg-[#FFF3EE] text-[#F16336] flex items-center justify-center mx-auto mb-3">
-                  <FaMapMarkerAlt size={14} />
+                <div className="w-8 h-8 rounded-full bg-[#FFF3EE] text-[#F16336] flex items-center justify-center mx-auto mb-2.5">
+                  <FaMapMarkerAlt size={13} />
                 </div>
-                <div className="text-[15px] font-bold text-[#0A2E4D]">{city.name}</div>
-                <div className="text-[12px] text-[#64748B] mt-1">{city.role}</div>
+                <div className="text-[14.5px] font-bold text-[#0A2E4D]">{city.name}</div>
+                <div className="text-[11.5px] text-[#64748B] mt-0.5">{city.role}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. BOTTOM CTA (#FFFFFF) */}
-      <section className="w-full bg-white py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <div className="max-w-2xl mx-auto space-y-5">
+      {/* 4. BOTTOM CTA */}
+      <section className="w-full bg-grid-light py-11 sm:py-12 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-2xl mx-auto space-y-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2E4D]">
             Ready to Grow With a Ranchi-First Partner?
           </h2>
-          <p className="text-[#475569] text-[15px] leading-relaxed">
+          <p className="text-[#475569] text-[14.5px] leading-relaxed">
             Get a clear, actionable growth plan built around your local market, customer journey, and revenue targets.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+          <div className="flex flex-col sm:flex-row justify-center gap-3 pt-1">
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] px-6 py-3 text-[14px] font-semibold text-white transition-colors"
             >
-              Book a Strategy Call <FaArrowRight size={12} />
+              Book a Strategy Call <FaArrowRight size={11} />
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3.5 text-[14.5px] font-semibold text-[#0A2E4D] transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] px-6 py-3 text-[14px] font-semibold text-[#0A2E4D] transition-colors"
             >
               View Service Packages
             </Link>
