@@ -81,7 +81,7 @@ export default function AdminSiteContentManager({
       else setTeamMembers(updater);
 
       setModalItem(null);
-      setFeedback("Saved changes to MongoDB.");
+      setFeedback("Saved.");
     } catch (err) {
       alert(err.message);
     } finally {
@@ -90,7 +90,7 @@ export default function AdminSiteContentManager({
   };
 
   const handleDelete = async (type, id) => {
-    if (!confirm("Delete this record permanently from MongoDB?")) return;
+    if (!confirm("Delete this record permanently?")) return;
     try {
       const res = await fetch("/api/admin/content", {
         method: "DELETE",
@@ -102,7 +102,7 @@ export default function AdminSiteContentManager({
       if (type === "faqs") setFaqs(filter);
       else if (type === "testimonials") setTestimonials(filter);
       else setTeamMembers(filter);
-      setFeedback("Deleted record from MongoDB.");
+      setFeedback("Deleted.");
     } catch (err) {
       alert(err.message);
     }
@@ -443,7 +443,7 @@ export default function AdminSiteContentManager({
                   className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold cursor-pointer"
                 >
                   {saving && <FaSpinner className="animate-spin" size={12} />}
-                  Save to MongoDB
+                  Save Changes
                 </button>
               </div>
             </form>

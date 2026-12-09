@@ -158,7 +158,7 @@ export default function AdminCatalogManager({
         setPricingPlans((prev) => [...prev, data.plan]);
       }
       setEditingPlan(null);
-      setFeedback(`Saved "${data.plan.name}" to MongoDB.`);
+      setFeedback(`Saved "${data.plan.name}".`);
     } catch (err) {
       alert(err.message);
     } finally {
@@ -167,7 +167,7 @@ export default function AdminCatalogManager({
   };
 
   const handleDeletePlan = async (plan) => {
-    if (!confirm(`Delete pricing plan "${plan.name}" from MongoDB?`)) return;
+    if (!confirm(`Delete "${plan.name}"?`)) return;
     try {
       const res = await fetch("/api/admin/pricing", {
         method: "DELETE",
@@ -268,7 +268,7 @@ export default function AdminCatalogManager({
         setServices((prev) => [...prev, data.service]);
       }
       setEditingService(null);
-      setFeedback(`Saved service "${data.service.title}" to MongoDB.`);
+      setFeedback(`Saved "${data.service.title}".`);
     } catch (err) {
       alert(err.message);
     } finally {
@@ -277,7 +277,7 @@ export default function AdminCatalogManager({
   };
 
   const handleDeleteService = async (svc) => {
-    if (!confirm(`Delete service "${svc.title}" from MongoDB?`)) return;
+    if (!confirm(`Delete "${svc.title}"?`)) return;
     try {
       const res = await fetch("/api/admin/services", {
         method: "DELETE",
@@ -737,7 +737,7 @@ export default function AdminCatalogManager({
                   className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold cursor-pointer disabled:opacity-60"
                 >
                   {saving && <FaSpinner className="animate-spin" size={12} />}
-                  Save to MongoDB
+                  Save Changes
                 </button>
               </div>
             </form>
@@ -925,7 +925,7 @@ export default function AdminCatalogManager({
                   className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold cursor-pointer disabled:opacity-60"
                 >
                   {saving && <FaSpinner className="animate-spin" size={12} />}
-                  Save to MongoDB
+                  Save Changes
                 </button>
               </div>
             </form>

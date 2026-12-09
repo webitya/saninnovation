@@ -132,7 +132,7 @@ export default function AdminDashboard() {
       if (blogsRes.ok) setBlogs(blogsData.blogs || []);
     } catch (err) {
       console.error("Admin fetch error:", err);
-      setFetchError("Could not retrieve latest MongoDB records. Please click Refresh.");
+      setFetchError("Unable to load records. Try refreshing.");
     } finally {
       setLoadingData(false);
     }
@@ -200,7 +200,7 @@ export default function AdminDashboard() {
   };
 
   const handleDeleteLead = async (id) => {
-    if (!confirm("Delete this enquiry lead permanently from MongoDB?")) return;
+    if (!confirm("Delete this lead permanently?")) return;
     try {
       const res = await fetch("/api/admin/leads", {
         method: "DELETE",
@@ -219,7 +219,7 @@ export default function AdminDashboard() {
   };
 
   const handleDeletePayment = async (id) => {
-    if (!confirm("Delete this payment log from MongoDB?")) return;
+    if (!confirm("Delete this payment record?")) return;
     try {
       const res = await fetch("/api/admin/payments", {
         method: "DELETE",
@@ -421,7 +421,7 @@ export default function AdminDashboard() {
   }
 
   const navItems = [
-    { id: "leads", label: "Enquiry Leads", icon: FaEnvelope, count: leads.length },
+    { id: "leads", label: "Leads", icon: FaEnvelope, count: leads.length },
     { id: "payments", label: "Payments", icon: FaMoneyBillWave, count: payments.length },
     {
       id: "catalog",
@@ -431,7 +431,7 @@ export default function AdminDashboard() {
     },
     {
       id: "content",
-      label: "FAQs, Team & Reviews",
+      label: "Site Content",
       icon: FaLayerGroup,
       count: faqs.length + testimonials.length + teamMembers.length,
     },
@@ -441,10 +441,10 @@ export default function AdminDashboard() {
   return (
     <div className="w-full min-h-screen lg:h-screen bg-grid-slate flex flex-col lg:flex-row text-[#0F172A] lg:overflow-hidden">
       {/* MOBILE TOP BAR */}
-      <div className="lg:hidden bg-[#061A2C] text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
-        <div className="flex items-center gap-2.5">
-          <img src="/saninnovationlogo.jpeg" alt="San Innovation" className="h-7 rounded bg-white p-0.5" />
-          <span className="text-[14px] font-bold">Admin Console</span>
+      <div className="lg:hidden bg-[#061A2C] text-white px-4 py-2.5 flex items-center justify-between border-b border-white/10">
+        <div className="flex items-center gap-2">
+          <img src="/saninnovationlogo.jpeg" alt="San Innovation" className="h-6 rounded bg-white p-0.5" />
+          <span className="text-[13.5px] font-bold">San Innovation</span>
         </div>
         <button
           type="button"
@@ -459,18 +459,18 @@ export default function AdminDashboard() {
       <aside
         className={`${
           mobileNavOpen ? "flex" : "hidden"
-        } lg:flex w-full lg:w-60 bg-grid-midnight text-white shrink-0 p-4 flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 lg:h-full`}
+        } lg:flex w-full lg:w-56 bg-grid-midnight text-white shrink-0 p-3.5 flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 lg:h-full`}
       >
         <div>
-          <div className="hidden lg:flex items-center gap-2.5 pb-4 mb-4 border-b border-white/10">
+          <div className="hidden lg:flex items-center gap-2.5 pb-3.5 mb-3.5 border-b border-white/10">
             <div className="bg-white rounded p-1 shrink-0">
-              <img src="/saninnovationlogo.jpeg" alt="San Innovation" className="h-7 w-auto" />
+              <img src="/saninnovationlogo.jpeg" alt="San Innovation" className="h-6 w-auto" />
             </div>
             <div className="min-w-0">
               <p className="text-[13px] font-bold text-white leading-tight truncate">
-                Admin Console
+                San Innovation
               </p>
-              <p className="text-[11px] text-emerald-400 font-medium">MongoDB Connected</p>
+              <p className="text-[11px] text-[#94A3B8]">Admin</p>
             </div>
           </div>
 
@@ -488,18 +488,18 @@ export default function AdminDashboard() {
                     setShowBlogForm(false);
                     setMobileNavOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 text-[13px] font-semibold rounded-md transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-[12.5px] font-semibold rounded-md transition-colors cursor-pointer ${
                     active
                       ? "bg-[#F16336] text-white shadow-xs"
                       : "text-[#CBD5E1] hover:text-white hover:bg-white/8"
                   }`}
                 >
-                  <span className="flex items-center gap-2.5 truncate">
-                    <Icon size={13} />
+                  <span className="flex items-center gap-2 truncate">
+                    <Icon size={12} />
                     <span className="truncate">{item.label}</span>
                   </span>
                   <span
-                    className={`text-[11px] px-1.5 py-0.5 rounded tabular-nums ${
+                    className={`text-[10.5px] px-1.5 py-0.5 rounded tabular-nums ${
                       active ? "bg-white/20 text-white" : "bg-white/10 text-[#CBD5E1]"
                     }`}
                   >
@@ -511,106 +511,88 @@ export default function AdminDashboard() {
           </nav>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-white/10 space-y-2">
+        <div className="pt-3 mt-3 border-t border-white/10 space-y-1.5">
           <a
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 text-[#CBD5E1] hover:text-white bg-white/8 hover:bg-white/12 py-2 rounded-md text-[12.5px] font-semibold transition-colors"
+            className="w-full flex items-center justify-center gap-2 text-[#CBD5E1] hover:text-white bg-white/8 hover:bg-white/12 py-1.5 rounded-md text-[12px] font-semibold transition-colors"
           >
-            <FaExternalLinkAlt size={10} /> View Live Website
+            <FaExternalLinkAlt size={10} /> Live Site
           </a>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 text-red-300 hover:text-white bg-red-500/15 hover:bg-red-500/30 border border-red-400/20 py-2 rounded-md text-[12.5px] font-semibold transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 text-red-300 hover:text-white bg-red-500/15 hover:bg-red-500/30 border border-red-400/20 py-1.5 rounded-md text-[12px] font-semibold transition-colors cursor-pointer"
           >
-            <FaSignOutAlt size={12} /> Sign Out
+            <FaSignOutAlt size={11} /> Sign Out
           </button>
         </div>
       </aside>
 
       {/* MAIN COMPACT WORKSPACE */}
-      <main className="flex-1 p-4 sm:p-6 overflow-y-auto h-full w-full space-y-5">
+      <main className="flex-1 p-3.5 sm:p-5 overflow-y-auto h-full w-full space-y-4">
         {/* TOP KPI OVERVIEW STRIP */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
-            <div className="text-[11.5px] font-medium text-[#64748B]">Enquiry Leads</div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="bg-white border border-[#E2E8F0] rounded-lg px-3.5 py-2.5 shadow-xs">
+            <div className="text-[11px] font-medium text-[#64748B]">Leads</div>
             {loadingData ? (
-              <div className="h-6 w-14 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+              <div className="h-5 w-12 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
             ) : (
-              <div className="text-xl font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
                 {leads.length}
               </div>
             )}
           </div>
-          <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
-            <div className="text-[11.5px] font-medium text-[#64748B]">Verified Revenue (Incl. GST)</div>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg px-3.5 py-2.5 shadow-xs">
+            <div className="text-[11px] font-medium text-[#64748B]">Revenue (Incl. GST)</div>
             {loadingData ? (
-              <div className="h-6 w-24 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+              <div className="h-5 w-20 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
             ) : (
-              <div className="text-xl font-extrabold text-emerald-600 tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold text-emerald-600 tabular-nums mt-0.5">
                 ₹{totalRevenue.toLocaleString("en-IN")}
               </div>
             )}
           </div>
-          <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
-            <div className="text-[11.5px] font-medium text-[#64748B]">Services &amp; Pricing Plans</div>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg px-3.5 py-2.5 shadow-xs">
+            <div className="text-[11px] font-medium text-[#64748B]">Services / Plans</div>
             {loadingData ? (
-              <div className="h-6 w-16 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+              <div className="h-5 w-14 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
             ) : (
-              <div className="text-xl font-extrabold text-[#1463B8] tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold text-[#1463B8] tabular-nums mt-0.5">
                 {services.length} / {pricingPlans.length}
               </div>
             )}
           </div>
-          <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
-            <div className="text-[11.5px] font-medium text-[#64748B]">Published Blogs</div>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg px-3.5 py-2.5 shadow-xs">
+            <div className="text-[11px] font-medium text-[#64748B]">Blogs</div>
             {loadingData ? (
-              <div className="h-6 w-12 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+              <div className="h-5 w-10 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
             ) : (
-              <div className="text-xl font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
                 {blogs.length}
               </div>
             )}
           </div>
         </div>
 
-        {/* SECTION HEADER */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#0A2E4D] tracking-tight">
-              {activeTab === "leads" && "Enquiry Leads Management"}
-              {activeTab === "payments" && "Razorpay Payments & GST Ledger"}
-              {activeTab === "catalog" && "Services & 18% GST Pricing (MongoDB)"}
-              {activeTab === "content" && "FAQs, Team & Testimonials (MongoDB)"}
-              {activeTab === "blogs" &&
-                (showBlogForm
-                  ? editingBlogId
-                    ? "Edit Blog Article"
-                    : "Write Blog Article"
-                  : "Blog Management")}
-            </h1>
-            <p className="text-[13px] text-[#64748B] mt-0.5">
-              {activeTab === "leads" &&
-                "Live enquiries from Contact Us and Home consultation forms."}
-              {activeTab === "payments" &&
-                "All verified Razorpay transactions with itemized Base + 18% GST breakdown."}
-              {activeTab === "catalog" &&
-                "Edit services and pricing packages stored in MongoDB—changes reflect live across all pages."}
-              {activeTab === "content" &&
-                "Edit FAQs, client testimonials, and team specialists stored in MongoDB."}
-              {activeTab === "blogs" &&
-                "Publish SEO articles and rich media posts directly to MongoDB."}
-            </p>
-          </div>
+        {/* SECTION TOOLBAR */}
+        <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
+          <h1 className="text-lg sm:text-xl font-extrabold text-[#0A2E4D] tracking-tight">
+            {activeTab === "leads" && "Leads"}
+            {activeTab === "payments" && "Payments & GST"}
+            {activeTab === "catalog" && "Services & Pricing"}
+            {activeTab === "content" && "Site Content"}
+            {activeTab === "blogs" &&
+              (showBlogForm ? (editingBlogId ? "Edit Article" : "New Article") : "Blogs")}
+          </h1>
 
           <div className="flex items-center gap-2 shrink-0">
             {activeTab !== "catalog" && (
               <button
                 type="button"
                 onClick={fetchAllData}
-                className="inline-flex items-center gap-1.5 border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] font-semibold text-[12.5px] px-3 py-2 rounded-md cursor-pointer"
+                className="inline-flex items-center gap-1.5 border border-[#CBD5E1] bg-white hover:bg-[#F7F9FC] text-[#0A2E4D] font-semibold text-[12px] px-3 py-1.5 rounded-md cursor-pointer"
               >
                 <FaSync size={10} className={loadingData ? "animate-spin" : ""} /> Refresh
               </button>
@@ -633,9 +615,9 @@ export default function AdminDashboard() {
                   if (editorRef.current) editorRef.current.innerHTML = "";
                   setShowBlogForm(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold text-[12.5px] px-4 py-2 rounded-md cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#F16336] hover:bg-[#D94E24] text-white font-semibold text-[12px] px-3.5 py-1.5 rounded-md cursor-pointer"
               >
-                <FaPlus size={10} /> Create New Blog
+                <FaPlus size={10} /> New Blog
               </button>
             )}
 
@@ -712,30 +694,30 @@ export default function AdminDashboard() {
                   <table className="w-full text-left text-[12.5px] border-collapse">
                     <thead>
                       <tr className="bg-[#F7F9FC] text-[#64748B] uppercase tracking-wider text-[10.5px] font-bold border-b border-[#E2E8F0]">
-                        <th className="px-4 py-2.5">Customer</th>
-                        <th className="px-4 py-2.5">Service</th>
-                        <th className="px-4 py-2.5">Budget</th>
-                        <th className="px-4 py-2.5">Status</th>
-                        <th className="px-4 py-2.5">Submitted</th>
-                        <th className="px-4 py-2.5 text-right">Actions</th>
+                        <th className="px-3.5 py-2">Customer</th>
+                        <th className="px-3.5 py-2">Service</th>
+                        <th className="px-3.5 py-2">Budget</th>
+                        <th className="px-3.5 py-2">Status</th>
+                        <th className="px-3.5 py-2">Submitted</th>
+                        <th className="px-3.5 py-2 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E2E8F0]">
                       {filteredLeads.map((lead) => (
                         <tr key={lead._id} className="hover:bg-[#F7F9FC]/60 transition-colors">
-                          <td className="px-4 py-3">
+                          <td className="px-3.5 py-2.5">
                             <div className="font-bold text-[#0A2E4D]">{lead.name}</div>
-                            <div className="text-[#64748B] text-[11.5px] mt-0.5">
+                            <div className="text-[#64748B] text-[11.5px]">
                               {lead.email} · {lead.phone}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-[#0F172A] font-semibold">
+                          <td className="px-3.5 py-2.5 text-[#0F172A] font-semibold">
                             {lead.service || "Unspecified"}
                           </td>
-                          <td className="px-4 py-3 text-[#475569] font-medium">
+                          <td className="px-3.5 py-2.5 text-[#475569] font-medium">
                             {lead.budget || "Unspecified"}
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-3.5 py-2.5">
                             <select
                               value={lead.status || "New"}
                               onChange={(e) =>
@@ -854,7 +836,7 @@ export default function AdminDashboard() {
 
               <div className="mb-4">
                 <label className="block text-[#0A2E4D] text-[12px] font-semibold mb-1">
-                  Coordinator Notes (saved to MongoDB)
+                  Coordinator Notes
                 </label>
                 <textarea
                   rows={2}

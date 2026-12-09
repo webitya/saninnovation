@@ -57,17 +57,17 @@ export default async function ServicesHub() {
         <div className="max-w-7xl mx-auto grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {hubServices.map((s) => {
             const Icon = SERVICE_ICONS[s.iconKey] || FaSearch;
+            const gstRate = s.gstRate ?? 18;
             return (
-              <Link
+              <div
                 key={s._id || s.title}
-                href={s.href || "/services"}
                 className="group bg-white rounded-lg p-6 flex flex-col justify-between shadow-[0_14px_30px_rgba(6,26,44,0.25)] hover:-translate-y-0.5 transition-transform duration-200"
               >
                 <div>
                   <div className="w-10 h-10 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-4">
                     <Icon size={17} />
                   </div>
-                  <h2 className="text-[17px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors mb-2">
+                  <h2 className="text-[17px] font-bold text-[#0A2E4D] mb-2">
                     {s.title}
                   </h2>
                   <p className="text-[13.5px] leading-relaxed text-[#475569] mb-4">
@@ -83,25 +83,44 @@ export default async function ServicesHub() {
                   </ul>
                 </div>
 
-                <div className="pt-3.5 border-t border-[#E2E8F0] space-y-1.5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[11px] font-medium text-[#64748B]">Base price</span>
-                    <span className="text-[16px] font-extrabold text-[#0A2E4D] tabular-nums">
-                      ₹{Number(s.startingBasePrice).toLocaleString("en-IN")}{" "}
-                      <span className="text-[11.5px] font-semibold text-[#1463B8]">
-                        + {s.gstRate ?? 18}% GST
+                <div className="pt-3.5 border-t border-[#E2E8F0] space-y-3">
+                  <div className="bg-[#F7F9FC] border border-[#E2E8F0] rounded-md px-3 py-2 space-y-0.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[11px] font-medium text-[#64748B]">Base price</span>
+                      <span className="text-[16px] font-extrabold text-[#0A2E4D] tabular-nums">
+                        ₹{Number(s.startingBasePrice).toLocaleString("en-IN")}{" "}
+                        <span className="text-[11px] font-semibold text-[#1463B8]">
+                          + {gstRate}% GST
+                        </span>
                       </span>
-                    </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] text-[#475569] tabular-nums">
+                      <span>GST: ₹{Number(s.gstAmount).toLocaleString("en-IN")}</span>
+                      <span className="font-semibold text-[#0A2E4D]">
+                        Total ₹{Number(s.totalPrice).toLocaleString("en-IN")}
+                      </span>
+                    </div>
                   </div>
-                  <div className="text-[11.5px] text-[#475569] tabular-nums">
-                    GST: ₹{Number(s.gstAmount).toLocaleString("en-IN")} · Total ₹
-                    {Number(s.totalPrice).toLocaleString("en-IN")}
-                  </div>
-                  <div className="pt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
-                    View Plan &amp; Details <FaArrowRight size={10} />
+
+                  <div className="flex flex-col gap-2">
+                    <Link
+                      href={s.href || "/services"}
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0A2E4D] hover:bg-[#1463B8] text-white px-4 py-2.5 text-[13px] font-semibold transition-colors shadow-xs"
+                    >
+                      View Plan &amp; Details <FaArrowRight size={10} />
+                    </Link>
+                    <Link
+                      href={`/pay-online?purpose=${encodeURIComponent(s.title)}&base=${
+                        s.startingBasePrice
+                      }`}
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#FFF3EE] hover:border-[#F16336] text-[#0A2E4D] hover:text-[#D94E24] px-4 py-2 text-[12.5px] font-semibold transition-colors tabular-nums"
+                    >
+                      <FaCreditCard size={11} className="text-[#F16336]" /> Pay ₹
+                      {Number(s.totalPrice).toLocaleString("en-IN")} Now
+                    </Link>
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

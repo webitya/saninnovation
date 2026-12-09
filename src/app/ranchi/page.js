@@ -122,63 +122,111 @@ export default async function Ranchi() {
 
       {/* 2. HYPERLOCAL ADVANTAGE + LOCAL SERVICES (MONGODB) */}
       <section className="w-full bg-grid-navy py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid gap-8 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-7 space-y-5">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+        <div className="max-w-7xl mx-auto space-y-7">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 A Hyperlocal Advantage That Moves Faster
               </h2>
               <p className="text-[#CBD5E1] text-[14.5px] mt-1.5 leading-relaxed">
                 Understanding how Ranchi customers search on Maps, evaluate reviews, and make enquiry calls saves months of wasted ad spend.
               </p>
             </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white hover:text-[#F16336] transition-colors shrink-0"
+            >
+              Compare All Packages <FaArrowRight size={10} />
+            </Link>
+          </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-12 items-stretch">
+            {/* Left 2x2 Advantage Grid */}
+            <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
               {advantages.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="bg-white rounded-lg p-5 shadow-[0_12px_28px_rgba(6,26,44,0.22)]"
+                    className="bg-white rounded-lg p-5 sm:p-6 flex flex-col justify-between shadow-[0_12px_28px_rgba(6,26,44,0.22)]"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-3">
-                      <Icon size={15} />
+                    <div>
+                      <div className="w-9 h-9 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mb-3.5">
+                        <Icon size={15} />
+                      </div>
+                      <h3 className="text-[16px] font-bold text-[#0A2E4D] mb-1.5">{item.title}</h3>
+                      <p className="text-[13.5px] leading-relaxed text-[#475569]">
+                        {item.content}
+                      </p>
                     </div>
-                    <h3 className="text-[15.5px] font-bold text-[#0A2E4D] mb-1">{item.title}</h3>
-                    <p className="text-[13.5px] leading-relaxed text-[#475569]">{item.content}</p>
                   </div>
                 );
               })}
             </div>
-          </div>
 
-          <div className="lg:col-span-5 bg-white rounded-lg p-6 shadow-[0_14px_34px_rgba(6,26,44,0.26)]">
-            <h2 className="text-[18px] font-bold text-[#0A2E4D] mb-4">
-              Core Ranchi Growth Services
-            </h2>
-            <div className="space-y-3">
-              {localServices.map((s) => {
-                const Icon = SERVICE_ICONS[s.iconKey] || FaSearch;
-                return (
-                  <Link
-                    key={s._id || s.title}
-                    href={s.href || "/services"}
-                    className="group flex gap-3.5 rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] hover:bg-white hover:border-[#1463B8] p-4 transition-colors"
-                  >
-                    <div className="w-9 h-9 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0">
-                      <Icon size={14} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[14.5px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors">
-                        {s.title}
-                      </div>
-                      <p className="text-[13px] text-[#475569] mt-0.5 leading-relaxed">
-                        {s.shortDesc || s.description}
-                      </p>
-                    </div>
-                  </Link>
-                );
-              })}
+            {/* Right Equal-Height Growth Services Panel */}
+            <div className="lg:col-span-5 bg-white rounded-lg p-5 sm:p-6 shadow-[0_14px_34px_rgba(6,26,44,0.26)] flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#E2E8F0]">
+                  <h3 className="text-[17px] font-bold text-[#0A2E4D]">
+                    Core Ranchi Growth Services
+                  </h3>
+                  <span className="text-[11.5px] font-semibold text-[#1463B8]">
+                    + 18% GST
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {localServices.map((s) => {
+                    const Icon = SERVICE_ICONS[s.iconKey] || FaSearch;
+                    return (
+                      <Link
+                        key={s._id || s.title}
+                        href={s.href || "/services"}
+                        className="group flex items-start gap-3 rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] hover:bg-white hover:border-[#1463B8] p-3.5 transition-colors"
+                      >
+                        <div className="w-9 h-9 rounded-md bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center shrink-0 mt-0.5">
+                          <Icon size={14} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[14px] font-bold text-[#0A2E4D] group-hover:text-[#1463B8] transition-colors truncate">
+                              {s.title}
+                            </span>
+                            {s.startingBasePrice > 0 && (
+                              <span className="text-[12px] font-bold text-[#0A2E4D] tabular-nums shrink-0">
+                                ₹{Number(s.startingBasePrice).toLocaleString("en-IN")}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[12.5px] text-[#475569] mt-0.5 leading-snug line-clamp-2">
+                            {s.shortDesc || s.description}
+                          </p>
+                        </div>
+                        <FaArrowRight
+                          size={10}
+                          className="text-[#94A3B8] group-hover:text-[#F16336] mt-1.5 shrink-0 transition-colors"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row gap-2">
+                <Link
+                  href="/services"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0A2E4D] hover:bg-[#1463B8] text-white px-4 py-2.5 text-[13px] font-semibold transition-colors"
+                >
+                  View All Services <FaArrowRight size={10} />
+                </Link>
+                <Link
+                  href="/contact-us"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#F16336] hover:bg-[#D94E24] text-white px-4 py-2.5 text-[13px] font-semibold transition-colors"
+                >
+                  Free Consultation
+                </Link>
+              </div>
             </div>
           </div>
         </div>

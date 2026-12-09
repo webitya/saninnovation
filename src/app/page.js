@@ -374,26 +374,51 @@ export default async function Home() {
             {coreServices.map((svc) => {
               const Icon = ICON_MAP[svc.iconKey] || FaSearch;
               return (
-                <Link
+                <div
                   key={svc._id || svc.title}
-                  href={svc.href || "/services"}
                   className="group bg-white rounded-lg p-6 flex flex-col justify-between text-center shadow-[0_14px_30px_rgba(6,26,44,0.25)] hover:-translate-y-0.5 transition-transform duration-200"
                 >
                   <div>
                     <div className="w-11 h-11 rounded-lg bg-[#EEF5FC] text-[#1463B8] flex items-center justify-center mx-auto mb-4">
                       <Icon size={18} />
                     </div>
-                    <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-2 group-hover:text-[#1463B8] transition-colors">
+                    <h3 className="text-[17px] font-bold text-[#0A2E4D] mb-2">
                       {svc.title}
                     </h3>
                     <p className="text-[#475569] text-[13.5px] leading-relaxed">
                       {svc.shortDesc || svc.description}
                     </p>
                   </div>
-                  <div className="mt-5 pt-3.5 border-t border-[#E2E8F0] inline-flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[#1463B8] group-hover:text-[#F16336] transition-colors">
-                    Read More <FaArrowRight size={10} />
+                  <div className="mt-5 pt-4 border-t border-[#E2E8F0] space-y-2.5">
+                    {svc.startingBasePrice > 0 && (
+                      <div className="text-[12px] text-[#475569] tabular-nums">
+                        Starting at{" "}
+                        <span className="font-bold text-[#0A2E4D]">
+                          ₹{Number(svc.startingBasePrice).toLocaleString("en-IN")}
+                        </span>{" "}
+                        + {svc.gstRate ?? 18}% GST
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={svc.href || "/services"}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0A2E4D] hover:bg-[#1463B8] text-white px-3.5 py-2.5 text-[12.5px] font-semibold transition-colors"
+                      >
+                        Explore Service <FaArrowRight size={10} />
+                      </Link>
+                      {svc.startingBasePrice > 0 && (
+                        <Link
+                          href={`/pay-online?purpose=${encodeURIComponent(
+                            svc.title
+                          )}&base=${svc.startingBasePrice}`}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F7F9FC] hover:bg-[#FFF3EE] hover:border-[#F16336] text-[#0A2E4D] hover:text-[#D94E24] px-3.5 py-2.5 text-[12.5px] font-semibold transition-colors"
+                        >
+                          Pay Now
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                </Link>
+                </div>
               );
             })}
           </div>
