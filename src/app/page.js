@@ -247,20 +247,18 @@ export default async function Home() {
           {/* Right Concentric Orbit Brand Mark */}
           <div className="lg:col-span-5 flex items-center justify-center">
             <div className="relative w-56 h-56 sm:w-72 sm:h-72 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-dashed border-[#CBD5E1]" />
-              <div className="absolute inset-6 sm:inset-7 rounded-full border border-[#E2E8F0]" />
-              <div className="absolute inset-12 sm:inset-14 rounded-full border border-dashed border-[#1463B8]/30" />
-
-              {/* Real icon orbit nodes */}
-              <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#F16336]">
-                <FaSearch size={12} />
-              </div>
-              <div className="absolute bottom-6 right-3 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#1463B8]">
-                <FaBullseye size={12} />
-              </div>
-              <div className="absolute top-1/2 left-1 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#E2E8F0] shadow-xs flex items-center justify-center text-[#0A2E4D]">
-                <FaChartLine size={12} />
-              </div>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border border-dashed border-[#CBD5E1] border-t-[#1463B8]/45 animate-orbit-slow"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-6 sm:inset-7 rounded-full border border-dashed border-[#CBD5E1]/90 border-r-[#F16336]/45 animate-orbit-reverse"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-12 sm:inset-14 rounded-full border border-dashed border-[#1463B8]/35 border-b-[#0A2E4D]/35 animate-orbit-inner"
+              />
 
               <div className="relative z-10 w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white border border-[#E2E8F0] shadow-[0_12px_30px_rgba(10,46,77,0.10)] flex flex-col items-center justify-center p-4 text-center">
                 <img
