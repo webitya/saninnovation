@@ -31,6 +31,11 @@ import {
 } from "react-icons/fa";
 import AdminCatalogManager from "@/components/admin/AdminCatalogManager";
 import AdminSiteContentManager from "@/components/admin/AdminSiteContentManager";
+import {
+  AdminShellSkeleton,
+  AdminTableSkeleton,
+  AdminBlogsSkeleton,
+} from "@/components/admin/AdminSkeletons";
 
 const LEAD_STATUS_OPTIONS = ["New", "Contacted", "Converted", "Archived"];
 
@@ -412,12 +417,7 @@ export default function AdminDashboard() {
   const totalGstCollected = payments.reduce((sum, p) => sum + (Number(p.gstAmount) || 0), 0);
 
   if (authStatus === "loading") {
-    return (
-      <div className="w-full min-h-screen bg-grid-slate flex flex-col items-center justify-center">
-        <FaSpinner className="animate-spin text-[#1463B8] text-4xl mb-3" />
-        <p className="text-[#475569] font-semibold text-sm">Validating session...</p>
-      </div>
-    );
+    return <AdminShellSkeleton />;
   }
 
   const navItems = [
@@ -536,27 +536,43 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
             <div className="text-[11.5px] font-medium text-[#64748B]">Enquiry Leads</div>
-            <div className="text-xl font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
-              {leads.length}
-            </div>
+            {loadingData ? (
+              <div className="h-6 w-14 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+            ) : (
+              <div className="text-xl font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
+                {leads.length}
+              </div>
+            )}
           </div>
           <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
             <div className="text-[11.5px] font-medium text-[#64748B]">Verified Revenue (Incl. GST)</div>
-            <div className="text-xl font-extrabold text-emerald-600 tabular-nums mt-0.5">
-              ₹{totalRevenue.toLocaleString("en-IN")}
-            </div>
+            {loadingData ? (
+              <div className="h-6 w-24 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+            ) : (
+              <div className="text-xl font-extrabold text-emerald-600 tabular-nums mt-0.5">
+                ₹{totalRevenue.toLocaleString("en-IN")}
+              </div>
+            )}
           </div>
           <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
             <div className="text-[11.5px] font-medium text-[#64748B]">Services &amp; Pricing Plans</div>
-            <div className="text-xl font-extrabold text-[#1463B8] tabular-nums mt-0.5">
-              {services.length} / {pricingPlans.length}
-            </div>
+            {loadingData ? (
+              <div className="h-6 w-16 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+            ) : (
+              <div className="text-xl font-extrabold text-[#1463B8] tabular-nums mt-0.5">
+                {services.length} / {pricingPlans.length}
+              </div>
+            )}
           </div>
           <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-xs">
             <div className="text-[11.5px] font-medium text-[#64748B]">Published Blogs</div>
-            <div className="text-xl font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
-              {blogs.length}
-            </div>
+            {loadingData ? (
+              <div className="h-6 w-12 mt-1 rounded bg-[#E2E8F0] animate-pulse" />
+            ) : (
+              <div className="text-xl font-extrabold text-[#0A2E4D] tabular-nums mt-0.5">
+                {blogs.length}
+              </div>
+            )}
           </div>
         </div>
 
@@ -683,10 +699,7 @@ export default function AdminDashboard() {
             </div>
 
             {loadingData ? (
-              <div className="py-16 text-center">
-                <FaSpinner className="animate-spin text-[#1463B8] text-2xl mx-auto mb-2" />
-                <p className="text-[13px] text-[#64748B] font-medium">Loading enquiries from MongoDB...</p>
-              </div>
+              <AdminTableSkeleton rows={6} cols={6} />
             ) : filteredLeads.length === 0 ? (
               <div className="bg-white border border-[#E2E8F0] rounded-lg p-8 text-center">
                 <p className="text-[13.5px] text-[#64748B] font-medium">
@@ -936,10 +949,7 @@ export default function AdminDashboard() {
             </div>
 
             {loadingData ? (
-              <div className="py-16 text-center">
-                <FaSpinner className="animate-spin text-[#1463B8] text-2xl mx-auto mb-2" />
-                <p className="text-[13px] text-[#64748B] font-medium">Loading payment logs...</p>
-              </div>
+              <AdminTableSkeleton rows={5} cols={6} withSummary />
             ) : filteredPayments.length === 0 ? (
               <div className="bg-white border border-[#E2E8F0] rounded-lg p-8 text-center">
                 <p className="text-[13.5px] text-[#64748B] font-medium">
@@ -1108,6 +1118,7 @@ export default function AdminDashboard() {
             pricingPlans={pricingPlans}
             setPricingPlans={setPricingPlans}
             onReloadCatalog={fetchAllData}
+            loading={loadingData}
           />
         )}
 
@@ -1120,6 +1131,7 @@ export default function AdminDashboard() {
             setTestimonials={setTestimonials}
             teamMembers={teamMembers}
             setTeamMembers={setTeamMembers}
+            loading={loadingData}
           />
         )}
 
@@ -1141,10 +1153,7 @@ export default function AdminDashboard() {
             </div>
 
             {loadingData ? (
-              <div className="py-16 text-center">
-                <FaSpinner className="animate-spin text-[#1463B8] text-2xl mx-auto mb-2" />
-                <p className="text-[13px] text-[#64748B] font-medium">Loading articles...</p>
-              </div>
+              <AdminBlogsSkeleton cards={6} />
             ) : filteredBlogs.length === 0 ? (
               <div className="bg-white border border-[#E2E8F0] rounded-lg p-8 text-center">
                 <p className="text-[13.5px] text-[#64748B] font-medium">

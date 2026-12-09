@@ -3,8 +3,11 @@ import { ObjectId } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 import { verifyAdminRequest } from "@/lib/adminAuth";
 
-export async function GET() {
+export async function GET(request) {
   try {
+    if (!verifyAdminRequest(request)) {
+      return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
+    }
     const client = await clientPromise;
     const db = client.db();
     const blogs = await db

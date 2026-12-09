@@ -10,6 +10,7 @@ import {
   FaSync,
   FaCheckCircle,
 } from "react-icons/fa";
+import { AdminCatalogSkeleton } from "@/components/admin/AdminSkeletons";
 
 const CATEGORY_LABELS = {
   "seo-annual": "SEO 1-Year Packages",
@@ -33,6 +34,7 @@ export default function AdminCatalogManager({
   pricingPlans,
   setPricingPlans,
   onReloadCatalog,
+  loading = false,
 }) {
   const [subTab, setSubTab] = useState("plans"); // plans | services
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -371,8 +373,11 @@ export default function AdminCatalogManager({
       )}
 
       {/* PRICING PLANS TABLE */}
-      {subTab === "plans" && (
-        <div className="space-y-3">
+      {subTab === "plans" &&
+        (loading ? (
+          <AdminCatalogSkeleton mode="plans" />
+        ) : (
+          <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5">
             {[
               { id: "all", label: "All Categories" },
@@ -474,11 +479,14 @@ export default function AdminCatalogManager({
             </div>
           </div>
         </div>
-      )}
+        ))}
 
       {/* SERVICES TABLE */}
-      {subTab === "services" && (
-        <div className="bg-white border border-[#E2E8F0] rounded-lg overflow-hidden shadow-xs">
+      {subTab === "services" &&
+        (loading ? (
+          <AdminCatalogSkeleton mode="services" />
+        ) : (
+          <div className="bg-white border border-[#E2E8F0] rounded-lg overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[12.5px] border-collapse">
               <thead>
@@ -546,7 +554,7 @@ export default function AdminCatalogManager({
             </table>
           </div>
         </div>
-      )}
+        ))}
 
       {/* PRICING PLAN MODAL */}
       {editingPlan && (

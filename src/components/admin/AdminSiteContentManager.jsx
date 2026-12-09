@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FaPlus, FaEdit, FaTrash, FaTimes, FaSpinner, FaCheckCircle } from "react-icons/fa";
+import { AdminSiteContentSkeleton } from "@/components/admin/AdminSkeletons";
 
 export default function AdminSiteContentManager({
   faqs,
@@ -10,6 +11,7 @@ export default function AdminSiteContentManager({
   setTestimonials,
   teamMembers,
   setTeamMembers,
+  loading = false,
 }) {
   const [subTab, setSubTab] = useState("faqs"); // faqs | testimonials | team_members
   const [saving, setSaving] = useState(false);
@@ -154,8 +156,11 @@ export default function AdminSiteContentManager({
       )}
 
       {/* FAQS LIST */}
-      {subTab === "faqs" && (
-        <div className="bg-white border border-[#E2E8F0] rounded-lg divide-y divide-[#E2E8F0] shadow-xs">
+      {subTab === "faqs" &&
+        (loading ? (
+          <AdminSiteContentSkeleton mode="faqs" />
+        ) : (
+          <div className="bg-white border border-[#E2E8F0] rounded-lg divide-y divide-[#E2E8F0] shadow-xs">
           {faqs.map((faq) => (
             <div key={faq._id} className="p-4 flex items-start justify-between gap-4">
               <div className="min-w-0">
@@ -188,11 +193,14 @@ export default function AdminSiteContentManager({
             </div>
           ))}
         </div>
-      )}
+        ))}
 
       {/* TESTIMONIALS LIST */}
-      {subTab === "testimonials" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {subTab === "testimonials" &&
+        (loading ? (
+          <AdminSiteContentSkeleton mode="testimonials" />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {testimonials.map((t) => (
             <div
               key={t._id}
@@ -226,11 +234,14 @@ export default function AdminSiteContentManager({
             </div>
           ))}
         </div>
-      )}
+        ))}
 
       {/* TEAM LIST */}
-      {subTab === "team_members" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {subTab === "team_members" &&
+        (loading ? (
+          <AdminSiteContentSkeleton mode="team_members" />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {teamMembers.map((m) => (
             <div
               key={m._id}
@@ -267,7 +278,7 @@ export default function AdminSiteContentManager({
             </div>
           ))}
         </div>
-      )}
+        ))}
 
       {/* EDIT / CREATE MODAL */}
       {modalItem && (

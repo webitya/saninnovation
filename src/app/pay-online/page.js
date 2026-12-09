@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getCatalogFromMongo } from "@/lib/catalog";
 import PayOnlineClient from "./PayOnlineClient";
+import { PayOnlineSkeleton } from "@/components/PageSkeletons";
 
 export const metadata = {
   title: "Secure Online Payment Gateway - San Innovation",
@@ -20,13 +21,7 @@ export default async function PayOnlinePage() {
 
   return (
     <div className="min-h-[80vh] bg-grid-slate text-[#0F172A] py-7 sm:py-10">
-      <Suspense
-        fallback={
-          <div className="max-w-6xl mx-auto px-4 py-10 text-center text-sm text-[#64748B]">
-            Loading secure payment checkout...
-          </div>
-        }
-      >
+      <Suspense fallback={<PayOnlineSkeleton />}>
         <PayOnlineClient presets={presets} />
       </Suspense>
     </div>
