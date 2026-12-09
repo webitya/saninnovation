@@ -1174,7 +1174,17 @@ export default function AdminDashboard() {
                     </div>
                     <div className="px-4 py-3 bg-[#F7F9FC] border-t border-[#E2E8F0] flex items-center justify-between text-[12px] text-[#64748B]">
                       <span>{new Date(blog.createdAt).toLocaleDateString("en-IN")}</span>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <a
+                          href={`/blog/${blog.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center border border-[#CBD5E1] bg-white hover:bg-[#EEF5FC] text-[#1463B8] hover:text-[#0A2E4D] p-1.5 rounded transition-colors"
+                          title="View Live Article"
+                          aria-label={`View ${blog.title}`}
+                        >
+                          <FaEye size={11} />
+                        </a>
                         <button
                           type="button"
                           onClick={() => handleEditBlog(blog)}

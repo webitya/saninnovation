@@ -9,6 +9,7 @@ import {
   FaSpinner,
   FaSync,
   FaCheckCircle,
+  FaEye,
 } from "react-icons/fa";
 import { AdminCatalogSkeleton } from "@/components/admin/AdminSkeletons";
 
@@ -339,6 +340,20 @@ export default function AdminCatalogManager({
     }
   };
 
+  const resolvePlanHref = (plan) => {
+    if (plan.serviceId) {
+      const linked = services.find((s) => s._id === plan.serviceId);
+      if (linked?.href) return linked.href;
+    }
+    if (plan.category === "seo-annual" || plan.category === "seo-monthly") {
+      return "/services/seo-services";
+    }
+    if (plan.category === "ppc") return "/services/google-ads-ppc";
+    if (plan.category === "ugc") return "/services/ugc-video-services";
+    const matched = services.find((s) => slugifyCategory(s.slug || s.title) === plan.category);
+    return matched?.href || "/services";
+  };
+
   const filteredPlans = pricingPlans.filter(
     (p) => categoryFilter === "all" || p.category === categoryFilter
   );
@@ -512,6 +527,16 @@ export default function AdminCatalogManager({
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                        <a
+                          href={resolvePlanHref(plan)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center border border-[#CBD5E1] bg-white hover:bg-[#EEF5FC] text-[#1463B8] hover:text-[#0A2E4D] p-1.5 rounded transition-colors"
+                          title="View Live Page"
+                          aria-label={`View ${plan.name} live page`}
+                        >
+                          <FaEye size={11} />
+                        </a>
                         <button
                           type="button"
                           onClick={() => openEditPlan(plan)}
@@ -588,6 +613,16 @@ export default function AdminCatalogManager({
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                      <a
+                        href={svc.href || "/services"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center border border-[#CBD5E1] bg-white hover:bg-[#EEF5FC] text-[#1463B8] hover:text-[#0A2E4D] p-1.5 rounded transition-colors"
+                        title="View Live Page"
+                        aria-label={`View ${svc.title} live page`}
+                      >
+                        <FaEye size={11} />
+                      </a>
                       <button
                         type="button"
                         onClick={() => openEditService(svc)}

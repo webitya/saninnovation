@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { FaPlus, FaEdit, FaTrash, FaTimes, FaSpinner, FaCheckCircle } from "react-icons/fa";
+import {
+  FaPlus,
+  FaEdit,
+  FaTrash,
+  FaTimes,
+  FaSpinner,
+  FaCheckCircle,
+  FaEye,
+} from "react-icons/fa";
 import { AdminSiteContentSkeleton } from "@/components/admin/AdminSkeletons";
 
 export default function AdminSiteContentManager({
@@ -175,6 +183,15 @@ export default function AdminSiteContentManager({
                 <p className="text-[12.5px] text-[#475569] mt-1 leading-relaxed">{faq.a}</p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
+                <a
+                  href="/faq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center border border-[#CBD5E1] bg-white hover:bg-[#EEF5FC] text-[#1463B8] hover:text-[#0A2E4D] p-1.5 rounded transition-colors"
+                  title="View FAQ Page"
+                >
+                  <FaEye size={11} />
+                </a>
                 <button
                   type="button"
                   onClick={() => openModal("faqs", faq)}
@@ -215,6 +232,15 @@ export default function AdminSiteContentManager({
                   <div className="text-[11.5px] text-[#64748B]">{t.role}</div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href="/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center border border-[#CBD5E1] bg-white hover:bg-[#EEF5FC] text-[#1463B8] hover:text-[#0A2E4D] p-1.5 rounded transition-colors"
+                    title="View on Home Page"
+                  >
+                    <FaEye size={11} />
+                  </a>
                   <button
                     type="button"
                     onClick={() => openModal("testimonials", t)}
@@ -259,6 +285,15 @@ export default function AdminSiteContentManager({
                   {m.showOnHome !== false ? "Shown on Home & Team" : "Team Page Only"}
                 </span>
                 <div className="flex items-center gap-1.5">
+                  <a
+                    href="/about-us/our-team"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center border border-[#CBD5E1] bg-white hover:bg-[#EEF5FC] text-[#1463B8] hover:text-[#0A2E4D] p-1.5 rounded transition-colors"
+                    title="View Team Page"
+                  >
+                    <FaEye size={11} />
+                  </a>
                   <button
                     type="button"
                     onClick={() => openModal("team_members", m)}
